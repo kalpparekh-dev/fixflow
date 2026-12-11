@@ -1,0 +1,62 @@
+import { FeatureIcon } from "@/components/icons";
+import { SectionHeader } from "@/components/ui/section-header";
+import { PROBLEM_ITEMS } from "@/data/landing-content";
+
+export function ProblemSection() {
+  return (
+    <section
+      id="problem"
+      className="border-y border-light-grey bg-cream/75 py-20 sm:py-24"
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+          <SectionHeader
+            eyebrow="The Maintenance Problem"
+            title="Why facility repairs stall before work even begins"
+            description="Most campuses, hostels, residential societies, and offices still coordinate repairs through informal chats and disconnected registers—leaving everyone guessing."
+          />
+
+          <div className="rounded-2xl border border-light-grey bg-white px-5 py-4 lg:max-w-xs">
+            <p className="text-xs font-semibold tracking-wider text-charcoal-subtle uppercase">
+              The Core Bottleneck
+            </p>
+            <p className="mt-1.5 text-sm leading-relaxed text-charcoal-muted">
+              Without structured intake and live ownership, small faults turn
+              into costly escalations and repeated complaints.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
+          {PROBLEM_ITEMS.map((item) => (
+            <article
+              key={item.id}
+              className="flex flex-col justify-between rounded-2xl border border-light-grey bg-white p-6 shadow-[0_8px_24px_-16px_rgba(35,40,36,0.08)] sm:p-7"
+            >
+              <div>
+                <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-light-grey bg-ivory text-charcoal">
+                  <FeatureIcon name={item.icon} className="h-5 w-5" />
+                </div>
+                <h3 className="mt-5 text-lg font-semibold text-charcoal">
+                  {item.title}
+                </h3>
+                <p className="mt-2.5 text-sm leading-relaxed text-charcoal-muted sm:text-base">
+                  {item.description}
+                </p>
+              </div>
+
+              <div className="mt-6 border-t border-light-grey pt-4">
+                <span className="text-xs font-medium text-charcoal-subtle">
+                  Operational impact:{" "}
+                  <strong className="font-semibold text-charcoal">
+                    {item.impact}
+                  </strong>
+                </span>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

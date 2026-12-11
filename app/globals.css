@@ -1,26 +1,39 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ivory: #faf9f4;
+  --white: #ffffff;
+  --sage: #a8bfa3;
+  --sage-deep: #4f6b4a;
+  --pale-mint: #e4f0e5;
+  --cream: #f3efe3;
+  --light-grey: #eef0ed;
+  --charcoal: #232824;
+  --charcoal-muted: #525b54;
+  --charcoal-subtle: #6d766e;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-ivory: var(--ivory);
+  --color-white: var(--white);
+  --color-sage: var(--sage);
+  --color-sage-deep: var(--sage-deep);
+  --color-pale-mint: var(--pale-mint);
+  --color-cream: var(--cream);
+  --color-light-grey: var(--light-grey);
+  --color-charcoal: var(--charcoal);
+  --color-charcoal-muted: var(--charcoal-muted);
+  --color-charcoal-subtle: var(--charcoal-subtle);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--ivory);
+  color: var(--charcoal);
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
 }

@@ -53,6 +53,7 @@ export async function POST(
   return NextResponse.json({
     location,
     qrToken: location.qr_token,
+    qrPath: `/qr/${location.qr_token}`,
     lookupPath: `/api/locations/qr/${location.qr_token}`,
   });
 }

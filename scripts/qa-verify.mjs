@@ -1321,7 +1321,932 @@ async function runUnitChecks() {
     }
   }
 
-  console.log("[PASS] Unit suite: CSV, UTC dates, email XSS, rate limit, Bearer parser, AI intelligence, invites, preferences, outbox reliability, and APP_BASE_URL validation");
+  // 11. QR scanning entry flow: token preservation, valid/invalid/inactive/cross-org lookup
+  {
+    const qrTokenOrgA = "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718";
+    const qrTokenInactive = "b1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718";
+    const orgAId = "11111111-1111-4111-8111-111111111111";
+    const orgBId = "99999999-9999-4999-8999-999999999999";
+    let activeLookupSession = {
+      ok: true,
+      context: {
+        userId: "reporter-a",
+        profile: { organization_id: orgAId, role: "reporter" },
+      },
+    };
+
+    const mockLocations = [
+      {
+        id: "loc-org-a-active",
+        organization_id: orgAId,
+        name: "Science Block Lab 2",
+        building: "Science Block",
+        floor: "2",
+        room_code: "SB-204",
+        parent_location_id: null,
+        qr_token: qrTokenOrgA,
+        is_active: true,
+      },
+      {
+        id: "loc-org-a-inactive",
+        organization_id: orgAId,
+        name: "Closed Annex",
+        building: "Annex",
+        floor: "1",
+        room_code: "AX-101",
+        parent_location_id: null,
+        qr_token: qrTokenInactive,
+        is_active: false,
+      },
+    ];
+
+    const qrLookupRoute = loadRepoTsModule("app/api/locations/qr/[token]/route.ts", {
+      "@/lib/api/rate-limit": rateLimit,
+      "@/lib/api/validation": apiValidation,
+      "@/lib/auth/session": {
+        requireOrganizationMember: async () => activeLookupSession,
+      },
+      "@/lib/supabase/server": {
+        createClient: async () => ({
+          from(table) {
+            assert.equal(table, "locations");
+            const filters = {};
+            return {
+              select() { return this; },
+              eq(col, val) {
+                filters[col] = val;
+                return this;
+              },
+              async maybeSingle() {
+                const hit = mockLocations.find(
+                  (loc) =>
+                    loc.organization_id === filters.organization_id &&
+                    loc.qr_token === filters.qr_token &&
+                    loc.is_active === filters.is_active
+                );
+                if (!hit) return { data: null, error: null };
+                return {
+                  data: {
+                    id: hit.id,
+                    name: hit.name,
+                    building: hit.building,
+                    floor: hit.floor,
+                    room_code: hit.room_code,
+                    parent_location_id: hit.parent_location_id,
+                  },
+                  error: null,
+                };
+              },
+            };
+          },
+        }),
+      },
+    });
+
+    // Valid token for member of Organization A
+    const validQrRes = await qrLookupRoute.GET(
+      new Request(`https://fixflow.example.test/api/locations/qr/${qrTokenOrgA}`),
+      { params: Promise.resolve({ token: qrTokenOrgA }) }
+    );
+    assert.equal(validQrRes.status, 200);
+    assert.equal(validQrRes.body.location.id, "loc-org-a-active");
+    assert.equal(validQrRes.body.location.name, "Science Block Lab 2");
+
+    // Invalid / malformed tokens return 400
+    for (const badToken of ["short", "invalid$token!1234567890"]) {
+      const badRes = await qrLookupRoute.GET(
+        new Request(`https://fixflow.example.test/api/locations/qr/${badToken}`),
+        { params: Promise.resolve({ token: badToken }) }
+      );
+      assert.equal(badRes.status, 400);
+    }
+
+    // Unknown/rotated or inactive tokens return 404
+    for (const missingToken of [
+      "ffffffffffffffffffffffffffffffffffffffffffffffff",
+      qrTokenInactive,
+    ]) {
+      const missingRes = await qrLookupRoute.GET(
+        new Request(`https://fixflow.example.test/api/locations/qr/${missingToken}`),
+        { params: Promise.resolve({ token: missingToken }) }
+      );
+      assert.equal(missingRes.status, 404);
+      assert.equal(missingRes.body.error, "Location not found");
+    }
+
+    // Cross-organization member cannot resolve Organization A's active token
+    activeLookupSession = {
+      ok: true,
+      context: {
+        userId: "reporter-b",
+        profile: { organization_id: orgBId, role: "reporter" },
+      },
+    };
+    const crossOrgQrRes = await qrLookupRoute.GET(
+      new Request(`https://fixflow.example.test/api/locations/qr/${qrTokenOrgA}`),
+      { params: Promise.resolve({ token: qrTokenOrgA }) }
+    );
+    assert.equal(crossOrgQrRes.status, 404);
+    assert.equal(crossOrgQrRes.body.location, undefined);
+
+    // Token preservation & route wiring assertions
+    assert.equal(
+      inviteLinks.sanitizeNextPath(`/qr/${qrTokenOrgA}`),
+      `/qr/${qrTokenOrgA}`
+    );
+    const settingsUiSrc = fs.readFileSync(
+      path.join(WEB_ROOT, "components/admin/organization-settings-workspace.tsx"),
+      "utf8"
+    );
+    assert.ok(
+      settingsUiSrc.includes("buildLocationQrUrl") && settingsUiSrc.includes("QrCodeModal"),
+      "Admin settings must build QR URLs via buildLocationQrUrl and render QrCodeModal"
+    );
+  }
+
+  // 12. QR code generation, PNG validation, print poster, rotation invalidation, and Admin RBAC
+  {
+    const qrHelper = loadRepoTsModule("lib/qr/qrcode.ts");
+    const tokenLoc1 = "111111111111111111111111111111111111111111111111";
+    const tokenLoc2 = "222222222222222222222222222222222222222222222222";
+    const loc1Id = "11111111-1111-4111-8111-111111111101";
+    const loc2Id = "11111111-1111-4111-8111-111111111102";
+    const locInactiveId = "11111111-1111-4111-8111-111111111103";
+    const orgId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+
+    // Multiple distinct active locations produce distinct /qr/<token> URLs
+    const urlRes1 = qrHelper.buildLocationQrUrl({
+      token: tokenLoc1,
+      serverAppBaseUrl: "https://fixflow.example.com",
+      browserOrigin: "https://fixflow.example.com",
+      isProduction: true,
+    });
+    const urlRes2 = qrHelper.buildLocationQrUrl({
+      token: tokenLoc2,
+      serverAppBaseUrl: "https://fixflow.example.com",
+      browserOrigin: "https://fixflow.example.com",
+      isProduction: true,
+    });
+    assert.equal(urlRes1.ok, true);
+    assert.equal(urlRes2.ok, true);
+    assert.equal(urlRes1.url, `https://fixflow.example.com/qr/${tokenLoc1}`);
+    assert.equal(urlRes2.url, `https://fixflow.example.com/qr/${tokenLoc2}`);
+    assert.notEqual(urlRes1.url, urlRes2.url);
+
+    // Production mode rejects localhost / HTTP and falls back safely to validated HTTPS serverAppBaseUrl
+    const prodFromLocalhostBrowser = qrHelper.buildLocationQrUrl({
+      token: tokenLoc1,
+      serverAppBaseUrl: "https://app.fixflow.example.com",
+      browserOrigin: "http://localhost:3000",
+      isProduction: true,
+    });
+    assert.equal(prodFromLocalhostBrowser.ok, true);
+    assert.equal(
+      prodFromLocalhostBrowser.url,
+      `https://app.fixflow.example.com/qr/${tokenLoc1}`
+    );
+
+    const prodNoHttpsAvailable = qrHelper.buildLocationQrUrl({
+      token: tokenLoc1,
+      serverAppBaseUrl: "http://localhost:3000",
+      browserOrigin: "http://localhost:3000",
+      isProduction: true,
+    });
+    assert.equal(prodNoHttpsAvailable.ok, false);
+
+    const prodInvalidHttpBrowserNoServer = qrHelper.buildLocationQrUrl({
+      token: tokenLoc1,
+      serverAppBaseUrl: "http://127.0.0.1:3000",
+      browserOrigin: "http://fixflow.internal",
+      isProduction: true,
+    });
+    assert.equal(prodInvalidHttpBrowserNoServer.ok, false);
+
+    // Non-production allows local development origin
+    const devOriginRes = qrHelper.buildLocationQrUrl({
+      token: tokenLoc1,
+      serverAppBaseUrl: "http://localhost:3000",
+      browserOrigin: "http://localhost:3000",
+      isProduction: false,
+    });
+    assert.equal(devOriginRes.ok, true);
+    assert.equal(devOriginRes.url, `http://localhost:3000/qr/${tokenLoc1}`);
+
+    // Missing / malformed tokens rejected cleanly
+    assert.equal(
+      qrHelper.buildLocationQrUrl({
+        token: "",
+        serverAppBaseUrl: "https://fixflow.example.com",
+        isProduction: true,
+      }).ok,
+      false
+    );
+    assert.equal(
+      qrHelper.buildLocationQrUrl({
+        token: "bad$token",
+        serverAppBaseUrl: "https://fixflow.example.com",
+        isProduction: true,
+      }).ok,
+      false
+    );
+
+    // PNG generation produces valid PNG binary data (distinct per location URL)
+    const png1 = await qrHelper.generateQrPngDataUrl(urlRes1.url, { width: 512 });
+    const png2 = await qrHelper.generateQrPngDataUrl(urlRes2.url, { width: 512 });
+    assert.ok(png1.startsWith("data:image/png;base64,"));
+    assert.ok(png2.startsWith("data:image/png;base64,"));
+    assert.notEqual(png1, png2);
+    const pngBuf1 = Buffer.from(png1.slice("data:image/png;base64,".length), "base64");
+    const pngMagic = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
+    assert.ok(pngBuf1.subarray(0, 8).equals(pngMagic), "Generated buffer must start with PNG magic header");
+    assert.ok(pngBuf1.length > 500, "Generated QR PNG should be a non-trivial image");
+    assert.equal(qrHelper.buildSafeQrFilename("Science Lab / 204!"), "fixflow-qr-science-lab-204.png");
+
+    // Print poster and UI wiring checks
+    const modalSrc = fs.readFileSync(
+      path.join(WEB_ROOT, "components/admin/qr-code-modal.tsx"),
+      "utf8"
+    );
+    const globalsSrc = fs.readFileSync(
+      path.join(WEB_ROOT, "app/globals.css"),
+      "utf8"
+    );
+    assert.ok(modalSrc.includes('id="fixflow-qr-print-sheet"'));
+    assert.ok(modalSrc.includes("Download PNG"));
+    assert.ok(modalSrc.includes("Print Poster"));
+    assert.ok(modalSrc.includes("Scan to report a maintenance issue"));
+    assert.ok(
+      fs
+        .readFileSync(
+          path.join(WEB_ROOT, "components/admin/organization-settings-workspace.tsx"),
+          "utf8"
+        )
+        .includes("View QR Code")
+    );
+    assert.ok(globalsSrc.includes("@media print") && globalsSrc.includes("#fixflow-qr-print-sheet"));
+
+    // End-to-end API tests: QR rotation invalidates old token & Admin RBAC hides qr_token and blocks mutations
+    const dbRows = [
+      {
+        id: loc1Id,
+        organization_id: orgId,
+        name: "North Hostel",
+        building: "Block A",
+        floor: "1",
+        room_code: "NA-101",
+        parent_location_id: null,
+        qr_token: tokenLoc1,
+        is_active: true,
+        created_at: "2026-01-01T00:00:00.000Z",
+      },
+      {
+        id: loc2Id,
+        organization_id: orgId,
+        name: "Library Wing",
+        building: "Central",
+        floor: "2",
+        room_code: "LIB-202",
+        parent_location_id: null,
+        qr_token: tokenLoc2,
+        is_active: true,
+        created_at: "2026-01-01T00:00:00.000Z",
+      },
+      {
+        id: locInactiveId,
+        organization_id: orgId,
+        name: "Old Store",
+        building: "Annex",
+        floor: "G",
+        room_code: "OLD-01",
+        parent_location_id: null,
+        qr_token: "333333333333333333333333333333333333333333333333",
+        is_active: false,
+        created_at: "2026-01-01T00:00:00.000Z",
+      },
+    ];
+
+    let currentRole = "admin";
+    let currentUserId = "admin-user-1";
+    const mockAuthSession = async (allowedRoles) => {
+      if (allowedRoles && !allowedRoles.includes(currentRole)) {
+        return {
+          ok: false,
+          response: { status: 403, body: { error: "Forbidden" }, headers: new Map() },
+        };
+      }
+      return {
+        ok: true,
+        context: {
+          userId: currentUserId,
+          profile: { organization_id: orgId, role: currentRole },
+        },
+      };
+    };
+
+    function createLocationsClient() {
+      return {
+        from(table) {
+          assert.equal(table, "locations");
+          const state = {
+            mode: "select",
+            columns: "*",
+            patch: null,
+            filters: {},
+            orderBy: null,
+          };
+          const builder = {
+            select(cols) {
+              if (state.mode !== "update" && state.mode !== "insert") {
+                state.mode = "select";
+              }
+              state.columns = cols || "*";
+              return builder;
+            },
+            update(patch) {
+              state.mode = "update";
+              state.patch = patch;
+              return builder;
+            },
+            insert(row) {
+              state.mode = "insert";
+              state.patch = row;
+              return builder;
+            },
+            eq(col, val) {
+              state.filters[col] = val;
+              return builder;
+            },
+            order(col, opts = {}) {
+              state.orderBy = { col, ascending: opts.ascending !== false };
+              return builder;
+            },
+            _applyFilters() {
+              return dbRows.filter((row) =>
+                Object.entries(state.filters).every(([k, v]) => row[k] === v)
+              );
+            },
+            _pick(row) {
+              if (!state.columns || state.columns === "*") return { ...row };
+              const fields = state.columns
+                .split(",")
+                .map((s) => s.trim())
+                .filter(Boolean);
+              const out = {};
+              for (const f of fields) out[f] = row[f];
+              return out;
+            },
+            async _exec() {
+              if (state.mode === "update") {
+                const hits = builder._applyFilters();
+                for (const h of hits) Object.assign(h, state.patch);
+                return { data: hits.map((h) => builder._pick(h)), error: null };
+              }
+              if (state.mode === "insert") {
+                const created = {
+                  id: "11111111-1111-4111-8111-111111111199",
+                  created_at: new Date().toISOString(),
+                  ...state.patch,
+                };
+                dbRows.push(created);
+                return { data: [builder._pick(created)], error: null };
+              }
+              let list = builder._applyFilters();
+              if (state.orderBy) {
+                const { col, ascending } = state.orderBy;
+                list = [...list].sort((a, b) => {
+                  const av = String(a[col] ?? "");
+                  const bv = String(b[col] ?? "");
+                  return ascending ? av.localeCompare(bv) : bv.localeCompare(av);
+                });
+              }
+              return { data: list.map((r) => builder._pick(r)), error: null };
+            },
+            async maybeSingle() {
+              const res = await builder._exec();
+              return { data: res.data[0] ?? null, error: null };
+            },
+            async single() {
+              const res = await builder._exec();
+              return { data: res.data[0] ?? null, error: null };
+            },
+            then(resolve, reject) {
+              return builder._exec().then(resolve, reject);
+            },
+          };
+          return builder;
+        },
+      };
+    }
+
+    const sharedStubs = {
+      "@/lib/api/rate-limit": rateLimit,
+      "@/lib/api/validation": apiValidation,
+      "@/lib/auth/session": {
+        requireOrganizationMember: mockAuthSession,
+      },
+      "@/lib/supabase/server": {
+        createClient: async () => createLocationsClient(),
+      },
+    };
+    const locationsRoute = loadRepoTsModule("app/api/locations/route.ts", sharedStubs);
+    const qrRotateRoute = loadRepoTsModule("app/api/locations/[id]/qr/route.ts", sharedStubs);
+    const qrResolveRoute = loadRepoTsModule("app/api/locations/qr/[token]/route.ts", sharedStubs);
+
+    // Admin GET returns qr_token; Reporter/Technician GET omits qr_token
+    currentRole = "admin";
+    const adminListRes = await locationsRoute.GET(
+      new Request("https://fixflow.example.com/api/locations")
+    );
+    assert.equal(adminListRes.status, 200);
+    assert.equal(adminListRes.body.locations[0].qr_token !== undefined, true);
+
+    for (const nonAdminRole of ["reporter", "technician"]) {
+      currentRole = nonAdminRole;
+      currentUserId = `${nonAdminRole}-1`;
+      const memberListRes = await locationsRoute.GET(
+        new Request("https://fixflow.example.com/api/locations")
+      );
+      assert.equal(memberListRes.status, 200);
+      for (const loc of memberListRes.body.locations) {
+        assert.equal(
+          Object.hasOwn(loc, "qr_token"),
+          false,
+          `${nonAdminRole} must never receive qr_token from GET /api/locations`
+        );
+      }
+
+      const forbiddenCreate = await locationsRoute.POST(
+        new Request("https://fixflow.example.com/api/locations", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: "Unauthorized Room" }),
+        })
+      );
+      assert.equal(forbiddenCreate.status, 403);
+
+      const forbiddenRotate = await qrRotateRoute.POST(
+        new Request(`https://fixflow.example.com/api/locations/${loc1Id}/qr`, {
+          method: "POST",
+        }),
+        { params: Promise.resolve({ id: loc1Id }) }
+      );
+      assert.equal(forbiddenRotate.status, 403);
+    }
+
+    // Old token works before rotation, fails after Admin rotates token, new token resolves 200
+    currentRole = "reporter";
+    const preRotateLookup = await qrResolveRoute.GET(
+      new Request(`https://fixflow.example.com/api/locations/qr/${tokenLoc1}`),
+      { params: Promise.resolve({ token: tokenLoc1 }) }
+    );
+    assert.equal(preRotateLookup.status, 200);
+    assert.equal(preRotateLookup.body.location.id, loc1Id);
+
+    currentRole = "admin";
+    currentUserId = "admin-user-1";
+    const rotateRes = await qrRotateRoute.POST(
+      new Request(`https://fixflow.example.com/api/locations/${loc1Id}/qr`, {
+        method: "POST",
+      }),
+      { params: Promise.resolve({ id: loc1Id }) }
+    );
+    assert.equal(rotateRes.status, 200);
+    const rotatedToken = rotateRes.body.qrToken;
+    assert.ok(qrHelper.QR_TOKEN_REGEX.test(rotatedToken));
+    assert.notEqual(rotatedToken, tokenLoc1);
+    assert.equal(rotateRes.body.qrPath, `/qr/${rotatedToken}`);
+
+    // Inactive location cannot have QR rotated
+    const inactiveRotateRes = await qrRotateRoute.POST(
+      new Request(`https://fixflow.example.com/api/locations/${locInactiveId}/qr`, {
+        method: "POST",
+      }),
+      { params: Promise.resolve({ id: locInactiveId }) }
+    );
+    assert.equal(inactiveRotateRes.status, 404);
+
+    // Old QR token is now invalid (404), new QR token works (200)
+    currentRole = "reporter";
+    const oldTokenAfterRotate = await qrResolveRoute.GET(
+      new Request(`https://fixflow.example.com/api/locations/qr/${tokenLoc1}`),
+      { params: Promise.resolve({ token: tokenLoc1 }) }
+    );
+    assert.equal(oldTokenAfterRotate.status, 404);
+
+    const newTokenAfterRotate = await qrResolveRoute.GET(
+      new Request(`https://fixflow.example.com/api/locations/qr/${rotatedToken}`),
+      { params: Promise.resolve({ token: rotatedToken }) }
+    );
+    assert.equal(newTokenAfterRotate.status, 200);
+    assert.equal(newTokenAfterRotate.body.location.id, loc1Id);
+  }
+
+  // 13. Step 3: QR-based automatic complaint location selection, read-only lock, source="qr", and RBAC/security validation
+  {
+    const orgA = "11111111-1111-4111-8111-111111111111";
+    const orgB = "22222222-2222-4222-8222-222222222222";
+    const locA1Id = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa1";
+    const locA2Id = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa2";
+    const locAInactiveId = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaa3";
+    const locB1Id = "bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbb1";
+    const tokenA1 = "qr_token_org_a_loc1_1234567890abcdef";
+    const tokenA1RotatedNew = "qr_token_org_a_loc1_rotated_abcdef1234";
+    const tokenAInactive = "qr_token_org_a_inactive_1234567890ab";
+    const tokenB1 = "qr_token_org_b_loc1_1234567890abcdef";
+    const deptPlumbingId = "dddddddd-dddd-4ddd-8ddd-ddddddddddd1";
+
+    const mockLocations = [
+      {
+        id: locA1Id,
+        organization_id: orgA,
+        name: "North Wing Lab",
+        building: "Science Building",
+        floor: "2",
+        room_code: "SB-201",
+        qr_token: tokenA1,
+        is_active: true,
+      },
+      {
+        id: locA2Id,
+        organization_id: orgA,
+        name: "Main Atrium",
+        building: "Central Block",
+        floor: "G",
+        room_code: "CB-001",
+        qr_token: "qr_token_org_a_loc2_1234567890abcdef",
+        is_active: true,
+      },
+      {
+        id: locAInactiveId,
+        organization_id: orgA,
+        name: "Decommissioned Boiler",
+        building: "Utility",
+        floor: "B1",
+        room_code: "UT-01",
+        qr_token: tokenAInactive,
+        is_active: false,
+      },
+      {
+        id: locB1Id,
+        organization_id: orgB,
+        name: "Org B Server Room",
+        building: "Tower B",
+        floor: "4",
+        room_code: "TB-401",
+        qr_token: tokenB1,
+        is_active: true,
+      },
+    ];
+    const mockDepartments = [
+      {
+        id: deptPlumbingId,
+        organization_id: orgA,
+        name: "Plumbing Maintenance",
+        code: "PLB",
+        is_active: true,
+      },
+    ];
+    const insertedComplaints = [];
+    const insertedUpdates = [];
+    let currentMember = {
+      userId: "reporter-org-a",
+      role: "reporter",
+      organization_id: orgA,
+    };
+
+    function createStep3Client() {
+      return {
+        from(table) {
+          const state = {
+            mode: "select",
+            payload: null,
+            filters: {},
+          };
+          const builder = {
+            select() {
+              if (state.mode !== "insert") state.mode = "select";
+              return builder;
+            },
+            insert(row) {
+              state.mode = "insert";
+              state.payload = row;
+              return builder;
+            },
+            eq(col, val) {
+              state.filters[col] = val;
+              return builder;
+            },
+            order() {
+              return builder;
+            },
+            async _run() {
+              if (state.mode === "insert") {
+                if (table === "complaints") {
+                  const row = {
+                    id: `complaint-${insertedComplaints.length + 1}`,
+                    ticket_code: `FF-900${insertedComplaints.length + 1}`,
+                    ...state.payload,
+                  };
+                  insertedComplaints.push(row);
+                  return { data: row, error: null };
+                }
+                if (table === "complaint_updates") {
+                  insertedUpdates.push(state.payload);
+                  return { data: state.payload, error: null };
+                }
+                return { data: null, error: null };
+              }
+              if (table === "locations") {
+                const hit = mockLocations.filter((row) =>
+                  Object.entries(state.filters).every(([k, v]) => row[k] === v)
+                );
+                return { data: hit, error: null };
+              }
+              if (table === "departments") {
+                const hit = mockDepartments.filter((row) =>
+                  Object.entries(state.filters).every(([k, v]) => row[k] === v)
+                );
+                return { data: hit, error: null };
+              }
+              return { data: [], error: null };
+            },
+            async maybeSingle() {
+              const res = await builder._run();
+              return {
+                data: Array.isArray(res.data) ? (res.data[0] ?? null) : res.data,
+                error: null,
+              };
+            },
+            async single() {
+              const res = await builder._run();
+              return {
+                data: Array.isArray(res.data) ? (res.data[0] ?? null) : res.data,
+                error: null,
+              };
+            },
+          };
+          return builder;
+        },
+      };
+    }
+
+    const step3Stubs = {
+      "next/server": {
+        after: () => {},
+        NextResponse: {
+          json(body, init = {}) {
+            return {
+              status: init.status ?? 200,
+              body,
+              headers: new Map(),
+            };
+          },
+        },
+      },
+      "@/lib/api/rate-limit": rateLimit,
+      "@/lib/api/validation": apiValidation,
+      "@/lib/auth/session": {
+        requireOrganizationMember: async () => ({
+          ok: true,
+          context: {
+            userId: currentMember.userId,
+            email: "reporter@example.test",
+            profile: {
+              organization_id: currentMember.organization_id,
+              role: currentMember.role,
+            },
+          },
+        }),
+      },
+      "@/lib/complaints/department-mapper": {
+        resolveDepartmentForCategory: async () => deptPlumbingId,
+      },
+      "@/lib/email/outbox-worker": {
+        processEmailOutboxBatch: async () => ({ processed: 0 }),
+      },
+      "@/lib/qr/qrcode": loadRepoTsModule("lib/qr/qrcode.ts"),
+      "@/lib/supabase/server": {
+        createClient: async () => createStep3Client(),
+      },
+    };
+
+    const complaintsDashboard = loadRepoTsModule("lib/dashboard/complaints.ts", step3Stubs);
+    const complaintsRoute = loadRepoTsModule("app/api/complaints/route.ts", step3Stubs);
+
+    // Token preservation across login redirect targets
+    assert.equal(
+      inviteLinks.sanitizeNextPath(`/dashboard/reporter/report?qr=${encodeURIComponent(tokenA1)}`),
+      `/dashboard/reporter/report?qr=${encodeURIComponent(tokenA1)}`
+    );
+
+    // Server preselection helper resolves active org location, hides inactive & cross-org locations
+    const resolvedPreselect = await complaintsDashboard.resolveActiveQrLocationForOrganization(
+      orgA,
+      tokenA1
+    );
+    assert.equal(resolvedPreselect.ok, true);
+    assert.equal(resolvedPreselect.location.id, locA1Id);
+    assert.equal(resolvedPreselect.location.name, "North Wing Lab");
+    assert.equal(resolvedPreselect.location.building, "Science Building");
+    assert.equal(resolvedPreselect.location.floor, "2");
+    assert.equal(resolvedPreselect.location.roomCode, "SB-201");
+
+    assert.equal(
+      (await complaintsDashboard.resolveActiveQrLocationForOrganization(orgA, "short")).ok,
+      false
+    );
+    assert.equal(
+      (await complaintsDashboard.resolveActiveQrLocationForOrganization(orgA, tokenAInactive)).ok,
+      false
+    );
+    assert.equal(
+      (await complaintsDashboard.resolveActiveQrLocationForOrganization(orgA, tokenB1)).ok,
+      false
+    );
+
+    // Valid QR complaint submission (Reporter) resolves location server-side and stores source="qr"
+    const qrSubmitRes = await complaintsRoute.POST(
+      new Request("https://fixflow.example.test/api/complaints", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: "Leaking sink pipe in North Lab",
+          description: "Water pooling under the lab bench sink near SB-201.",
+          category: "plumbing",
+          priority: "high",
+          source: "qr",
+          qrToken: tokenA1,
+        }),
+      })
+    );
+    assert.equal(qrSubmitRes.status, 201);
+    assert.equal(qrSubmitRes.body.complaint.location_id, locA1Id);
+    assert.equal(qrSubmitRes.body.complaint.organization_id, orgA);
+    assert.equal(qrSubmitRes.body.complaint.source, "qr");
+    assert.equal(qrSubmitRes.body.complaint.department_id, deptPlumbingId);
+    assert.ok(qrSubmitRes.body.classification?.category);
+
+    // Manual complaint submission without QR continues working with source="web"
+    const manualSubmitRes = await complaintsRoute.POST(
+      new Request("https://fixflow.example.test/api/complaints", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: "Hallway ceiling bulb flickering",
+          description: "Main corridor lighting flickers continuously on ground floor.",
+          category: "electrical",
+          priority: "medium",
+          locationId: locA2Id,
+          source: "web",
+        }),
+      })
+    );
+    assert.equal(manualSubmitRes.status, 201);
+    assert.equal(manualSubmitRes.body.complaint.location_id, locA2Id);
+    assert.equal(manualSubmitRes.body.complaint.source, "web");
+
+    // Client locationId tampering mismatch with QR token rejected (400)
+    const tamperedLocRes = await complaintsRoute.POST(
+      new Request("https://fixflow.example.test/api/complaints", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: "Tampered location test",
+          description: "Trying to swap locationId while claiming another QR.",
+          source: "qr",
+          qrToken: tokenA1,
+          locationId: locA2Id,
+        }),
+      })
+    );
+    assert.equal(tamperedLocRes.status, 400);
+
+    // Spoofing source="qr" without qrToken, or sending qrToken with source="web", rejected (400)
+    const spoofedSourceRes = await complaintsRoute.POST(
+      new Request("https://fixflow.example.test/api/complaints", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: "Spoofed QR source test",
+          description: "Missing QR token when claiming source qr.",
+          locationId: locA1Id,
+          source: "qr",
+        }),
+      })
+    );
+    assert.equal(spoofedSourceRes.status, 400);
+
+    const mismatchedSourceRes = await complaintsRoute.POST(
+      new Request("https://fixflow.example.test/api/complaints", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: "Mismatched QR source test",
+          description: "Passing qrToken with web source should fail.",
+          source: "web",
+          qrToken: tokenA1,
+        }),
+      })
+    );
+    assert.equal(mismatchedSourceRes.status, 400);
+
+    // Simulate token rotation: old QR token fails at submission time (404), even if client held old locationId!
+    mockLocations[0].qr_token = tokenA1RotatedNew;
+    const staleRotatedSubmit = await complaintsRoute.POST(
+      new Request("https://fixflow.example.test/api/complaints", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: "Stale rotated QR test",
+          description: "Submitting with rotated QR token must fail closed.",
+          locationId: locA1Id,
+          source: "qr",
+          qrToken: tokenA1,
+        }),
+      })
+    );
+    assert.equal(staleRotatedSubmit.status, 404);
+
+    // Inactive location QR submission rejected (404)
+    const inactiveQrSubmit = await complaintsRoute.POST(
+      new Request("https://fixflow.example.test/api/complaints", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: "Inactive QR location test",
+          description: "Submitting for deactivated QR location must fail.",
+          locationId: locAInactiveId,
+          source: "qr",
+          qrToken: tokenAInactive,
+        }),
+      })
+    );
+    assert.equal(inactiveQrSubmit.status, 404);
+
+    // Cross-organization QR submission rejected (404)
+    const crossOrgQrSubmit = await complaintsRoute.POST(
+      new Request("https://fixflow.example.test/api/complaints", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          title: "Cross org QR test",
+          description: "Submitting another organization QR token must fail.",
+          locationId: locB1Id,
+          source: "qr",
+          qrToken: tokenB1,
+        }),
+      })
+    );
+    assert.equal(crossOrgQrSubmit.status, 404);
+
+    // Non-reporter (admin & technician) QR submissions rejected (403)
+    for (const nonReporterRole of ["admin", "technician"]) {
+      currentMember = {
+        userId: `${nonReporterRole}-org-a`,
+        role: nonReporterRole,
+        organization_id: orgA,
+      };
+      const nonReporterQrRes = await complaintsRoute.POST(
+        new Request("https://fixflow.example.test/api/complaints", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            title: "Role escalation QR test",
+            description: "Admin or technician must not submit QR complaints.",
+            source: "qr",
+            qrToken: tokenA1RotatedNew,
+          }),
+        })
+      );
+      assert.equal(nonReporterQrRes.status, 403);
+    }
+
+    // Verify UI wiring: /qr/[token] Report an Issue button, report page role gate, read-only lock, AI & attachments intact
+    const resolverSrc = fs.readFileSync(
+      path.join(WEB_ROOT, "components/complaints/qr-scan-resolver.tsx"),
+      "utf8"
+    );
+    assert.ok(resolverSrc.includes("Report an Issue"));
+    assert.ok(resolverSrc.includes("/dashboard/reporter/report?qr=${encodeURIComponent(cleanToken)}"));
+
+    const reportPageSrc = fs.readFileSync(
+      path.join(WEB_ROOT, "app/dashboard/reporter/report/page.tsx"),
+      "utf8"
+    );
+    assert.ok(reportPageSrc.includes('requireRoleDashboardSession("reporter", nextPath)'));
+    assert.ok(reportPageSrc.includes("resolveActiveQrLocationForOrganization"));
+
+    const reportFormSrc = fs.readFileSync(
+      path.join(WEB_ROOT, "components/complaints/report-complaint-form.tsx"),
+      "utf8"
+    );
+    assert.ok(reportFormSrc.includes('aria-readonly="true"'));
+    assert.ok(reportFormSrc.includes("Locked from QR scan"));
+    assert.ok(reportFormSrc.includes("/api/ai/classify"));
+    assert.ok(reportFormSrc.includes("/attachments/upload-url"));
+  }
+
+  console.log("[PASS] Unit suite: CSV, UTC dates, email XSS, rate limit, Bearer parser, AI intelligence, invites, preferences, outbox reliability, APP_BASE_URL, QR entry flow, QR generation/printing, and QR complaint submission");
 }
 
 function getFreePort() {
@@ -1373,9 +2298,48 @@ async function runHttpChecks() {
   });
 
   let stderrLog = "";
+  // Drain stdout so Next.js cannot block on an unread pipe buffer.
+  child.stdout.resume();
   child.stderr.on("data", (chunk) => {
     stderrLog += chunk.toString();
   });
+
+  async function stopChildProcess() {
+    if (child.exitCode !== null || child.signalCode !== null) {
+      return;
+    }
+
+    await new Promise((resolve) => {
+      let settled = false;
+      const finish = () => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(forceTimer);
+        child.stdout.destroy();
+        child.stderr.destroy();
+        resolve();
+      };
+
+      child.once("close", finish);
+      child.once("error", finish);
+
+      try {
+        child.kill("SIGTERM");
+      } catch {
+        finish();
+        return;
+      }
+
+      const forceTimer = setTimeout(() => {
+        try {
+          child.kill("SIGKILL");
+        } catch {
+          // Process already exited
+        }
+        finish();
+      }, 3_000);
+    });
+  }
 
   try {
     await waitForHealth(baseUrl);
@@ -1433,6 +2397,37 @@ async function runHttpChecks() {
       );
     }
 
+    // Unauthenticated /qr/[token] must redirect to /login preserving the full QR destination
+    const testQrToken = "a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718";
+    const qrRedirectRes = await fetch(`${baseUrl}/qr/${testQrToken}`, {
+      redirect: "manual",
+    });
+    assert.ok(
+      qrRedirectRes.status === 307 || qrRedirectRes.status === 302,
+      `Expected redirect on unauthenticated /qr/[token], got ${qrRedirectRes.status}`
+    );
+    const qrLoginLocation = qrRedirectRes.headers.get("location") ?? "";
+    assert.equal(
+      qrLoginLocation,
+      `/login?next=${encodeURIComponent(`/qr/${testQrToken}`)}`
+    );
+    const qrLoginPageRes = await fetch(`${baseUrl}${qrLoginLocation}`);
+    assert.equal(qrLoginPageRes.status, 200);
+
+    // Direct unauthenticated /dashboard/reporter/report?qr=<token> also preserves full query in ?next=
+    const reportQrRedirectRes = await fetch(
+      `${baseUrl}/dashboard/reporter/report?qr=${encodeURIComponent(testQrToken)}`,
+      { redirect: "manual" }
+    );
+    assert.ok(
+      reportQrRedirectRes.status === 307 || reportQrRedirectRes.status === 302,
+      `Expected redirect on unauthenticated /dashboard/reporter/report?qr=..., got ${reportQrRedirectRes.status}`
+    );
+    assert.equal(
+      reportQrRedirectRes.headers.get("location") ?? "",
+      `/login?next=${encodeURIComponent(`/dashboard/reporter/report?qr=${testQrToken}`)}`
+    );
+
     for (const p of [
       "/dashboard",
       "/dashboard/admin",
@@ -1478,6 +2473,9 @@ async function runHttpChecks() {
       ["GET", "/api/admin/members"],
       ["GET", "/api/organization/settings"],
       ["PATCH", "/api/organization/settings"],
+      ["GET", "/api/locations"],
+      ["GET", "/api/locations/qr/a1b2c3d4e5f60718293a4b5c6d7e8f90a1b2c3d4e5f60718"],
+      ["POST", "/api/locations/11111111-1111-4111-8111-111111111111/qr"],
       ["GET", "/api/invites"],
       ["POST", "/api/invites/accept"],
       ["DELETE", "/api/invites/11111111-1111-4111-8111-111111111111"],
@@ -1563,7 +2561,7 @@ async function runHttpChecks() {
     }
     throw err;
   } finally {
-    child.kill("SIGTERM");
+    await stopChildProcess();
   }
 }
 

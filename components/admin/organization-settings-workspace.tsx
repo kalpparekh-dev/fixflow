@@ -4,6 +4,8 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { AuthAlert } from "@/components/auth/auth-alert";
 import { formatShortDateTime } from "@/components/dashboard/formatters";
+import { QrCodeModal, type QrModalLocation } from "@/components/admin/qr-code-modal";
+import { buildLocationQrUrl } from "@/lib/qr/qrcode";
 
 export interface OrgSettingsData {
   id: string;
@@ -42,6 +44,8 @@ interface OrganizationSettingsWorkspaceProps {
   initialOrg: OrgSettingsData;
   initialDepartments: AdminDepartmentRow[];
   initialLocations: AdminLocationRow[];
+  appBaseUrl: string;
+  isProductionEnv: boolean;
 }
 
 const ORG_TYPE_OPTIONS = [
@@ -56,6 +60,8 @@ export function OrganizationSettingsWorkspace({
   initialOrg,
   initialDepartments,
   initialLocations,
+  appBaseUrl,
+  isProductionEnv,
 }: OrganizationSettingsWorkspaceProps) {
   const router = useRouter();
   const [activeTab, setActiveTab] = useState<
@@ -98,6 +104,10 @@ export function OrganizationSettingsWorkspace({
   const [locError, setLocError] = useState<string | null>(null);
   const [locSuccess, setLocSuccess] = useState<string | null>(null);
   const [copiedQrId, setCopiedQrId] = useState<string | null>(null);
+  const [selectedQrLocId, setSelectedQrLocId] = useState<string | null>(null);
+  const selectedQrLoc: QrModalLocation | null = selectedQrLocId
+    ? locations.find((l) => l.id === selectedQrLocId) ?? null
+    : null;
 
   function resetOrgForm() {
     setName(initialOrg.name);
@@ -460,10 +470,22 @@ export function OrganizationSettingsWorkspace({
   }
 
   function handleCopyQrPath(loc: AdminLocationRow) {
-    const path = `/api/locations/qr/${loc.qrToken}`;
-    const full =
-      typeof window !== "undefined" ? `${window.location.origin}${path}` : path;
-    void navigator.clipboard?.writeText(full);
+    if (!loc.isActive) {
+      setLocError("Activate this location before copying its QR URL.");
+      return;
+    }
+    const res = buildLocationQrUrl({
+      token: loc.qrToken,
+      serverAppBaseUrl: appBaseUrl,
+      browserOrigin: typeof window !== "undefined" ? window.location.origin : null,
+      isProduction: isProductionEnv,
+    });
+    if (!res.ok) {
+      setLocError(res.error);
+      return;
+    }
+    setLocError(null);
+    void navigator.clipboard?.writeText(res.url);
     setCopiedQrId(loc.id);
     setTimeout(() => setCopiedQrId(null), 2000);
   }
@@ -1053,22 +1075,35 @@ export function OrganizationSettingsWorkspace({
                           </span>
                         </td>
                         <td className="py-3 px-2 whitespace-nowrap space-x-2">
-                          <button
-                            type="button"
-                            onClick={() => handleCopyQrPath(loc)}
-                            className="rounded-full border border-light-grey bg-ivory px-3 py-1 text-[11px] font-medium text-charcoal hover:border-sage"
-                          >
-                            {copiedQrId === loc.id ? "Copied" : "Copy QR URL"}
-                          </button>
-                          {loc.isActive && (
-                            <button
-                              type="button"
-                              onClick={() => void handleRotateQr(loc)}
-                              disabled={locBusy}
-                              className="rounded-full border border-light-grey bg-white px-3 py-1 text-[11px] font-medium text-charcoal-muted hover:text-charcoal"
-                            >
-                              Rotate Token
-                            </button>
+                          {loc.isActive ? (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => setSelectedQrLocId(loc.id)}
+                                className="rounded-full border border-sage bg-mint px-3 py-1 text-[11px] font-medium text-charcoal hover:bg-sage/40"
+                              >
+                                View QR Code
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleCopyQrPath(loc)}
+                                className="rounded-full border border-light-grey bg-ivory px-3 py-1 text-[11px] font-medium text-charcoal hover:border-sage"
+                              >
+                                {copiedQrId === loc.id ? "Copied" : "Copy QR URL"}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => void handleRotateQr(loc)}
+                                disabled={locBusy}
+                                className="rounded-full border border-light-grey bg-white px-3 py-1 text-[11px] font-medium text-charcoal-muted hover:text-charcoal"
+                              >
+                                Rotate Token
+                              </button>
+                            </>
+                          ) : (
+                            <span className="text-[11px] text-charcoal-muted">
+                              Inactive (QR disabled)
+                            </span>
                           )}
                         </td>
                         <td className="py-3 pl-2 text-right whitespace-nowrap space-x-2">
@@ -1097,6 +1132,21 @@ export function OrganizationSettingsWorkspace({
             )}
           </section>
         </div>
+      )}
+
+      {selectedQrLoc && (
+        <QrCodeModal
+          location={selectedQrLoc}
+          organizationName={initialOrg.name}
+          serverAppBaseUrl={appBaseUrl}
+          isProductionEnv={isProductionEnv}
+          rotating={locBusy}
+          onRotateToken={async (loc) => {
+            const full = locations.find((item) => item.id === loc.id);
+            if (full) await handleRotateQr(full);
+          }}
+          onClose={() => setSelectedQrLocId(null)}
+        />
       )}
     </div>
   );

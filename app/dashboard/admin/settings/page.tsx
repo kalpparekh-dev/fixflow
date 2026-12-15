@@ -11,6 +11,7 @@ import { DashboardShell } from "@/components/dashboard/dashboard-shell";
 import { DashboardSkeleton } from "@/components/dashboard/dashboard-skeleton";
 import { requireRoleDashboardSession } from "@/lib/auth/web-auth";
 import { getUserNotificationsPreview } from "@/lib/dashboard/queries";
+import { getAppBaseUrl } from "@/lib/env";
 import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
@@ -104,6 +105,13 @@ async function AdminSettingsContent() {
     })
   );
 
+  let appBaseUrl = "";
+  try {
+    appBaseUrl = getAppBaseUrl();
+  } catch {
+    appBaseUrl = "";
+  }
+
   return (
     <DashboardShell
       session={session}
@@ -121,6 +129,8 @@ async function AdminSettingsContent() {
           initialOrg={initialOrg}
           initialDepartments={initialDepartments}
           initialLocations={initialLocations}
+          appBaseUrl={appBaseUrl}
+          isProductionEnv={process.env.NODE_ENV === "production"}
         />
       )}
     </DashboardShell>

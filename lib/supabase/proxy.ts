@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import type { Database } from "@/types/database";
 
-const PROTECTED_PREFIXES = ["/onboarding", "/dashboard"];
+const PROTECTED_PREFIXES = ["/onboarding", "/dashboard", "/qr"];
 const GUEST_ONLY_PATHS = ["/login", "/signup"];
 
 function copyCookies(source: NextResponse, target: NextResponse): void {

@@ -39,6 +39,7 @@ export async function GET(
   const { data: location, error } = await supabase
     .from("locations")
     .select("id, name, building, floor, room_code, parent_location_id")
+    .eq("organization_id", auth.context.profile.organization_id)
     .eq("qr_token", token)
     .eq("is_active", true)
     .maybeSingle();

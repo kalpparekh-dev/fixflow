@@ -37,3 +37,24 @@ body {
   color: var(--charcoal);
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
 }
+
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+
+  #fixflow-qr-print-sheet,
+  #fixflow-qr-print-sheet * {
+    visibility: visible !important;
+  }
+
+  #fixflow-qr-print-sheet {
+    position: fixed !important;
+    inset: 0 !important;
+    margin: auto !important;
+    width: 100% !important;
+    background: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

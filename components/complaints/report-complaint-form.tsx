@@ -8,6 +8,7 @@ import { FeatureIcon } from "@/components/icons";
 import type {
   DepartmentOption,
   LocationOption,
+  QrReportLocationContext,
 } from "@/lib/dashboard/complaints";
 import { createClient } from "@/lib/supabase/client";
 
@@ -77,6 +78,7 @@ interface DuplicateSuggestionItem {
 interface ReportComplaintFormProps {
   departments: DepartmentOption[];
   locations: LocationOption[];
+  qrContext?: QrReportLocationContext | null;
 }
 
 function formatFileSize(bytes: number): string {
@@ -88,17 +90,20 @@ function formatFileSize(bytes: number): string {
 export function ReportComplaintForm({
   departments,
   locations,
+  qrContext = null,
 }: ReportComplaintFormProps) {
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const previewUrlsRef = useRef<string[]>([]);
 
+  const isQrFlow = Boolean(qrContext);
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [category, setCategory] = useState("general");
   const [priority, setPriority] = useState("medium");
   const [departmentId, setDepartmentId] = useState("");
-  const [locationId, setLocationId] = useState("");
+  const [locationId, setLocationId] = useState(qrContext?.location.id ?? "");
+  const effectiveLocationId = qrContext ? qrContext.location.id : locationId;
   const [images, setImages] = useState<SelectedImageItem[]>([]);
 
   const [aiLoading, setAiLoading] = useState(false);
@@ -214,7 +219,7 @@ export function ReportComplaintForm({
             description: trimmedDesc,
             category,
             departmentId: departmentId || null,
-            locationId: locationId || null,
+            locationId: effectiveLocationId || null,
           }),
         }).catch(() => null),
       ]);
@@ -294,8 +299,9 @@ export function ReportComplaintForm({
           category,
           priority,
           departmentId: departmentId || null,
-          locationId: locationId || null,
-          source: "web",
+          locationId: effectiveLocationId || null,
+          source: qrContext ? "qr" : "web",
+          ...(qrContext ? { qrToken: qrContext.token } : {}),
         }),
       });
 
@@ -471,6 +477,49 @@ export function ReportComplaintForm({
             route and resolve the issue quickly.
           </p>
         </div>
+
+        {qrContext && (
+          <div className="rounded-2xl border border-sage bg-pale-mint/55 p-4 sm:p-5">
+            <input type="hidden" name="source" value="qr" />
+            <input type="hidden" name="locationId" value={qrContext.location.id} />
+            <input type="hidden" name="qrToken" value={qrContext.token} />
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs font-semibold tracking-wider text-sage-deep uppercase">
+                QR-Verified Location
+              </p>
+              <span className="rounded-full border border-sage bg-white px-3 py-0.5 text-[11px] font-medium text-charcoal">
+                Locked from QR scan
+              </span>
+            </div>
+            <p className="mt-2 text-base font-semibold text-charcoal">
+              {qrContext.location.name}
+            </p>
+            <dl className="mt-2 grid grid-cols-1 gap-x-6 gap-y-1 text-xs text-charcoal-muted sm:grid-cols-2">
+              <div>
+                <dt className="inline font-medium text-charcoal">Organization: </dt>
+                <dd className="inline">{qrContext.organizationName}</dd>
+              </div>
+              {qrContext.location.building && (
+                <div>
+                  <dt className="inline font-medium text-charcoal">Building: </dt>
+                  <dd className="inline">{qrContext.location.building}</dd>
+                </div>
+              )}
+              {qrContext.location.floor && (
+                <div>
+                  <dt className="inline font-medium text-charcoal">Floor: </dt>
+                  <dd className="inline">{qrContext.location.floor}</dd>
+                </div>
+              )}
+              {qrContext.location.roomCode && (
+                <div>
+                  <dt className="inline font-medium text-charcoal">Room: </dt>
+                  <dd className="inline">{qrContext.location.roomCode}</dd>
+                </div>
+              )}
+            </dl>
+          </div>
+        )}
 
         {formError && <AuthAlert variant="error" message={formError} />}
         {submitStage && !formError && (
@@ -715,27 +764,42 @@ export function ReportComplaintForm({
               htmlFor="complaint-location"
               className="block text-sm font-medium text-charcoal"
             >
-              Location (optional)
+              {isQrFlow ? "Location (locked by QR code)" : "Location (optional)"}
             </label>
-            <select
-              id="complaint-location"
-              name="locationId"
-              disabled={submitting || Boolean(createdTicket)}
-              value={locationId}
-              onChange={(e) => setLocationId(e.target.value)}
-              className="mt-1.5 block w-full rounded-xl border border-light-grey bg-ivory/60 px-3.5 py-2.5 text-sm text-charcoal transition-colors focus:border-sage focus:bg-white focus:outline-none disabled:opacity-60"
-            >
-              <option value="">
-                {locations.length > 0
-                  ? "Select a location"
-                  : "No active locations configured"}
-              </option>
-              {locations.map((loc) => (
-                <option key={loc.id} value={loc.id}>
-                  {loc.label}
+            {qrContext ? (
+              <div
+                id="complaint-location"
+                aria-readonly="true"
+                className="mt-1.5 flex w-full items-center justify-between gap-2 rounded-xl border border-sage/70 bg-pale-mint/35 px-3.5 py-2.5 text-sm text-charcoal"
+              >
+                <span className="truncate font-medium">
+                  {qrContext.location.label}
+                </span>
+                <span className="shrink-0 rounded-full border border-sage/70 bg-white px-2.5 py-0.5 text-[11px] font-medium text-charcoal-muted">
+                  Read-only
+                </span>
+              </div>
+            ) : (
+              <select
+                id="complaint-location"
+                name="locationId"
+                disabled={submitting || Boolean(createdTicket)}
+                value={locationId}
+                onChange={(e) => setLocationId(e.target.value)}
+                className="mt-1.5 block w-full rounded-xl border border-light-grey bg-ivory/60 px-3.5 py-2.5 text-sm text-charcoal transition-colors focus:border-sage focus:bg-white focus:outline-none disabled:opacity-60"
+              >
+                <option value="">
+                  {locations.length > 0
+                    ? "Select a location"
+                    : "No active locations configured"}
                 </option>
-              ))}
-            </select>
+                {locations.map((loc) => (
+                  <option key={loc.id} value={loc.id}>
+                    {loc.label}
+                  </option>
+                ))}
+              </select>
+            )}
           </div>
         </div>
 

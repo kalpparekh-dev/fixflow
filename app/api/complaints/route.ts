@@ -14,6 +14,7 @@ import {
 import { requireOrganizationMember } from "@/lib/auth/session";
 import { resolveDepartmentForCategory } from "@/lib/complaints/department-mapper";
 import { processEmailOutboxBatch } from "@/lib/email/outbox-worker";
+import { QR_TOKEN_REGEX } from "@/lib/qr/qrcode";
 import { createClient } from "@/lib/supabase/server";
 
 export async function GET(request: Request) {
@@ -102,6 +103,7 @@ export async function POST(request: Request) {
     category?: unknown;
     priority?: unknown;
     source?: unknown;
+    qrToken?: unknown;
   }>(request, 12_288);
   if (!parsed.ok) {
     return parsed.response;
@@ -125,8 +127,12 @@ export async function POST(request: Request) {
       : null;
   const rawSource =
     typeof parsed.data.source === "string"
-      ? parsed.data.source.trim()
+      ? parsed.data.source.trim().toLowerCase()
       : "web";
+  const rawQrToken = parsed.data.qrToken;
+  const hasQrTokenField =
+    rawQrToken !== undefined && rawQrToken !== null && rawQrToken !== "";
+  const cleanQrToken = typeof rawQrToken === "string" ? rawQrToken.trim() : "";
 
   if (
     title.length < FIELD_LIMITS.titleMin ||
@@ -157,8 +163,14 @@ export async function POST(request: Request) {
   if (!VALID_SOURCES.has(rawSource)) {
     return NextResponse.json({ error: "Invalid source" }, { status: 400 });
   }
+  if (hasQrTokenField && rawSource !== "qr") {
+    return NextResponse.json(
+      { error: "QR token can only be used with QR complaint submissions" },
+      { status: 400 }
+    );
+  }
 
-  const locationId = isValidUuid(rawLocationId) ? rawLocationId.trim() : null;
+  let locationId = isValidUuid(rawLocationId) ? rawLocationId.trim() : null;
   let departmentId = isValidUuid(rawDepartmentId)
     ? rawDepartmentId.trim()
     : null;
@@ -167,7 +179,51 @@ export async function POST(request: Request) {
   const supabase = await createClient();
   const orgId = auth.context.profile.organization_id;
 
-  if (locationId) {
+  if (source === "qr") {
+    if (auth.context.profile.role !== "reporter") {
+      return NextResponse.json(
+        { error: "Only Reporter accounts can submit complaints via QR code" },
+        { status: 403 }
+      );
+    }
+
+    if (!cleanQrToken || !QR_TOKEN_REGEX.test(cleanQrToken)) {
+      return NextResponse.json(
+        { error: "Valid QR token is required for QR complaint submissions" },
+        { status: 400 }
+      );
+    }
+
+    const { data: qrLoc, error: qrLocError } = await supabase
+      .from("locations")
+      .select("id")
+      .eq("organization_id", orgId)
+      .eq("qr_token", cleanQrToken)
+      .eq("is_active", true)
+      .maybeSingle();
+
+    if (qrLocError) {
+      return sanitizeDbErrorResponse(qrLocError, "Unable to validate QR location");
+    }
+    if (!qrLoc) {
+      return NextResponse.json(
+        {
+          error:
+            "This QR location is invalid, rotated, deactivated, or does not belong to your organization",
+        },
+        { status: 404 }
+      );
+    }
+    if (locationId && locationId !== qrLoc.id) {
+      return NextResponse.json(
+        { error: "Submitted location does not match the scanned QR code" },
+        { status: 400 }
+      );
+    }
+
+    // Bind locationId strictly to the server-validated QR location.
+    locationId = qrLoc.id;
+  } else if (locationId) {
     const { data: loc, error: locError } = await supabase
       .from("locations")
       .select("id")

@@ -5,6 +5,7 @@ import {
   VALID_PRIORITIES,
 } from "@/lib/api/validation";
 import type { DashboardAuthSession } from "@/lib/auth/web-auth";
+import { QR_TOKEN_REGEX } from "@/lib/qr/qrcode";
 import { createClient } from "@/lib/supabase/server";
 
 const DATE_ONLY_REGEX = /^\d{4}-\d{2}-\d{2}$/;
@@ -31,6 +32,12 @@ export interface ComplaintFormOptions {
   departments: DepartmentOption[];
   locations: LocationOption[];
   error: string | null;
+}
+
+export interface QrReportLocationContext {
+  token: string;
+  organizationName: string;
+  location: LocationOption;
 }
 
 export interface ComplaintListFilters {
@@ -213,6 +220,59 @@ export async function getComplaintFormOptions(
       label: buildLocationLabel(l),
     })),
     error: null,
+  };
+}
+
+export async function resolveActiveQrLocationForOrganization(
+  organizationId: string,
+  rawToken: string
+): Promise<
+  | { ok: true; location: LocationOption }
+  | { ok: false; error: string }
+> {
+  const cleanToken = rawToken.trim();
+  if (!QR_TOKEN_REGEX.test(cleanToken)) {
+    return {
+      ok: false,
+      error:
+        "This QR code link is invalid or malformed. Ask your facility administrator for an updated QR code.",
+    };
+  }
+
+  const supabase = await createClient();
+  const { data: loc, error } = await supabase
+    .from("locations")
+    .select("id, name, building, floor, room_code")
+    .eq("organization_id", organizationId)
+    .eq("qr_token", cleanToken)
+    .eq("is_active", true)
+    .maybeSingle();
+
+  if (error) {
+    return {
+      ok: false,
+      error: "Unable to verify the scanned QR location right now. Please try again.",
+    };
+  }
+
+  if (!loc) {
+    return {
+      ok: false,
+      error:
+        "This QR location is invalid, has been rotated or deactivated, or does not belong to your organization.",
+    };
+  }
+
+  return {
+    ok: true,
+    location: {
+      id: loc.id,
+      name: loc.name,
+      building: loc.building,
+      floor: loc.floor,
+      roomCode: loc.room_code,
+      label: buildLocationLabel(loc),
+    },
   };
 }
 

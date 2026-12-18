@@ -4,9 +4,9 @@ interface AuthAlertProps {
 }
 
 const VARIANT_CLASSES: Record<AuthAlertProps["variant"], string> = {
-  error: "border-[#E6C5C5] bg-[#FBF4F4] text-[#7A2727]",
-  success: "border-sage bg-pale-mint/80 text-charcoal",
-  info: "border-light-grey bg-cream/85 text-charcoal",
+  error: "border-error-border bg-error-soft text-error-ink",
+  success: "border-cobalt-border bg-cobalt-soft text-cobalt",
+  info: "border-ink/25 bg-neon-soft text-ink",
 };
 
 export function AuthAlert({ variant, message }: AuthAlertProps) {

@@ -9,15 +9,15 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-light-grey bg-ivory/92 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b-2 border-ink bg-white/95 backdrop-blur-md">
       <div className="mx-auto flex h-18 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           href="#top"
-          className="flex items-center gap-2.5 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-sage"
+          className="flex items-center gap-2.5 rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-cobalt"
         >
           <FixFlowMark className="h-9 w-9 shrink-0" />
           <div className="flex flex-col">
-            <span className="text-lg font-semibold tracking-tight text-charcoal">
+            <span className="text-lg font-bold tracking-tight text-ink">
               FixFlow
             </span>
           </div>
@@ -28,7 +28,7 @@ export function Navbar() {
             <a
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-charcoal-muted transition-colors hover:text-charcoal"
+              className="text-sm font-semibold text-ink transition-colors hover:text-cobalt"
             >
               {item.label}
             </a>
@@ -38,13 +38,13 @@ export function Navbar() {
         <div className="hidden items-center gap-3 md:flex">
           <a
             href="#features"
-            className="rounded-full border border-light-grey bg-white px-4 py-2 text-sm font-medium text-charcoal transition-colors hover:border-sage hover:bg-pale-mint/50"
+            className="rounded-full border border-ink bg-white px-4 py-2 text-sm font-semibold text-ink transition-colors hover:bg-neon"
           >
             Platform Overview
           </a>
           <a
             href="#how-it-works"
-            className="rounded-full bg-charcoal px-4.5 py-2 text-sm font-medium text-white transition-colors hover:bg-charcoal/90"
+            className="rounded-full bg-cobalt px-4.5 py-2 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-cobalt-hover"
           >
             See Workflow
           </a>
@@ -56,7 +56,7 @@ export function Navbar() {
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-drawer"
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-light-grey bg-white text-charcoal transition-colors hover:bg-cream md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-ink bg-white text-ink transition-colors hover:bg-neon md:hidden"
         >
           {mobileOpen ? <CloseIcon /> : <MenuIcon />}
         </button>
@@ -65,7 +65,7 @@ export function Navbar() {
       {mobileOpen && (
         <div
           id="mobile-nav-drawer"
-          className="border-t border-light-grey bg-white px-4 py-5 md:hidden"
+          className="border-t border-neutral-grey bg-surface-grey px-4 py-5 md:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
             {NAV_LINKS.map((item) => (
@@ -73,23 +73,23 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="rounded-xl px-3.5 py-2.5 text-sm font-medium text-charcoal transition-colors hover:bg-cream"
+                className="rounded-xl px-3.5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-white"
               >
                 {item.label}
               </a>
             ))}
-            <div className="mt-3 flex flex-col gap-2.5 border-t border-light-grey pt-4">
+            <div className="mt-3 flex flex-col gap-2.5 border-t border-neutral-grey pt-4">
               <a
                 href="#features"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-full border border-light-grey bg-ivory px-4 py-2.5 text-center text-sm font-medium text-charcoal"
+                className="rounded-full border border-ink bg-white px-4 py-2.5 text-center text-sm font-semibold text-ink"
               >
                 Platform Overview
               </a>
               <a
                 href="#how-it-works"
                 onClick={() => setMobileOpen(false)}
-                className="rounded-full bg-charcoal px-4 py-2.5 text-center text-sm font-medium text-white"
+                className="rounded-full bg-cobalt px-4 py-2.5 text-center text-sm font-semibold text-white"
               >
                 See Workflow
               </a>

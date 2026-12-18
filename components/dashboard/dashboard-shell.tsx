@@ -313,10 +313,10 @@ export function DashboardShell({
         >
           <FixFlowMark className="h-8 w-8 shrink-0" />
           <div>
-            <span className="block text-base font-semibold tracking-tight text-charcoal">
+            <span className="block text-base font-bold tracking-tight text-ink">
               FixFlow
             </span>
-            <span className="block text-[11px] text-charcoal-subtle">
+            <span className="block text-[11px] font-medium text-muted">
               {session.organization.name}
             </span>
           </div>
@@ -328,8 +328,8 @@ export function DashboardShell({
             onClick={() => setMobileMenuOpen(false)}
             className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
               isDashboardActive
-                ? "border border-sage/60 bg-pale-mint text-charcoal"
-                : "text-charcoal-muted hover:bg-cream/70 hover:text-charcoal"
+                ? "bg-cobalt font-semibold text-white shadow-2xs"
+                : "text-ink-soft hover:bg-cobalt-soft hover:text-cobalt"
             }`}
           >
             <span>Dashboard</span>
@@ -340,8 +340,8 @@ export function DashboardShell({
             onClick={() => setMobileMenuOpen(false)}
             className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
               isComplaintsActive
-                ? "border border-sage/60 bg-pale-mint text-charcoal"
-                : "text-charcoal-muted hover:bg-cream/70 hover:text-charcoal"
+                ? "bg-cobalt font-semibold text-white shadow-2xs"
+                : "text-ink-soft hover:bg-cobalt-soft hover:text-cobalt"
             }`}
           >
             <span>{complaintsLabel}</span>
@@ -354,8 +354,8 @@ export function DashboardShell({
                 onClick={() => setMobileMenuOpen(false)}
                 className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                   isAnalyticsActive
-                    ? "border border-sage/60 bg-pale-mint text-charcoal"
-                    : "text-charcoal-muted hover:bg-cream/70 hover:text-charcoal"
+                    ? "bg-cobalt font-semibold text-white shadow-2xs"
+                    : "text-ink-soft hover:bg-cobalt-soft hover:text-cobalt"
                 }`}
               >
                 <span>Analytics &amp; Reports</span>
@@ -365,8 +365,8 @@ export function DashboardShell({
                 onClick={() => setMobileMenuOpen(false)}
                 className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                   isMembersActive
-                    ? "border border-sage/60 bg-pale-mint text-charcoal"
-                    : "text-charcoal-muted hover:bg-cream/70 hover:text-charcoal"
+                    ? "bg-cobalt font-semibold text-white shadow-2xs"
+                    : "text-ink-soft hover:bg-cobalt-soft hover:text-cobalt"
                 }`}
               >
                 <span>Members &amp; Invites</span>
@@ -376,8 +376,8 @@ export function DashboardShell({
                 onClick={() => setMobileMenuOpen(false)}
                 className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                   isOrgSettingsActive
-                    ? "border border-sage/60 bg-pale-mint text-charcoal"
-                    : "text-charcoal-muted hover:bg-cream/70 hover:text-charcoal"
+                    ? "bg-cobalt font-semibold text-white shadow-2xs"
+                    : "text-ink-soft hover:bg-cobalt-soft hover:text-cobalt"
                 }`}
               >
                 <span>Organization Settings</span>
@@ -387,8 +387,8 @@ export function DashboardShell({
                 onClick={() => setMobileMenuOpen(false)}
                 className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                   isAuditLogsActive
-                    ? "border border-sage/60 bg-pale-mint text-charcoal"
-                    : "text-charcoal-muted hover:bg-cream/70 hover:text-charcoal"
+                    ? "bg-cobalt font-semibold text-white shadow-2xs"
+                    : "text-ink-soft hover:bg-cobalt-soft hover:text-cobalt"
                 }`}
               >
                 <span>Audit Logs</span>
@@ -402,8 +402,8 @@ export function DashboardShell({
               onClick={() => setMobileMenuOpen(false)}
               className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                 isReportActive
-                  ? "border border-sage/60 bg-pale-mint text-charcoal"
-                  : "text-charcoal-muted hover:bg-cream/70 hover:text-charcoal"
+                  ? "bg-cobalt font-semibold text-white shadow-2xs"
+                  : "text-ink-soft hover:bg-cobalt-soft hover:text-cobalt"
               }`}
             >
               <span>Report a Problem</span>
@@ -416,13 +416,13 @@ export function DashboardShell({
             className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
               pathname === "/dashboard/notifications" ||
               (role !== "admin" && pathname.startsWith("/dashboard/notifications"))
-                ? "border border-sage/60 bg-pale-mint text-charcoal"
-                : "text-charcoal-muted hover:bg-cream/70 hover:text-charcoal"
+                ? "bg-cobalt font-semibold text-white shadow-2xs"
+                : "text-ink-soft hover:bg-cobalt-soft hover:text-cobalt"
             }`}
           >
             <span>Notifications</span>
             {liveUnreadCount > 0 && (
-              <span className="rounded-full bg-pale-mint px-2 py-0.5 font-mono text-[11px] font-semibold text-charcoal">
+              <span className="rounded-full border border-ink bg-neon px-2 py-0.5 font-mono text-[11px] font-bold text-ink">
                 {liveUnreadCount}
               </span>
             )}
@@ -434,8 +434,8 @@ export function DashboardShell({
               onClick={() => setMobileMenuOpen(false)}
               className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                 pathname === "/dashboard/notifications/preferences"
-                  ? "border border-sage/60 bg-pale-mint text-charcoal"
-                  : "text-charcoal-muted hover:bg-cream/70 hover:text-charcoal"
+                  ? "bg-cobalt font-semibold text-white shadow-2xs"
+                  : "text-ink-soft hover:bg-cobalt-soft hover:text-cobalt"
               }`}
             >
               <span>Notification Preferences</span>
@@ -447,8 +447,8 @@ export function DashboardShell({
             onClick={() => setMobileMenuOpen(false)}
             className={`flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
               pathname === "/onboarding"
-                ? "border border-sage/60 bg-pale-mint text-charcoal"
-                : "text-charcoal-muted hover:bg-cream/70 hover:text-charcoal"
+                ? "bg-cobalt font-semibold text-white shadow-2xs"
+                : "text-ink-soft hover:bg-cobalt-soft hover:text-cobalt"
             }`}
           >
             <span>Profile / Account</span>
@@ -457,25 +457,25 @@ export function DashboardShell({
           <div
             aria-disabled="true"
             title="Settings will be implemented in an upcoming milestone"
-            className="flex cursor-not-allowed items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-charcoal-subtle/75"
+            className="flex cursor-not-allowed items-center justify-between rounded-xl px-3.5 py-2.5 text-sm font-medium text-muted/75"
           >
             <span>Settings</span>
-            <span className="rounded-full border border-light-grey bg-ivory px-2 py-0.5 text-[10px] font-semibold uppercase">
+            <span className="rounded-full border border-neutral-grey bg-surface-grey px-2 py-0.5 text-[10px] font-semibold uppercase">
               Soon
             </span>
           </div>
         </nav>
       </div>
 
-      <div className="space-y-3 border-t border-light-grey pt-4">
-        <div className="rounded-2xl bg-cream/70 px-3.5 py-3">
+      <div className="space-y-3 border-t border-neutral-grey pt-4">
+        <div className="rounded-2xl border border-neutral-grey bg-surface-grey px-3.5 py-3 shadow-2xs">
           <div className="flex items-center justify-between gap-2">
-            <span className="truncate text-xs font-semibold text-charcoal">
+            <span className="truncate text-xs font-semibold text-ink">
               {displayName}
             </span>
             <RoleBadge role={role} />
           </div>
-          <p className="mt-1 truncate text-[11px] text-charcoal-subtle">
+          <p className="mt-1 truncate text-[11px] text-muted">
             {session.email}
           </p>
         </div>
@@ -483,7 +483,7 @@ export function DashboardShell({
         <form action="/auth/signout" method="post">
           <button
             type="submit"
-            className="w-full rounded-full border border-light-grey bg-ivory px-4 py-2 text-xs font-medium text-charcoal transition-colors hover:border-sage hover:bg-cream"
+            className="w-full rounded-full border border-ink bg-white px-4 py-2 text-xs font-semibold text-ink transition-colors hover:bg-neon"
           >
             Sign out
           </button>
@@ -493,9 +493,9 @@ export function DashboardShell({
   );
 
   return (
-    <div className="min-h-screen bg-ivory text-charcoal lg:flex">
+    <div className="min-h-screen bg-surface-grey text-ink lg:flex">
       {/* Desktop sidebar */}
-      <aside className="hidden w-64 shrink-0 border-r border-light-grey bg-white lg:block">
+      <aside className="hidden w-64 shrink-0 border-r-2 border-ink bg-white lg:block">
         <div className="sticky top-0 h-screen">{sidebarContent}</div>
       </aside>
 
@@ -503,16 +503,16 @@ export function DashboardShell({
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-charcoal/25 backdrop-blur-xs"
+            className="fixed inset-0 bg-ink/35 backdrop-blur-xs"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <aside className="relative z-10 h-full w-72 max-w-[85vw] border-r border-light-grey bg-white shadow-xl">
+          <aside className="relative z-10 h-full w-72 max-w-[85vw] border-r-2 border-ink bg-white shadow-xl">
             <div className="flex items-center justify-end px-4 pt-3">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
                 aria-label="Close navigation menu"
-                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-light-grey bg-ivory text-charcoal"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-neutral-grey bg-white text-ink hover:bg-surface-grey"
               >
                 <CloseIcon />
               </button>
@@ -524,27 +524,27 @@ export function DashboardShell({
 
       {/* Main content area */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 border-b border-light-grey bg-ivory/95 backdrop-blur-md">
+        <header className="sticky top-0 z-30 border-b-2 border-ink bg-white/95 backdrop-blur-md">
           <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6 lg:px-8">
             <div className="flex min-w-0 items-center gap-3">
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
                 aria-label="Open navigation menu"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-light-grey bg-white text-charcoal hover:bg-cream lg:hidden"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-ink bg-white text-ink hover:bg-neon lg:hidden"
               >
                 <MenuIcon />
               </button>
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <h1 className="truncate text-lg font-semibold tracking-tight text-charcoal sm:text-xl">
+                  <h1 className="truncate text-lg font-bold tracking-tight text-ink sm:text-xl">
                     {pageTitle}
                   </h1>
-                  <span className="hidden rounded-full border border-light-grey bg-white px-2.5 py-0.5 text-xs font-medium text-charcoal-muted sm:inline-flex">
+                  <span className="hidden rounded-full border border-ink bg-neon px-2.5 py-0.5 text-xs font-bold text-ink sm:inline-flex">
                     {session.organization.name}
                   </span>
                 </div>
-                <p className="truncate text-xs text-charcoal-muted">
+                <p className="truncate text-xs text-muted">
                   {pageSubtitle}
                 </p>
               </div>
@@ -561,24 +561,24 @@ export function DashboardShell({
                   }}
                   aria-label="Toggle notifications"
                   aria-expanded={notificationsOpen}
-                  className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-light-grey bg-white text-charcoal transition-colors hover:border-sage hover:bg-pale-mint/40"
+                  className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-neutral-grey bg-white text-ink transition-colors hover:border-cobalt hover:bg-cobalt-soft hover:text-cobalt"
                 >
                   <BellIcon />
                   {liveUnreadCount > 0 && (
-                    <span className="absolute -top-1 -right-1 inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-charcoal px-1 font-mono text-[10px] font-semibold text-white">
+                    <span className="absolute -top-1 -right-1 inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-cobalt px-1 font-mono text-[10px] font-bold text-white ring-2 ring-white">
                       {liveUnreadCount > 9 ? "9+" : liveUnreadCount}
                     </span>
                   )}
                 </button>
 
                 {notificationsOpen && (
-                  <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-light-grey bg-white p-4 shadow-lg">
-                    <div className="flex items-center justify-between gap-2 border-b border-light-grey pb-2.5">
-                      <span className="text-sm font-semibold text-charcoal">
+                  <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] rounded-2xl border-2 border-ink bg-white p-4 shadow-lg">
+                    <div className="flex items-center justify-between gap-2 border-b border-neutral-grey pb-2.5">
+                      <span className="text-sm font-bold text-ink">
                         Notifications
                       </span>
                       <div className="flex items-center gap-2">
-                        <span className="text-xs text-charcoal-subtle">
+                        <span className="text-xs text-muted">
                           {liveUnreadCount} unread
                         </span>
                         {liveUnreadCount > 0 && (
@@ -586,7 +586,7 @@ export function DashboardShell({
                             type="button"
                             onClick={() => void markAllNotificationsRead()}
                             disabled={markingNotifications}
-                            className="rounded-full border border-light-grey bg-ivory px-2 py-0.5 text-[11px] font-medium text-charcoal transition-colors hover:border-sage hover:bg-pale-mint/50 disabled:opacity-50"
+                            className="rounded-full border border-cobalt-border bg-cobalt-soft px-2 py-0.5 text-[11px] font-semibold text-cobalt transition-colors hover:bg-cobalt hover:text-white disabled:opacity-50"
                           >
                             {markingNotifications ? "Saving..." : "Mark all"}
                           </button>
@@ -595,17 +595,17 @@ export function DashboardShell({
                     </div>
 
                     {notificationActionError && (
-                      <p className="mt-2.5 rounded-xl border border-[#E6C5C5] bg-[#FBF4F4] px-3 py-2 text-[11px] text-[#7A2727]">
+                      <p className="mt-2.5 rounded-xl border border-error-border bg-error-soft px-3 py-2 text-[11px] text-error-ink">
                         {notificationActionError}
                       </p>
                     )}
 
                     {notifications.error ? (
-                      <p className="mt-3 text-xs text-[#7A2727]">
+                      <p className="mt-3 text-xs text-error-ink">
                         {notifications.error}
                       </p>
                     ) : liveItems.length === 0 ? (
-                      <p className="mt-4 rounded-xl bg-ivory p-4 text-center text-xs text-charcoal-muted">
+                      <p className="mt-4 rounded-xl bg-surface-grey p-4 text-center text-xs text-muted">
                         No notifications yet. Updates on complaints and assignments will appear here.
                       </p>
                     ) : (
@@ -615,8 +615,8 @@ export function DashboardShell({
                             key={item.id}
                             className={`rounded-xl border p-3 text-xs ${
                               item.isRead
-                                ? "border-light-grey bg-ivory/60"
-                                : "border-sage/60 bg-pale-mint/45"
+                                ? "border-neutral-grey bg-surface-grey"
+                                : "border-cobalt-border bg-cobalt-soft"
                             }`}
                           >
                             <div className="flex items-start justify-between gap-2">
@@ -629,12 +629,12 @@ export function DashboardShell({
                                       void markNotificationRead(item.id);
                                     }
                                   }}
-                                  className="font-semibold text-charcoal hover:underline"
+                                  className="font-semibold text-ink hover:text-cobalt hover:underline"
                                 >
                                   {item.title}
                                 </Link>
                               ) : (
-                                <p className="font-semibold text-charcoal">
+                                <p className="font-semibold text-ink">
                                   {item.title}
                                 </p>
                               )}
@@ -643,7 +643,7 @@ export function DashboardShell({
                                   type="button"
                                   onClick={() => void markNotificationRead(item.id)}
                                   disabled={busyNotificationId === item.id}
-                                  className="shrink-0 text-[10px] font-medium text-sage-deep underline hover:text-charcoal disabled:opacity-50"
+                                  className="shrink-0 text-[10px] font-bold text-cobalt underline hover:text-cobalt-hover disabled:opacity-50"
                                 >
                                   {busyNotificationId === item.id
                                     ? "..."
@@ -651,10 +651,10 @@ export function DashboardShell({
                                 </button>
                               )}
                             </div>
-                            <p className="mt-0.5 text-charcoal-muted">
+                            <p className="mt-0.5 text-ink-soft">
                               {item.body}
                             </p>
-                            <p className="mt-1.5 font-mono text-[10px] text-charcoal-subtle">
+                            <p className="mt-1.5 font-mono text-[10px] text-muted">
                               {formatShortDateTime(item.createdAt)}
                             </p>
                           </li>
@@ -662,18 +662,18 @@ export function DashboardShell({
                       </ul>
                     )}
 
-                    <div className="mt-3 flex items-center justify-between border-t border-light-grey pt-2.5 text-[11px] font-medium">
+                    <div className="mt-3 flex items-center justify-between border-t border-neutral-grey pt-2.5 text-[11px] font-medium">
                       <Link
                         href="/dashboard/notifications"
                         onClick={() => setNotificationsOpen(false)}
-                        className="text-charcoal hover:underline"
+                        className="font-semibold text-cobalt hover:underline"
                       >
                         View all notifications
                       </Link>
                       <Link
                         href="/dashboard/notifications/preferences"
                         onClick={() => setNotificationsOpen(false)}
-                        className="text-charcoal-muted hover:text-charcoal hover:underline"
+                        className="text-muted hover:text-cobalt hover:underline"
                       >
                         Preferences
                       </Link>
@@ -691,29 +691,29 @@ export function DashboardShell({
                     setNotificationsOpen(false);
                   }}
                   aria-expanded={profileMenuOpen}
-                  className="inline-flex items-center gap-2 rounded-xl border border-light-grey bg-white px-3 py-2 text-left transition-colors hover:border-sage hover:bg-cream/60"
+                  className="inline-flex items-center gap-2 rounded-xl border border-neutral-grey bg-white px-3 py-2 text-left transition-colors hover:border-cobalt hover:bg-cobalt-soft"
                 >
                   <div className="hidden text-right sm:block">
-                    <span className="block max-w-36 truncate text-xs font-semibold text-charcoal">
+                    <span className="block max-w-36 truncate text-xs font-semibold text-ink">
                       {displayName}
                     </span>
                   </div>
                   <RoleBadge role={role} />
-                  <ChevronDownIcon className="h-4 w-4 text-charcoal-muted" />
+                  <ChevronDownIcon className="h-4 w-4 text-muted" />
                 </button>
 
                 {profileMenuOpen && (
-                  <div className="absolute right-0 mt-2 w-64 rounded-2xl border border-light-grey bg-white p-3.5 shadow-lg">
-                    <div className="border-b border-light-grey pb-3">
-                      <p className="truncate text-sm font-semibold text-charcoal">
+                  <div className="absolute right-0 mt-2 w-64 rounded-2xl border-2 border-ink bg-white p-3.5 shadow-lg">
+                    <div className="border-b border-neutral-grey pb-3">
+                      <p className="truncate text-sm font-bold text-ink">
                         {displayName}
                       </p>
-                      <p className="truncate text-xs text-charcoal-muted">
+                      <p className="truncate text-xs text-muted">
                         {session.email}
                       </p>
                       <div className="mt-2 flex items-center gap-2">
                         <RoleBadge role={role} />
-                        <span className="truncate text-xs text-charcoal-subtle">
+                        <span className="truncate text-xs text-muted">
                           {session.organization.name}
                         </span>
                       </div>
@@ -723,21 +723,21 @@ export function DashboardShell({
                       <Link
                         href="/dashboard/notifications/preferences"
                         onClick={() => setProfileMenuOpen(false)}
-                        className="block rounded-xl px-3 py-2 text-xs font-medium text-charcoal transition-colors hover:bg-cream"
+                        className="block rounded-xl px-3 py-2 text-xs font-medium text-ink transition-colors hover:bg-cobalt-soft hover:text-cobalt"
                       >
                         Notification Preferences
                       </Link>
                       <Link
                         href="/onboarding"
                         onClick={() => setProfileMenuOpen(false)}
-                        className="block rounded-xl px-3 py-2 text-xs font-medium text-charcoal transition-colors hover:bg-cream"
+                        className="block rounded-xl px-3 py-2 text-xs font-medium text-ink transition-colors hover:bg-cobalt-soft hover:text-cobalt"
                       >
                         Account &amp; Organization Info
                       </Link>
                       <form action="/auth/signout" method="post">
                         <button
                           type="submit"
-                          className="w-full rounded-xl px-3 py-2 text-left text-xs font-medium text-[#7A2727] transition-colors hover:bg-[#FBF4F4]"
+                          className="w-full rounded-xl px-3 py-2 text-left text-xs font-medium text-error-ink transition-colors hover:bg-error-soft"
                         >
                           Sign out
                         </button>

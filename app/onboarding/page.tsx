@@ -29,12 +29,12 @@ async function OnboardingContent({
           variant="error"
           message="Your FixFlow account has been deactivated by an organization administrator. Please contact your administrator to reactivate your account, or sign out to switch accounts."
         />
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-light-grey bg-ivory px-4 py-3 text-xs text-charcoal-muted">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-neutral-grey bg-surface-grey px-4 py-3 text-xs text-muted">
           <span>Signed in as {session.email}</span>
           <form action="/auth/signout" method="post">
             <button
               type="submit"
-              className="rounded-full border border-light-grey bg-white px-4 py-2 text-xs font-medium text-charcoal transition hover:border-sage hover:bg-cream"
+              className="rounded-full border border-ink bg-white px-4 py-2 text-xs font-semibold text-ink transition hover:bg-neon"
             >
               Sign out
             </button>

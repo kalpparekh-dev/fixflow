@@ -86,49 +86,49 @@ export function OnboardingWorkspace({ session }: OnboardingWorkspaceProps) {
             message={`You opened an invitation link, but your signed-in account (${session.email}) already belongs to ${session.organization.name}. Sign out and sign in with the invited email address to accept this invitation.`}
           />
         )}
-        <div className="rounded-2xl border border-sage/60 bg-pale-mint/65 p-5">
+        <div className="rounded-2xl border-2 border-ink bg-neon p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold tracking-wider text-sage-deep uppercase">
+              <p className="text-xs font-bold tracking-wider text-cobalt uppercase">
                 Active Organization
               </p>
-              <h2 className="mt-1 text-xl font-semibold text-charcoal">
+              <h2 className="mt-1 text-xl font-bold text-ink">
                 {session.organization.name}
               </h2>
             </div>
-            <span className="rounded-full border border-sage bg-white px-3.5 py-1 text-xs font-semibold text-charcoal">
+            <span className="rounded-full border border-ink bg-white px-3.5 py-1 text-xs font-bold text-ink">
               {ROLE_LABELS[session.profile.role] ?? session.profile.role}
             </span>
           </div>
 
-          <dl className="mt-5 grid grid-cols-1 gap-3 border-t border-sage/30 pt-4 text-sm sm:grid-cols-2">
+          <dl className="mt-5 grid grid-cols-1 gap-3 border-t border-ink/20 pt-4 text-sm sm:grid-cols-2">
             <div>
-              <dt className="text-xs text-charcoal-subtle">Facility type</dt>
-              <dd className="mt-0.5 font-medium text-charcoal">
+              <dt className="text-xs font-semibold text-ink-soft">Facility type</dt>
+              <dd className="mt-0.5 font-bold text-ink">
                 {ORG_TYPE_LABELS[session.organization.org_type] ??
                   session.organization.org_type}
               </dd>
             </div>
             <div>
-              <dt className="text-xs text-charcoal-subtle">Organization slug</dt>
-              <dd className="mt-0.5 font-mono text-xs text-charcoal">
+              <dt className="text-xs font-semibold text-ink-soft">Organization slug</dt>
+              <dd className="mt-0.5 font-mono text-xs font-bold text-ink">
                 {session.organization.slug}
               </dd>
             </div>
             <div>
-              <dt className="text-xs text-charcoal-subtle">Signed-in account</dt>
-              <dd className="mt-0.5 font-medium text-charcoal">
+              <dt className="text-xs font-semibold text-ink-soft">Signed-in account</dt>
+              <dd className="mt-0.5 font-bold text-ink">
                 {session.profile.fullName || session.email}
               </dd>
             </div>
             <div>
-              <dt className="text-xs text-charcoal-subtle">Email</dt>
-              <dd className="mt-0.5 text-charcoal-muted">{session.email}</dd>
+              <dt className="text-xs font-semibold text-ink-soft">Email</dt>
+              <dd className="mt-0.5 text-ink-soft">{session.email}</dd>
             </div>
             {session.departmentName && (
               <div className="sm:col-span-2">
-                <dt className="text-xs text-charcoal-subtle">Department</dt>
-                <dd className="mt-0.5 font-medium text-charcoal">
+                <dt className="text-xs font-semibold text-ink-soft">Department</dt>
+                <dd className="mt-0.5 font-bold text-ink">
                   {session.departmentName}
                 </dd>
               </div>
@@ -141,17 +141,17 @@ export function OnboardingWorkspace({ session }: OnboardingWorkspaceProps) {
           message="Your account and organization membership are verified. Open your role-based dashboard to view your workspace overview."
         />
 
-        <div className="flex flex-col items-stretch justify-between gap-3 border-t border-light-grey pt-5 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-stretch justify-between gap-3 border-t border-neutral-grey pt-5 sm:flex-row sm:items-center">
           <Link
             href="/dashboard"
-            className="inline-flex items-center justify-center rounded-full bg-charcoal px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-charcoal/90"
+            className="inline-flex items-center justify-center rounded-full bg-cobalt px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-cobalt-hover"
           >
             Go to dashboard
           </Link>
           <form action="/auth/signout" method="post">
             <button
               type="submit"
-              className="w-full rounded-full border border-light-grey bg-ivory px-5 py-2.5 text-sm font-medium text-charcoal transition-colors hover:border-sage hover:bg-cream sm:w-auto"
+              className="w-full rounded-full border border-ink bg-white px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-neon sm:w-auto"
             >
               Sign out
             </button>
@@ -243,14 +243,14 @@ export function OnboardingWorkspace({ session }: OnboardingWorkspaceProps) {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-light-grey bg-cream/65 px-4 py-3 text-xs text-charcoal-muted">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-neutral-grey bg-surface-grey px-4 py-3 text-xs text-ink">
         <span>
-          Signed in as <strong className="text-charcoal">{session.email}</strong>
+          Signed in as <strong className="text-cobalt">{session.email}</strong>
         </span>
         <form action="/auth/signout" method="post">
           <button
             type="submit"
-            className="font-semibold text-charcoal underline decoration-sage underline-offset-4 hover:text-sage-deep"
+            className="font-semibold text-cobalt underline decoration-cobalt-border underline-offset-4 hover:text-cobalt-hover"
           >
             Sign out
           </button>
@@ -262,17 +262,17 @@ export function OnboardingWorkspace({ session }: OnboardingWorkspaceProps) {
       <div
         role="tablist"
         aria-label="Onboarding options"
-        className="grid grid-cols-2 gap-2 rounded-2xl border border-light-grey bg-ivory p-1.5"
+        className="grid grid-cols-2 gap-2 rounded-2xl border border-neutral-grey bg-surface-grey p-1.5"
       >
         <button
           type="button"
           role="tab"
           aria-selected={activeTab === "create"}
           onClick={() => setActiveTab("create")}
-          className={`rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
+          className={`rounded-xl px-4 py-2.5 text-sm transition-colors ${
             activeTab === "create"
-              ? "bg-white text-charcoal shadow-xs"
-              : "text-charcoal-muted hover:text-charcoal"
+              ? "bg-cobalt font-semibold text-white shadow-2xs"
+              : "font-semibold text-ink hover:bg-white"
           }`}
         >
           Create organization
@@ -282,10 +282,10 @@ export function OnboardingWorkspace({ session }: OnboardingWorkspaceProps) {
           role="tab"
           aria-selected={activeTab === "join"}
           onClick={() => setActiveTab("join")}
-          className={`rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
+          className={`rounded-xl px-4 py-2.5 text-sm transition-colors ${
             activeTab === "join"
-              ? "bg-white text-charcoal shadow-xs"
-              : "text-charcoal-muted hover:text-charcoal"
+              ? "bg-cobalt font-semibold text-white shadow-2xs"
+              : "font-semibold text-ink hover:bg-white"
           }`}
         >
           Join with invite token
@@ -299,7 +299,7 @@ export function OnboardingWorkspace({ session }: OnboardingWorkspaceProps) {
           <div>
             <label
               htmlFor="org-name"
-              className="block text-sm font-medium text-charcoal"
+              className="block text-sm font-semibold text-ink"
             >
               Organization or facility name
             </label>
@@ -318,7 +318,7 @@ export function OnboardingWorkspace({ session }: OnboardingWorkspaceProps) {
                 }
               }}
               placeholder="Maple Residency Hostel"
-              className="mt-1.5 block w-full rounded-xl border border-light-grey bg-ivory/60 px-3.5 py-2.5 text-sm text-charcoal placeholder:text-charcoal-subtle/70 transition-colors focus:border-sage focus:bg-white focus:outline-none disabled:opacity-60"
+              className="mt-1.5 block w-full rounded-xl border border-neutral-grey bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-cobalt focus:outline-none disabled:opacity-60"
             />
           </div>
 
@@ -326,7 +326,7 @@ export function OnboardingWorkspace({ session }: OnboardingWorkspaceProps) {
             <div>
               <label
                 htmlFor="org-slug"
-                className="block text-sm font-medium text-charcoal"
+                className="block text-sm font-semibold text-ink"
               >
                 Workspace slug
               </label>
@@ -342,14 +342,14 @@ export function OnboardingWorkspace({ session }: OnboardingWorkspaceProps) {
                   setOrgSlug(toSlug(e.target.value));
                 }}
                 placeholder="maple-residency"
-                className="mt-1.5 block w-full rounded-xl border border-light-grey bg-ivory/60 px-3.5 py-2.5 font-mono text-sm text-charcoal placeholder:text-charcoal-subtle/70 transition-colors focus:border-sage focus:bg-white focus:outline-none disabled:opacity-60"
+                className="mt-1.5 block w-full rounded-xl border border-neutral-grey bg-white px-3.5 py-2.5 font-mono text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-cobalt focus:outline-none disabled:opacity-60"
               />
             </div>
 
             <div>
               <label
                 htmlFor="org-type"
-                className="block text-sm font-medium text-charcoal"
+                className="block text-sm font-semibold text-ink"
               >
                 Facility type
               </label>
@@ -359,7 +359,7 @@ export function OnboardingWorkspace({ session }: OnboardingWorkspaceProps) {
                 disabled={createLoading}
                 value={orgType}
                 onChange={(e) => setOrgType(e.target.value)}
-                className="mt-1.5 block w-full rounded-xl border border-light-grey bg-ivory/60 px-3.5 py-2.5 text-sm text-charcoal transition-colors focus:border-sage focus:bg-white focus:outline-none disabled:opacity-60"
+                className="mt-1.5 block w-full rounded-xl border border-neutral-grey bg-white px-3.5 py-2.5 text-sm text-ink transition-colors focus:border-cobalt focus:outline-none disabled:opacity-60"
               >
                 {ORG_TYPE_OPTIONS.map((opt) => (
                   <option key={opt.value} value={opt.value}>
@@ -370,7 +370,7 @@ export function OnboardingWorkspace({ session }: OnboardingWorkspaceProps) {
             </div>
           </div>
 
-          <p className="text-xs leading-relaxed text-charcoal-subtle">
+          <p className="text-xs leading-relaxed text-muted">
             Creating a new organization provisions default maintenance
             departments (Plumbing, Electrical, HVAC, Carpentry, IT &amp;
             Network, General Maintenance) and assigns your account as its
@@ -380,7 +380,7 @@ export function OnboardingWorkspace({ session }: OnboardingWorkspaceProps) {
           <button
             type="submit"
             disabled={createLoading}
-            className="w-full rounded-full bg-charcoal px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-charcoal/90 disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-full bg-cobalt px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             {createLoading ? "Creating organization..." : "Create organization"}
           </button>
@@ -389,17 +389,17 @@ export function OnboardingWorkspace({ session }: OnboardingWorkspaceProps) {
         <form onSubmit={handleAcceptInvite} noValidate className="space-y-5">
           {joinError && <AuthAlert variant="error" message={joinError} />}
 
-          <div className="rounded-2xl border border-light-grey bg-cream/60 p-4 text-xs leading-relaxed text-charcoal-muted">
+          <div className="rounded-2xl border border-cobalt-border bg-cobalt-soft p-4 text-xs leading-relaxed text-ink">
             Paste the invitation token issued by your organization
             administrator. Your role (Reporter or Technician) is verified
             server-side from the invitation tied to{" "}
-            <strong className="text-charcoal">{session.email}</strong>.
+            <strong className="text-cobalt">{session.email}</strong>.
           </div>
 
           <div>
             <label
               htmlFor="invite-token"
-              className="block text-sm font-medium text-charcoal"
+              className="block text-sm font-semibold text-ink"
             >
               Invitation token
             </label>
@@ -412,14 +412,14 @@ export function OnboardingWorkspace({ session }: OnboardingWorkspaceProps) {
               value={inviteToken}
               onChange={(e) => setInviteToken(e.target.value)}
               placeholder="Paste your invitation token"
-              className="mt-1.5 block w-full rounded-xl border border-light-grey bg-ivory/60 px-3.5 py-2.5 font-mono text-sm text-charcoal placeholder:text-charcoal-subtle/70 transition-colors focus:border-sage focus:bg-white focus:outline-none disabled:opacity-60"
+              className="mt-1.5 block w-full rounded-xl border border-neutral-grey bg-white px-3.5 py-2.5 font-mono text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-cobalt focus:outline-none disabled:opacity-60"
             />
           </div>
 
           <button
             type="submit"
             disabled={joinLoading}
-            className="w-full rounded-full bg-charcoal px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-charcoal/90 disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-full bg-cobalt px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             {joinLoading ? "Verifying invitation..." : "Join organization"}
           </button>

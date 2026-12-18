@@ -178,29 +178,29 @@ export function NotificationPreferencesForm({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           href="/dashboard/notifications"
-          className="inline-flex items-center rounded-full border border-light-grey bg-white px-4 py-2 text-xs font-medium text-charcoal transition-colors hover:border-sage hover:bg-cream"
+          className="inline-flex items-center rounded-full border border-cobalt-border bg-white px-4 py-2 text-xs font-semibold text-cobalt transition-colors hover:bg-cobalt-soft"
         >
           Back to Notifications
         </Link>
         {prefs.updatedAt && (
-          <span className="font-mono text-[11px] text-charcoal-subtle">
+          <span className="font-mono text-[11px] text-muted">
             Last saved {formatShortDateTime(prefs.updatedAt)}
           </span>
         )}
       </div>
 
-      <section className="rounded-3xl border border-light-grey bg-white p-6 shadow-[0_10px_28px_-18px_rgba(35,40,36,0.08)] sm:p-8">
-        <div className="border-b border-light-grey pb-4">
-          <h2 className="text-base font-semibold text-charcoal">
+      <section className="rounded-3xl border-2 border-ink bg-white p-6 shadow-[0_10px_28px_-18px_rgba(17,17,17,0.14)] sm:p-8">
+        <div className="rounded-2xl border-2 border-ink bg-neon p-4">
+          <h2 className="text-base font-bold text-ink">
             Optional Transactional Email Preferences
           </h2>
-          <p className="mt-1 text-xs text-charcoal-muted">
+          <p className="mt-1 text-xs text-ink-soft">
             Control which operational workflow emails FixFlow sends to your account email address. In-app notifications remain active so you never miss updates inside the dashboard.
           </p>
         </div>
 
-        <div className="mt-4 rounded-2xl border border-sage/60 bg-pale-mint/40 px-4 py-3 text-xs text-charcoal">
-          <strong>Security-critical account emails</strong> (email verification, password resets, and organization invitations) are always enabled and cannot be turned off.
+        <div className="mt-4 rounded-2xl border border-cobalt-border bg-cobalt-soft px-4 py-3 text-xs text-ink">
+          <strong className="text-cobalt">Security-critical account emails</strong> (email verification, password resets, and organization invitations) are always enabled and cannot be turned off.
         </div>
 
         {error && (
@@ -220,13 +220,13 @@ export function NotificationPreferencesForm({
             return (
               <label
                 key={item.key}
-                className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-light-grey bg-ivory/60 p-4 transition-colors hover:border-sage/70 hover:bg-white"
+                className="flex cursor-pointer items-start justify-between gap-4 rounded-2xl border border-neutral-grey bg-surface-grey p-4 transition-colors hover:border-cobalt hover:bg-white"
               >
                 <div className="space-y-1">
-                  <p className="text-sm font-semibold text-charcoal">
+                  <p className="text-sm font-semibold text-ink">
                     {item.title}
                   </p>
-                  <p className="text-xs leading-relaxed text-charcoal-muted">
+                  <p className="text-xs leading-relaxed text-muted">
                     {item.description}
                   </p>
                 </div>
@@ -236,7 +236,7 @@ export function NotificationPreferencesForm({
                   checked={enabled}
                   onChange={() => toggleField(item.key)}
                   disabled={saving}
-                  className="mt-1 h-5 w-5 shrink-0 rounded border-light-grey accent-charcoal"
+                  className="mt-1 h-5 w-5 shrink-0 rounded border-neutral-grey accent-cobalt"
                 />
               </label>
             );
@@ -246,7 +246,7 @@ export function NotificationPreferencesForm({
             <button
               type="submit"
               disabled={saving}
-              className="inline-flex items-center rounded-full bg-charcoal px-6 py-2.5 text-xs font-medium text-white transition-colors hover:bg-charcoal/90 disabled:opacity-50"
+              className="inline-flex items-center rounded-full bg-cobalt px-6 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:opacity-50"
             >
               {saving ? "Saving Preferences..." : "Save Preferences"}
             </button>
@@ -255,15 +255,15 @@ export function NotificationPreferencesForm({
       </section>
 
       {isAdmin && outboxHealth && (
-        <section className="rounded-3xl border border-light-grey bg-white p-6 shadow-[0_10px_28px_-18px_rgba(35,40,36,0.08)] sm:p-8 space-y-4">
-          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-light-grey pb-4">
+        <section className="rounded-3xl border-2 border-ink bg-white p-6 shadow-[0_10px_28px_-18px_rgba(17,17,17,0.14)] sm:p-8 space-y-4">
+          <div className="flex flex-wrap items-start justify-between gap-3 rounded-2xl border border-neutral-grey bg-surface-grey p-4">
             <div>
-              <h2 className="text-base font-semibold text-charcoal">
+              <h2 className="text-base font-bold text-ink">
                 Organization Email Outbox &amp; SLA Alerts (Admin)
               </h2>
-              <p className="mt-1 text-xs text-charcoal-muted">
+              <p className="mt-1 text-xs text-ink-soft">
                 Durable email queue status (no recipient emails or internal notes displayed). Provider status:{" "}
-                <strong className="text-charcoal">
+                <strong className="text-cobalt">
                   {outboxHealth.providerConfigured
                     ? "Resend configured"
                     : "RESEND_API_KEY not configured"}
@@ -277,7 +277,7 @@ export function NotificationPreferencesForm({
                 type="button"
                 onClick={() => void runAdminAction("sweep")}
                 disabled={adminActionBusy || !outboxHealth.adminClientConfigured}
-                className="rounded-full border border-light-grey bg-ivory px-3.5 py-1.5 text-xs font-medium text-charcoal transition-colors hover:border-sage hover:bg-pale-mint/50 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-full border border-ink bg-white px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-neon disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {adminActionBusy ? "Running..." : "Check Overdue Alerts"}
               </button>
@@ -285,7 +285,7 @@ export function NotificationPreferencesForm({
                 type="button"
                 onClick={() => void runAdminAction("retry")}
                 disabled={adminActionBusy || !outboxHealth.adminClientConfigured}
-                className="rounded-full bg-charcoal px-3.5 py-1.5 text-xs font-medium text-white transition-colors hover:bg-charcoal/90 disabled:cursor-not-allowed disabled:opacity-50"
+                className="rounded-full bg-cobalt px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {adminActionBusy ? "Processing..." : "Process / Retry Queue"}
               </button>
@@ -307,27 +307,27 @@ export function NotificationPreferencesForm({
           )}
 
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 text-xs">
-            <div className="rounded-2xl border border-light-grey bg-ivory/70 p-3">
-              <p className="text-charcoal-subtle">Pending</p>
-              <p className="mt-1 font-mono text-lg font-semibold text-charcoal">
+            <div className="rounded-2xl border-2 border-ink bg-neon p-3">
+              <p className="font-bold text-ink">Pending</p>
+              <p className="mt-1 font-mono text-lg font-bold text-ink">
                 {outboxHealth.counts.pending}
               </p>
             </div>
-            <div className="rounded-2xl border border-sage/60 bg-pale-mint/40 p-3">
-              <p className="text-charcoal-subtle">Accepted by Resend</p>
-              <p className="mt-1 font-mono text-lg font-semibold text-charcoal">
+            <div className="rounded-2xl border border-cobalt-border bg-cobalt-soft p-3">
+              <p className="font-bold text-cobalt">Accepted by Resend</p>
+              <p className="mt-1 font-mono text-lg font-bold text-cobalt">
                 {outboxHealth.counts.accepted}
               </p>
             </div>
-            <div className="rounded-2xl border border-[#E6C5C5] bg-[#FBF4F4]/60 p-3">
-              <p className="text-charcoal-subtle">Failed / Retryable</p>
-              <p className="mt-1 font-mono text-lg font-semibold text-[#7A2727]">
+            <div className="rounded-2xl border border-error-border bg-error-soft p-3">
+              <p className="font-bold text-error-ink">Failed / Retryable</p>
+              <p className="mt-1 font-mono text-lg font-bold text-error-ink">
                 {outboxHealth.counts.failed}
               </p>
             </div>
-            <div className="rounded-2xl border border-light-grey bg-cream/70 p-3">
-              <p className="text-charcoal-subtle">Skipped (Prefs)</p>
-              <p className="mt-1 font-mono text-lg font-semibold text-charcoal-muted">
+            <div className="rounded-2xl border border-neutral-grey bg-surface-grey p-3">
+              <p className="font-semibold text-muted">Skipped (Prefs)</p>
+              <p className="mt-1 font-mono text-lg font-bold text-ink">
                 {outboxHealth.counts.skipped}
               </p>
             </div>
@@ -337,30 +337,30 @@ export function NotificationPreferencesForm({
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-light-grey text-charcoal-subtle">
-                    <th className="py-2 pr-3 font-medium">Event</th>
-                    <th className="py-2 px-2 font-medium">Status</th>
-                    <th className="py-2 px-2 text-right font-medium">Attempts</th>
-                    <th className="py-2 px-2 font-medium">Last Error</th>
-                    <th className="py-2 pl-2 text-right font-medium">Queued</th>
+                  <tr className="border-b border-neutral-grey bg-surface-grey text-ink">
+                    <th className="py-2 pr-3 font-semibold">Event</th>
+                    <th className="py-2 px-2 font-semibold">Status</th>
+                    <th className="py-2 px-2 text-right font-semibold">Attempts</th>
+                    <th className="py-2 px-2 font-semibold">Last Error</th>
+                    <th className="py-2 pl-2 text-right font-semibold">Queued</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-light-grey">
+                <tbody className="divide-y divide-neutral-grey">
                   {outboxHealth.recentAttempts.map((row) => (
                     <tr key={row.id}>
-                      <td className="py-2.5 pr-3 font-medium text-charcoal">
+                      <td className="py-2.5 pr-3 font-semibold text-ink">
                         {row.eventType.replace(/_/g, " ")}
                       </td>
-                      <td className="py-2.5 px-2 font-mono text-charcoal-muted">
+                      <td className="py-2.5 px-2 font-mono text-muted">
                         {row.status}
                       </td>
-                      <td className="py-2.5 px-2 text-right font-mono text-charcoal-muted">
+                      <td className="py-2.5 px-2 text-right font-mono text-muted">
                         {row.attempts}
                       </td>
-                      <td className="py-2.5 px-2 max-w-xs truncate text-charcoal-subtle">
+                      <td className="py-2.5 px-2 max-w-xs truncate text-muted">
                         {row.lastError ?? "—"}
                       </td>
-                      <td className="py-2.5 pl-2 text-right font-mono text-charcoal-subtle">
+                      <td className="py-2.5 pl-2 text-right font-mono text-muted">
                         {formatShortDateTime(row.createdAt)}
                       </td>
                     </tr>

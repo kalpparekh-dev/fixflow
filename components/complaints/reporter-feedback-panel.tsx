@@ -143,13 +143,13 @@ export function ReporterFeedbackPanel({
   }
 
   return (
-    <section className="rounded-3xl border border-light-grey bg-white p-6 shadow-[0_8px_24px_-18px_rgba(35,40,36,0.08)]">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-light-grey pb-3">
+    <section className="rounded-3xl border-2 border-ink bg-white p-6 shadow-[0_8px_24px_-18px_rgba(17,17,17,0.14)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border-2 border-ink bg-neon px-4 py-3">
         <div>
-          <h3 className="text-base font-semibold text-charcoal">
+          <h3 className="text-base font-bold text-ink">
             Resolution Verification &amp; Feedback
           </h3>
-          <p className="mt-0.5 text-xs text-charcoal-subtle">
+          <p className="mt-0.5 text-xs text-ink-soft">
             {resolvedAt
               ? `Marked resolved ${formatShortDateTime(resolvedAt)}`
               : "Review resolution evidence and confirm whether the issue is fixed."}
@@ -161,10 +161,10 @@ export function ReporterFeedbackPanel({
 
         {feedback && (
           <span
-            className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-medium ${
+            className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-bold ${
               feedback.resolvedConfirmed
-                ? "border-sage bg-pale-mint text-charcoal"
-                : "border-[#E3C9B6] bg-[#FAF1EA] text-[#6E4427]"
+                ? "border-cobalt bg-cobalt text-white"
+                : "border-error-border bg-error-soft text-error-ink"
             }`}
           >
             {feedback.resolvedConfirmed
@@ -187,34 +187,34 @@ export function ReporterFeedbackPanel({
 
       {feedback ? (
         <div className="mt-4 space-y-4">
-          <div className="rounded-2xl border border-light-grey bg-ivory/70 p-4">
+          <div className="rounded-2xl border border-neutral-grey bg-surface-grey p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-semibold text-charcoal">
+                <span className="text-xs font-semibold text-ink">
                   Reporter Rating:
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-full bg-white px-3 py-0.5 font-mono text-xs font-semibold text-charcoal border border-light-grey">
+                <span className="inline-flex items-center gap-1 rounded-full border border-ink bg-neon px-3 py-0.5 font-mono text-xs font-bold text-ink">
                   {feedback.rating} / 5
                 </span>
               </div>
-              <span className="font-mono text-[11px] text-charcoal-subtle">
+              <span className="font-mono text-[11px] text-muted">
                 Submitted {formatShortDateTime(feedback.createdAt)}
               </span>
             </div>
 
             {feedback.comment && (
-              <p className="mt-2.5 text-sm leading-relaxed text-charcoal">
+              <p className="mt-2.5 text-sm leading-relaxed text-ink">
                 &ldquo;{feedback.comment}&rdquo;
               </p>
             )}
           </div>
 
           {canSubmit && isConfirmationStage && (
-            <div className="rounded-2xl border border-sage/60 bg-pale-mint/35 p-4 space-y-3">
-              <p className="text-xs font-semibold text-charcoal">
+            <div className="rounded-2xl border border-cobalt-border bg-cobalt-soft p-4 space-y-3">
+              <p className="text-xs font-bold text-cobalt">
                 Follow-up Resolution Verification
               </p>
-              <p className="text-xs text-charcoal-muted">
+              <p className="text-xs text-ink-soft">
                 Your initial feedback is already recorded. Please confirm whether the latest work resolved the issue so this ticket can be closed or reopened.
               </p>
               <textarea
@@ -224,14 +224,14 @@ export function ReporterFeedbackPanel({
                 onChange={(e) => setComment(e.target.value)}
                 disabled={submitting}
                 placeholder="Optional follow-up note..."
-                className="w-full rounded-2xl border border-light-grey bg-white px-3.5 py-2 text-sm text-charcoal placeholder:text-charcoal-subtle focus:border-sage focus:outline-none"
+                className="w-full rounded-2xl border border-neutral-grey bg-white px-3.5 py-2 text-sm text-ink placeholder:text-muted focus:border-cobalt focus:outline-none"
               />
               <div className="flex flex-wrap gap-2.5">
                 <button
                   type="button"
                   onClick={() => void submitFollowUpConfirmation("closed")}
                   disabled={submitting}
-                  className="inline-flex items-center rounded-full bg-charcoal px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-charcoal/90 disabled:opacity-50"
+                  className="inline-flex items-center rounded-full bg-cobalt px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:opacity-50"
                 >
                   {submitting ? "Updating..." : "Confirm Resolved & Close"}
                 </button>
@@ -239,7 +239,7 @@ export function ReporterFeedbackPanel({
                   type="button"
                   onClick={() => void submitFollowUpConfirmation("reopened")}
                   disabled={submitting}
-                  className="inline-flex items-center rounded-full border border-[#E3C9B6] bg-white px-4 py-2 text-xs font-medium text-[#6E4427] transition-colors hover:bg-[#FAF1EA] disabled:opacity-50"
+                  className="inline-flex items-center rounded-full border border-error-border bg-white px-4 py-2 text-xs font-medium text-error-ink transition-colors hover:bg-error-soft disabled:opacity-50"
                 >
                   {submitting ? "Updating..." : "Still Unresolved — Reopen"}
                 </button>
@@ -250,7 +250,7 @@ export function ReporterFeedbackPanel({
       ) : (
         <form onSubmit={handleFormSubmit} className="mt-4 space-y-5">
           <div>
-            <p className="text-xs font-medium text-charcoal">
+            <p className="text-xs font-semibold text-ink">
               Was this maintenance issue resolved satisfactorily?
             </p>
             <div className="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -263,14 +263,14 @@ export function ReporterFeedbackPanel({
                 disabled={submitting}
                 className={`rounded-2xl border p-4 text-left transition-colors ${
                   resolvedConfirmed
-                    ? "border-sage bg-pale-mint/60 text-charcoal"
-                    : "border-light-grey bg-ivory/60 text-charcoal-muted hover:bg-white"
+                    ? "border-2 border-cobalt bg-cobalt-soft text-ink"
+                    : "border-neutral-grey bg-surface-grey text-muted hover:bg-white"
                 }`}
               >
-                <p className="text-xs font-semibold text-charcoal">
+                <p className="text-xs font-bold text-cobalt">
                   Yes, Issue Resolved
                 </p>
-                <p className="mt-1 text-[11px] text-charcoal-subtle">
+                <p className="mt-1 text-[11px] text-muted">
                   {isConfirmationStage
                     ? "Confirms the fix and closes the ticket."
                     : "Records your confirmation on the closed ticket."}
@@ -286,14 +286,14 @@ export function ReporterFeedbackPanel({
                 disabled={submitting}
                 className={`rounded-2xl border p-4 text-left transition-colors ${
                   !resolvedConfirmed
-                    ? "border-[#E3C9B6] bg-[#FAF1EA] text-[#6E4427]"
-                    : "border-light-grey bg-ivory/60 text-charcoal-muted hover:bg-white"
+                    ? "border-error-border bg-error-soft text-error-ink"
+                    : "border-neutral-grey bg-surface-grey text-muted hover:bg-white"
                 }`}
               >
-                <p className="text-xs font-semibold text-charcoal">
+                <p className="text-xs font-bold text-ink">
                   No, Still Unresolved
                 </p>
-                <p className="mt-1 text-[11px] text-charcoal-subtle">
+                <p className="mt-1 text-[11px] text-muted">
                   {isConfirmationStage
                     ? "Reopens the complaint so the team can follow up."
                     : "Records that the issue needs further attention."}
@@ -303,7 +303,7 @@ export function ReporterFeedbackPanel({
           </div>
 
           <div>
-            <p className="text-xs font-medium text-charcoal">
+            <p className="text-xs font-semibold text-ink">
               Service Rating (1 = Poor, 5 = Excellent)
             </p>
             <div className="mt-2 flex flex-wrap gap-2">
@@ -314,10 +314,10 @@ export function ReporterFeedbackPanel({
                   onClick={() => setRating(value)}
                   disabled={submitting}
                   aria-pressed={rating === value}
-                  className={`inline-flex h-10 min-w-14 items-center justify-center rounded-xl border px-3 font-mono text-xs font-semibold transition-colors ${
+                  className={`inline-flex h-10 min-w-14 items-center justify-center rounded-xl border px-3 font-mono text-xs font-bold transition-colors ${
                     rating === value
-                      ? "border-charcoal bg-charcoal text-white"
-                      : "border-light-grey bg-ivory/70 text-charcoal hover:border-sage hover:bg-white"
+                      ? "border-cobalt bg-cobalt text-white"
+                      : "border-neutral-grey bg-white text-ink hover:border-cobalt hover:bg-cobalt-soft"
                   }`}
                 >
                   {value} ★
@@ -329,7 +329,7 @@ export function ReporterFeedbackPanel({
           <div>
             <label
               htmlFor={`feedback-comment-${complaintId}`}
-              className="block text-xs font-medium text-charcoal"
+              className="block text-xs font-semibold text-ink"
             >
               Feedback Comment (optional)
             </label>
@@ -345,7 +345,7 @@ export function ReporterFeedbackPanel({
                   ? "Share any comments on speed, quality, or communication..."
                   : "Describe what still needs to be fixed..."
               }
-              className="mt-1.5 w-full rounded-2xl border border-light-grey bg-ivory/60 px-3.5 py-2.5 text-sm text-charcoal placeholder:text-charcoal-subtle focus:border-sage focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full rounded-2xl border border-neutral-grey bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:border-cobalt focus:outline-none"
             />
           </div>
 
@@ -353,7 +353,7 @@ export function ReporterFeedbackPanel({
             <div
               role="alertdialog"
               aria-label="Confirm reopening complaint"
-              className="rounded-2xl border border-[#E3C9B6] bg-[#FAF1EA] p-4 text-xs text-[#6E4427]"
+              className="rounded-2xl border border-error-border bg-error-soft p-4 text-xs text-error-ink"
             >
               <p className="font-semibold">Confirm Reopen Request</p>
               <p className="mt-1">
@@ -364,7 +364,7 @@ export function ReporterFeedbackPanel({
                   type="button"
                   onClick={() => void submitNewFeedback()}
                   disabled={submitting}
-                  className="inline-flex items-center rounded-full bg-charcoal px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-charcoal/90 disabled:opacity-50"
+                  className="inline-flex items-center rounded-full bg-error-ink px-4 py-2 text-xs font-semibold text-white transition-colors hover:opacity-90 disabled:opacity-50"
                 >
                   {submitting ? "Submitting..." : "Submit & Reopen Ticket"}
                 </button>
@@ -372,7 +372,7 @@ export function ReporterFeedbackPanel({
                   type="button"
                   onClick={() => setConfirmingReopen(false)}
                   disabled={submitting}
-                  className="inline-flex items-center rounded-full border border-light-grey bg-white px-4 py-2 text-xs font-medium text-charcoal hover:bg-ivory"
+                  className="inline-flex items-center rounded-full border border-neutral-grey bg-white px-4 py-2 text-xs font-semibold text-ink hover:bg-surface-grey"
                 >
                   Cancel
                 </button>
@@ -383,7 +383,7 @@ export function ReporterFeedbackPanel({
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex items-center rounded-full bg-charcoal px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-charcoal/90 disabled:opacity-50"
+                className="inline-flex items-center rounded-full bg-cobalt px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:opacity-50"
               >
                 {submitting
                   ? "Submitting Feedback..."

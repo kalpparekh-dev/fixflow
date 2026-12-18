@@ -31,12 +31,12 @@ const CATEGORY_OPTIONS = [
 ] as const;
 
 const CATEGORY_BADGE_STYLES: Record<string, string> = {
-  organization: "border-sage bg-pale-mint/60 text-charcoal",
-  member: "border-light-grey bg-cream text-charcoal",
-  invitation: "border-sage/70 bg-ivory text-charcoal",
-  department: "border-light-grey bg-ivory text-charcoal-muted",
-  location: "border-light-grey bg-white text-charcoal-muted",
-  administration: "border-[#E3C9B6] bg-[#FAF1EA] text-[#6E4427]",
+  organization: "border-ink bg-neon text-ink font-semibold",
+  member: "border-cobalt-border bg-cobalt-soft text-cobalt font-semibold",
+  invitation: "border-cobalt bg-cobalt text-white font-semibold",
+  department: "border-neutral-grey bg-surface-grey text-ink",
+  location: "border-neutral-grey bg-white text-ink",
+  administration: "border-error-border bg-error-soft text-error-ink font-semibold",
 };
 
 function formatMetaValue(val: unknown): string {
@@ -122,18 +122,18 @@ export function AuditLogsView({
   return (
     <div className="space-y-6">
       {/* Filter Bar */}
-      <section className="rounded-3xl border border-light-grey bg-white p-6 shadow-[0_10px_28px_-18px_rgba(35,40,36,0.08)] space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-2 border-b border-light-grey pb-3">
+      <section className="rounded-3xl border-2 border-ink bg-white p-6 shadow-[0_10px_28px_-18px_rgba(17,17,17,0.14)] space-y-4">
+        <div className="flex flex-wrap items-start justify-between gap-2 border-b border-neutral-grey pb-3">
           <div>
-            <h2 className="text-base font-semibold text-charcoal">
+            <h2 className="text-base font-bold text-ink">
               Filter Audit Trail
             </h2>
-            <p className="mt-0.5 text-xs text-charcoal-muted">
+            <p className="mt-0.5 text-xs text-muted">
               Append-only administrative &amp; security activity log for{" "}
               {organizationName} (newest first, UTC timestamps).
             </p>
           </div>
-          <span className="rounded-full border border-light-grey bg-ivory px-3 py-1 font-mono text-xs text-charcoal-muted">
+          <span className="rounded-full border border-ink bg-neon px-3 py-1 font-mono text-xs font-bold text-ink">
             {pagination.total} event{pagination.total === 1 ? "" : "s"}
           </span>
         </div>
@@ -148,14 +148,14 @@ export function AuditLogsView({
             onChange={(e) => setSearchText(e.target.value)}
             placeholder="Search action, resource, or summary..."
             aria-label="Search audit logs"
-            className="rounded-2xl border border-light-grey bg-ivory/60 px-3.5 py-2 text-xs text-charcoal placeholder:text-charcoal-subtle focus:border-sage focus:bg-white focus:outline-none"
+            className="rounded-2xl border border-neutral-grey bg-white px-3.5 py-2 text-xs text-ink placeholder:text-muted focus:border-cobalt focus:outline-none"
           />
 
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
             aria-label="Filter by action category"
-            className="rounded-2xl border border-light-grey bg-ivory/60 px-3 py-2 text-xs text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+            className="rounded-2xl border border-neutral-grey bg-white px-3 py-2 text-xs text-ink focus:border-cobalt focus:outline-none"
           >
             {CATEGORY_OPTIONS.map((opt) => (
               <option key={opt.value} value={opt.value}>
@@ -169,7 +169,7 @@ export function AuditLogsView({
             value={fromDate}
             onChange={(e) => setFromDate(e.target.value)}
             aria-label="From date (UTC)"
-            className="rounded-2xl border border-light-grey bg-ivory/60 px-3 py-2 text-xs text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+            className="rounded-2xl border border-neutral-grey bg-white px-3 py-2 text-xs text-ink focus:border-cobalt focus:outline-none"
           />
 
           <input
@@ -177,20 +177,20 @@ export function AuditLogsView({
             value={toDate}
             onChange={(e) => setToDate(e.target.value)}
             aria-label="To date (UTC)"
-            className="rounded-2xl border border-light-grey bg-ivory/60 px-3 py-2 text-xs text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+            className="rounded-2xl border border-neutral-grey bg-white px-3 py-2 text-xs text-ink focus:border-cobalt focus:outline-none"
           />
 
           <div className="flex items-center gap-2">
             <button
               type="submit"
-              className="flex-1 rounded-full bg-charcoal px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-charcoal/90"
+              className="flex-1 rounded-full bg-cobalt px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-cobalt-hover"
             >
               Apply
             </button>
             <button
               type="button"
               onClick={clearFilters}
-              className="rounded-full border border-light-grey bg-ivory px-3.5 py-2 text-xs font-medium text-charcoal transition-colors hover:bg-cream"
+              className="rounded-full border border-ink bg-white px-3.5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-neon"
             >
               Reset
             </button>
@@ -206,23 +206,23 @@ export function AuditLogsView({
       </section>
 
       {/* Audit Log Entries */}
-      <section className="rounded-3xl border border-light-grey bg-white p-6 shadow-[0_10px_28px_-18px_rgba(35,40,36,0.08)]">
+      <section className="rounded-3xl border-2 border-ink bg-white p-6 shadow-[0_10px_28px_-18px_rgba(17,17,17,0.12)]">
         {logs.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-light-grey bg-ivory/70 px-6 py-12 text-center">
-            <p className="text-sm font-semibold text-charcoal">
+          <div className="rounded-2xl border border-dashed border-neutral-grey bg-surface-grey px-6 py-12 text-center">
+            <p className="text-sm font-semibold text-ink">
               No audit events match the active filters
             </p>
-            <p className="mt-1.5 text-xs text-charcoal-muted">
+            <p className="mt-1.5 text-xs text-muted">
               Administrative changes to organization settings, members, invitations, departments, and locations appear here automatically.
             </p>
           </div>
         ) : (
           <div className="space-y-3">
             <ul className="space-y-3">
-              {logs.map((item: AuditLogItem) => {
+              {logs.map((item: AuditLogItem, idx: number) => {
                 const badgeClass =
                   CATEGORY_BADGE_STYLES[item.actionCategory] ??
-                  "border-light-grey bg-ivory text-charcoal";
+                  "border-neutral-grey bg-surface-grey text-ink";
                 const metaEntries = Object.entries(item.metadata).filter(
                   ([, val]) => val !== null && val !== undefined && val !== ""
                 );
@@ -230,7 +230,11 @@ export function AuditLogsView({
                 return (
                   <li
                     key={item.id}
-                    className="rounded-2xl border border-light-grey bg-ivory/50 p-4 space-y-2.5"
+                    className={`rounded-2xl border p-4 space-y-2.5 ${
+                      idx % 2 === 0
+                        ? "border-neutral-grey bg-white"
+                        : "border-neutral-grey bg-surface-grey"
+                    }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -239,36 +243,36 @@ export function AuditLogsView({
                         >
                           {formatCategoryLabel(item.actionCategory)}
                         </span>
-                        <span className="rounded-lg border border-light-grey bg-white px-2 py-0.5 font-mono text-[11px] text-charcoal">
+                        <span className="rounded-lg border border-cobalt-border bg-cobalt-soft px-2 py-0.5 font-mono text-[11px] font-semibold text-cobalt">
                           {item.action}
                         </span>
-                        <span className="text-[11px] text-charcoal-subtle">
+                        <span className="text-[11px] text-muted">
                           Resource:{" "}
-                          <strong className="font-medium text-charcoal">
+                          <strong className="font-semibold text-ink">
                             {formatCategoryLabel(item.resourceType)}
                           </strong>
                         </span>
                       </div>
 
-                      <span className="font-mono text-[11px] text-charcoal-subtle">
+                      <span className="font-mono text-[11px] text-muted">
                         {formatShortDateTime(item.createdAt)}
                       </span>
                     </div>
 
-                    <p className="text-sm font-medium text-charcoal">
+                    <p className="text-sm font-semibold text-ink">
                       {item.summary}
                     </p>
 
                     <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="text-charcoal-muted">
+                        <span className="text-muted">
                           Actor:{" "}
-                          <strong className="text-charcoal">
+                          <strong className="text-ink">
                             {item.actorLabel}
                           </strong>
                         </span>
                         {item.isSystemGenerated ? (
-                          <span className="rounded-full border border-light-grey bg-white px-2 py-0.5 text-[10px] font-semibold text-charcoal-muted uppercase">
+                          <span className="rounded-full border border-neutral-grey bg-white px-2 py-0.5 text-[10px] font-semibold text-muted uppercase">
                             System-Generated
                           </span>
                         ) : item.actorRole ? (
@@ -277,7 +281,7 @@ export function AuditLogsView({
                       </div>
 
                       {item.resourceId && (
-                        <span className="font-mono text-[10px] text-charcoal-subtle">
+                        <span className="font-mono text-[10px] text-muted">
                           ID: {item.resourceId.slice(0, 8)}…
                         </span>
                       )}
@@ -288,9 +292,9 @@ export function AuditLogsView({
                         {metaEntries.map(([key, val]) => (
                           <span
                             key={key}
-                            className="rounded-xl border border-light-grey bg-white px-2.5 py-1 text-[11px] text-charcoal-muted"
+                            className="rounded-xl border border-neutral-grey bg-white px-2.5 py-1 text-[11px] text-muted"
                           >
-                            <span className="font-medium text-charcoal">
+                            <span className="font-semibold text-ink">
                               {key}:
                             </span>{" "}
                             {formatMetaValue(val)}
@@ -304,8 +308,8 @@ export function AuditLogsView({
             </ul>
 
             {pagination.totalPages > 1 && (
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-light-grey pt-4 text-xs">
-                <span className="text-charcoal-muted">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-neutral-grey pt-4 text-xs">
+                <span className="text-muted">
                   Page {pagination.page} of {pagination.totalPages} (
                   {pagination.total} total)
                 </span>
@@ -314,7 +318,7 @@ export function AuditLogsView({
                     type="button"
                     disabled={pagination.page <= 1}
                     onClick={() => goToPage(pagination.page - 1)}
-                    className="rounded-full border border-light-grey bg-ivory px-3.5 py-1.5 font-medium text-charcoal hover:border-sage disabled:opacity-45"
+                    className="rounded-full border border-ink bg-white px-3.5 py-1.5 font-semibold text-ink hover:bg-neon disabled:opacity-45"
                   >
                     Previous
                   </button>
@@ -322,7 +326,7 @@ export function AuditLogsView({
                     type="button"
                     disabled={pagination.page >= pagination.totalPages}
                     onClick={() => goToPage(pagination.page + 1)}
-                    className="rounded-full border border-light-grey bg-ivory px-3.5 py-1.5 font-medium text-charcoal hover:border-sage disabled:opacity-45"
+                    className="rounded-full border border-ink bg-white px-3.5 py-1.5 font-semibold text-ink hover:bg-neon disabled:opacity-45"
                   >
                     Next
                   </button>

@@ -115,54 +115,54 @@ export function renderComplaintEmail(
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>${escapeHtml(cleanSubject)}</title>
   </head>
-  <body style="margin:0;padding:24px;background-color:#FAF9F4;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#232824;">
-    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background-color:#FFFFFF;border:1px solid #EEF0ED;border-radius:20px;overflow:hidden;">
+  <body style="margin:0;padding:24px;background-color:#F6F6F6;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#111111;">
+    <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;margin:0 auto;background-color:#FFFFFF;border:2px solid #111111;border-radius:20px;overflow:hidden;">
       <tr>
-        <td style="padding:24px 28px;background-color:#E4F0E5;border-bottom:1px solid #EEF0ED;">
-          <p style="margin:0;font-size:13px;font-weight:700;letter-spacing:0.04em;text-transform:uppercase;color:#232824;">FixFlow</p>
-          <p style="margin:4px 0 0;font-size:12px;color:#525B54;">Report it. Track it. Fix it.</p>
+        <td style="padding:24px 28px;background-color:#F5FF00;border-bottom:2px solid #111111;">
+          <p style="margin:0;font-size:13px;font-weight:800;letter-spacing:0.04em;text-transform:uppercase;color:#111111;">FixFlow</p>
+          <p style="margin:4px 0 0;font-size:12px;font-weight:700;color:#0864E8;">Report it. Track it. Fix it.</p>
         </td>
       </tr>
       <tr>
         <td style="padding:28px;">
-          <h1 style="margin:0 0 12px;font-size:20px;line-height:1.3;color:#232824;">${escapeHtml(copy.heading)}</h1>
-          <p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:#525B54;">Hi ${escapeHtml(recipientName)},</p>
-          <p style="margin:0 0 20px;font-size:14px;line-height:1.6;color:#525B54;">${escapeHtml(copy.intro)}</p>
+          <h1 style="margin:0 0 12px;font-size:20px;line-height:1.3;color:#111111;">${escapeHtml(copy.heading)}</h1>
+          <p style="margin:0 0 14px;font-size:14px;line-height:1.6;color:#6B7280;">Hi ${escapeHtml(recipientName)},</p>
+          <p style="margin:0 0 20px;font-size:14px;line-height:1.6;color:#6B7280;">${escapeHtml(copy.intro)}</p>
 
-          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#FAF9F4;border:1px solid #EEF0ED;border-radius:14px;padding:16px;margin-bottom:24px;">
+          <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#F6F6F6;border:1px solid #E8E8E8;border-radius:14px;padding:16px;margin-bottom:24px;">
             <tr>
-              <td style="padding:4px 0;font-size:12px;color:#525B54;">Ticket Code</td>
-              <td style="padding:4px 0;font-size:13px;font-weight:700;color:#232824;text-align:right;font-family:ui-monospace,SFMono-Regular,monospace;">${escapeHtml(ticketCode)}</td>
+              <td style="padding:4px 0;font-size:12px;color:#6B7280;">Ticket Code</td>
+              <td style="padding:4px 0;font-size:13px;font-weight:700;color:#0864E8;text-align:right;font-family:ui-monospace,SFMono-Regular,monospace;">${escapeHtml(ticketCode)}</td>
             </tr>
             <tr>
-              <td style="padding:4px 0;font-size:12px;color:#525B54;">Title</td>
-              <td style="padding:4px 0;font-size:13px;font-weight:600;color:#232824;text-align:right;">${escapeHtml(title)}</td>
+              <td style="padding:4px 0;font-size:12px;color:#6B7280;">Title</td>
+              <td style="padding:4px 0;font-size:13px;font-weight:600;color:#111111;text-align:right;">${escapeHtml(title)}</td>
             </tr>
             <tr>
-              <td style="padding:4px 0;font-size:12px;color:#525B54;">Category / Priority</td>
-              <td style="padding:4px 0;font-size:13px;color:#232824;text-align:right;text-transform:capitalize;">${escapeHtml(category)} · ${escapeHtml(priority)}</td>
+              <td style="padding:4px 0;font-size:12px;color:#6B7280;">Category / Priority</td>
+              <td style="padding:4px 0;font-size:13px;color:#111111;text-align:right;text-transform:capitalize;">${escapeHtml(category)} · ${escapeHtml(priority)}</td>
             </tr>
             <tr>
-              <td style="padding:4px 0;font-size:12px;color:#525B54;">Current Status</td>
-              <td style="padding:4px 0;font-size:13px;font-weight:600;color:#232824;text-align:right;text-transform:capitalize;">${escapeHtml(status)}</td>
+              <td style="padding:4px 0;font-size:12px;color:#6B7280;">Current Status</td>
+              <td style="padding:4px 0;font-size:13px;font-weight:700;color:#0864E8;text-align:right;text-transform:capitalize;">${escapeHtml(status)}</td>
             </tr>
             ${
               dueAt
                 ? `<tr>
-              <td style="padding:4px 0;font-size:12px;color:#525B54;">SLA Due (UTC)</td>
-              <td style="padding:4px 0;font-size:12px;color:#232824;text-align:right;font-family:ui-monospace,SFMono-Regular,monospace;">${escapeHtml(dueAt)}</td>
+              <td style="padding:4px 0;font-size:12px;color:#6B7280;">SLA Due (UTC)</td>
+              <td style="padding:4px 0;font-size:12px;color:#111111;text-align:right;font-family:ui-monospace,SFMono-Regular,monospace;">${escapeHtml(dueAt)}</td>
             </tr>`
                 : ""
             }
           </table>
 
-          <a href="${escapeHtml(actionUrl)}" style="display:inline-block;background-color:#232824;color:#FFFFFF;text-decoration:none;font-size:13px;font-weight:600;padding:12px 22px;border-radius:999px;">
+          <a href="${escapeHtml(actionUrl)}" style="display:inline-block;background-color:#0864E8;color:#FFFFFF;text-decoration:none;font-size:13px;font-weight:700;padding:12px 22px;border-radius:999px;">
             ${escapeHtml(copy.ctaLabel)}
           </a>
         </td>
       </tr>
       <tr>
-        <td style="padding:18px 28px;background-color:#FAF9F4;border-top:1px solid #EEF0ED;font-size:11px;line-height:1.5;color:#525B54;">
+        <td style="padding:18px 28px;background-color:#EBF3FE;border-top:1px solid #E8E8E8;font-size:11px;line-height:1.5;color:#222222;">
           You received this operational update from FixFlow. Manage your optional email preferences in Dashboard → Notifications → Preferences.
         </td>
       </tr>

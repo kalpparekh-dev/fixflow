@@ -111,13 +111,13 @@ export function AdminAssignmentPanel({
   }
 
   return (
-    <section className="rounded-3xl border border-light-grey bg-white p-6 shadow-[0_8px_24px_-18px_rgba(35,40,36,0.08)]">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-light-grey pb-3">
+    <section className="rounded-3xl border-2 border-ink bg-white p-6 shadow-[0_8px_24px_-18px_rgba(17,17,17,0.14)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-grey pb-3">
         <div>
-          <h3 className="text-base font-semibold text-charcoal">
+          <h3 className="text-base font-bold text-ink">
             Technician Assignment
           </h3>
-          <p className="mt-0.5 text-xs text-charcoal-subtle">
+          <p className="mt-0.5 text-xs text-muted">
             Assign or reassign an active technician within your organization.
           </p>
         </div>
@@ -127,23 +127,23 @@ export function AdminAssignmentPanel({
       </div>
 
       {currentAssignment && (
-        <div className="mt-4 rounded-2xl border border-light-grey bg-ivory/70 p-4 text-xs">
+        <div className="mt-4 rounded-2xl border border-neutral-grey bg-surface-grey p-4 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-semibold text-charcoal">
+            <span className="font-semibold text-ink">
               Current assignee: {currentAssignment.name}
             </span>
-            <span className="font-mono text-charcoal-subtle">
+            <span className="font-mono text-muted">
               Assigned {formatShortDateTime(currentAssignment.assignedAt)}
             </span>
           </div>
           {currentAssignment.acceptedAt && (
-            <p className="mt-1 text-charcoal-muted">
+            <p className="mt-1 text-muted">
               Accepted on {formatShortDateTime(currentAssignment.acceptedAt)}
             </p>
           )}
           {currentAssignment.notes && (
-            <p className="mt-2 rounded-xl border border-light-grey bg-white px-3 py-2 text-charcoal-muted">
-              <strong className="text-charcoal">Assignment notes:</strong>{" "}
+            <p className="mt-2 rounded-xl border border-neutral-grey bg-white px-3 py-2 text-ink-soft">
+              <strong className="text-ink">Assignment notes:</strong>{" "}
               {currentAssignment.notes}
             </p>
           )}
@@ -188,7 +188,7 @@ export function AdminAssignmentPanel({
             <div>
               <label
                 htmlFor="assign-technician-select"
-                className="block text-xs font-medium text-charcoal"
+                className="block text-xs font-semibold text-ink"
               >
                 {currentAssignment ? "Reassign to Technician" : "Select Technician"}
               </label>
@@ -200,7 +200,7 @@ export function AdminAssignmentPanel({
                   setConfirmingReassign(false);
                 }}
                 disabled={submitting}
-                className="mt-1.5 w-full rounded-2xl border border-light-grey bg-ivory/60 px-3.5 py-2.5 text-sm text-charcoal transition-colors focus:border-sage focus:bg-white focus:outline-none"
+                className="mt-1.5 w-full rounded-2xl border border-neutral-grey bg-white px-3.5 py-2.5 text-sm text-ink transition-colors focus:border-cobalt focus:outline-none"
               >
                 <option value="">Choose a technician...</option>
                 {availableTechs.map((tech) => (
@@ -215,7 +215,7 @@ export function AdminAssignmentPanel({
             <div>
               <label
                 htmlFor="assign-notes-input"
-                className="block text-xs font-medium text-charcoal"
+                className="block text-xs font-semibold text-ink"
               >
                 Assignment Instructions (optional)
               </label>
@@ -227,7 +227,7 @@ export function AdminAssignmentPanel({
                 onChange={(e) => setNotes(e.target.value)}
                 disabled={submitting}
                 placeholder="Add access instructions, parts context, or priority notes..."
-                className="mt-1.5 w-full rounded-2xl border border-light-grey bg-ivory/60 px-3.5 py-2 text-sm text-charcoal placeholder:text-charcoal-subtle transition-colors focus:border-sage focus:bg-white focus:outline-none"
+                className="mt-1.5 w-full rounded-2xl border border-neutral-grey bg-white px-3.5 py-2 text-sm text-ink placeholder:text-muted transition-colors focus:border-cobalt focus:outline-none"
               />
             </div>
           </div>
@@ -236,21 +236,21 @@ export function AdminAssignmentPanel({
             <div
               role="alertdialog"
               aria-label="Confirm technician reassignment"
-              className="rounded-2xl border border-[#E3C9B6] bg-[#FAF1EA] p-4 text-xs text-[#6E4427]"
+              className="rounded-2xl border-2 border-ink bg-neon p-4 text-xs text-ink"
             >
-              <p className="font-semibold">Confirm Reassignment</p>
-              <p className="mt-1 leading-relaxed">
+              <p className="font-bold">Confirm Reassignment</p>
+              <p className="mt-1 leading-relaxed text-ink-soft">
                 Reassigning {ticketCode} will deactivate{" "}
-                <strong>{currentAssignment.name}</strong>&apos;s current assignment
+                <strong className="text-ink">{currentAssignment.name}</strong>&apos;s current assignment
                 and send a new pending assignment to{" "}
-                <strong>{selectedTech.name}</strong>.
+                <strong className="text-ink">{selectedTech.name}</strong>.
               </p>
               <div className="mt-3 flex flex-wrap gap-2.5">
                 <button
                   type="button"
                   onClick={() => void executeAssignment()}
                   disabled={submitting}
-                  className="inline-flex items-center rounded-full bg-charcoal px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-charcoal/90 disabled:opacity-60"
+                  className="inline-flex items-center rounded-full bg-cobalt px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:opacity-60"
                 >
                   {submitting ? "Reassigning..." : "Confirm Reassignment"}
                 </button>
@@ -258,7 +258,7 @@ export function AdminAssignmentPanel({
                   type="button"
                   onClick={() => setConfirmingReassign(false)}
                   disabled={submitting}
-                  className="inline-flex items-center rounded-full border border-light-grey bg-white px-4 py-2 text-xs font-medium text-charcoal transition-colors hover:bg-ivory"
+                  className="inline-flex items-center rounded-full border border-ink bg-white px-4 py-2 text-xs font-semibold text-ink transition-colors hover:bg-surface-grey"
                 >
                   Cancel
                 </button>
@@ -271,7 +271,7 @@ export function AdminAssignmentPanel({
               <button
                 type="submit"
                 disabled={submitting || !selectedTechId}
-                className="inline-flex items-center rounded-full bg-charcoal px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-charcoal/90 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center rounded-full bg-cobalt px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {submitting
                   ? "Saving Assignment..."

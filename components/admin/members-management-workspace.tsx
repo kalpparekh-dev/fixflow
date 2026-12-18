@@ -60,27 +60,27 @@ function resolveInviteStatus(inv: OrgInviteRow): {
   if (inv.acceptedAt) {
     return {
       label: "Accepted",
-      classes: "border-sage bg-pale-mint/60 text-charcoal",
+      classes: "border-cobalt bg-cobalt text-white font-semibold",
       isPending: false,
     };
   }
   if (inv.revokedAt) {
     return {
       label: "Revoked",
-      classes: "border-light-grey bg-light-grey text-charcoal-muted",
+      classes: "border-neutral-grey bg-surface-grey text-muted",
       isPending: false,
     };
   }
   if (new Date(inv.expiresAt).getTime() <= Date.now()) {
     return {
       label: "Expired",
-      classes: "border-[#E3C9B6] bg-[#FAF1EA] text-[#6E4427]",
+      classes: "border-error-border bg-error-soft text-error-ink",
       isPending: false,
     };
   }
   return {
     label: "Pending",
-    classes: "border-sage/70 bg-cream text-charcoal",
+    classes: "border-ink bg-neon text-ink font-semibold",
     isPending: true,
   };
 }
@@ -403,13 +403,13 @@ export function MembersManagementWorkspace({
   return (
     <div className="space-y-8">
       {/* Members Directory */}
-      <section className="rounded-3xl border border-light-grey bg-white p-6 shadow-[0_10px_28px_-18px_rgba(35,40,36,0.08)] space-y-5">
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-light-grey pb-4">
+      <section className="rounded-3xl border-2 border-ink bg-white p-6 shadow-[0_10px_28px_-18px_rgba(17,17,17,0.14)] space-y-5">
+        <div className="flex flex-wrap items-start justify-between gap-3 rounded-2xl border-2 border-ink bg-neon p-4">
           <div>
-            <h2 className="text-base font-semibold text-charcoal">
+            <h2 className="text-base font-bold text-ink">
               Organization Members ({pagination.total})
             </h2>
-            <p className="mt-1 text-xs text-charcoal-muted">
+            <p className="mt-1 text-xs text-ink-soft">
               Manage departments, Reporter/Technician roles, and active status. Administrator accounts ({activeAdminCount} active) are protected against demotion or last-admin lockout.
             </p>
           </div>
@@ -426,14 +426,14 @@ export function MembersManagementWorkspace({
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search name or email..."
             aria-label="Search members"
-            className="rounded-2xl border border-light-grey bg-ivory/60 px-3.5 py-2 text-xs text-charcoal placeholder:text-charcoal-subtle focus:border-sage focus:bg-white focus:outline-none"
+            className="rounded-2xl border border-neutral-grey bg-white px-3.5 py-2 text-xs text-ink placeholder:text-muted focus:border-cobalt focus:outline-none"
           />
 
           <select
             value={roleFilter}
             onChange={(e) => setRoleFilter(e.target.value)}
             aria-label="Filter by role"
-            className="rounded-2xl border border-light-grey bg-ivory/60 px-3 py-2 text-xs text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+            className="rounded-2xl border border-neutral-grey bg-white px-3 py-2 text-xs text-ink focus:border-cobalt focus:outline-none"
           >
             <option value="">All Roles</option>
             <option value="admin">Admin</option>
@@ -445,7 +445,7 @@ export function MembersManagementWorkspace({
             value={deptFilter}
             onChange={(e) => setDeptFilter(e.target.value)}
             aria-label="Filter by department"
-            className="rounded-2xl border border-light-grey bg-ivory/60 px-3 py-2 text-xs text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+            className="rounded-2xl border border-neutral-grey bg-white px-3 py-2 text-xs text-ink focus:border-cobalt focus:outline-none"
           >
             <option value="">All Departments</option>
             <option value="unassigned">Unassigned Department</option>
@@ -460,7 +460,7 @@ export function MembersManagementWorkspace({
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
             aria-label="Filter by account status"
-            className="rounded-2xl border border-light-grey bg-ivory/60 px-3 py-2 text-xs text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+            className="rounded-2xl border border-neutral-grey bg-white px-3 py-2 text-xs text-ink focus:border-cobalt focus:outline-none"
           >
             <option value="">All Statuses</option>
             <option value="active">Active</option>
@@ -470,7 +470,7 @@ export function MembersManagementWorkspace({
           <button
             type="submit"
             disabled={membersLoading}
-            className="rounded-full bg-charcoal px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-charcoal/90 disabled:opacity-50"
+            className="rounded-full bg-cobalt px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:opacity-50"
           >
             {membersLoading ? "Filtering..." : "Apply Filters"}
           </button>
@@ -486,28 +486,28 @@ export function MembersManagementWorkspace({
             {[1, 2, 3].map((idx) => (
               <div
                 key={idx}
-                className="h-14 animate-pulse rounded-2xl border border-light-grey bg-ivory/70"
+                className="h-14 animate-pulse rounded-2xl border border-neutral-grey bg-surface-grey"
               />
             ))}
           </div>
         ) : members.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-light-grey bg-ivory/70 px-4 py-8 text-center text-xs text-charcoal-muted">
+          <p className="rounded-2xl border border-dashed border-neutral-grey bg-surface-grey px-4 py-8 text-center text-xs text-muted">
             No organization members match the current filters.
           </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-light-grey text-charcoal-subtle">
-                  <th className="py-2.5 pr-3 font-medium">Member</th>
-                  <th className="py-2.5 px-2 font-medium">Role</th>
-                  <th className="py-2.5 px-2 font-medium">Department</th>
-                  <th className="py-2.5 px-2 font-medium">Joined</th>
-                  <th className="py-2.5 px-2 font-medium">Status</th>
-                  <th className="py-2.5 pl-2 text-right font-medium">Account</th>
+                <tr className="border-b border-neutral-grey bg-surface-grey text-ink">
+                  <th className="py-2.5 pr-3 font-semibold">Member</th>
+                  <th className="py-2.5 px-2 font-semibold">Role</th>
+                  <th className="py-2.5 px-2 font-semibold">Department</th>
+                  <th className="py-2.5 px-2 font-semibold">Joined</th>
+                  <th className="py-2.5 px-2 font-semibold">Status</th>
+                  <th className="py-2.5 pl-2 text-right font-semibold">Account</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-light-grey">
+              <tbody className="divide-y divide-neutral-grey">
                 {members.map((member) => {
                   const isSelf = member.id === currentUserId;
                   const isAdminMember = member.role === "admin";
@@ -518,15 +518,15 @@ export function MembersManagementWorkspace({
                   return (
                     <tr key={member.id}>
                       <td className="py-3 pr-3">
-                        <p className="font-semibold text-charcoal">
+                        <p className="font-semibold text-ink">
                           {member.fullName}
                           {isSelf && (
-                            <span className="ml-1.5 text-[10px] font-normal text-charcoal-subtle">
+                            <span className="ml-1.5 text-[10px] font-normal text-muted">
                               (You)
                             </span>
                           )}
                         </p>
-                        <p className="text-[11px] text-charcoal-subtle">
+                        <p className="text-[11px] text-muted">
                           {member.email}
                         </p>
                       </td>
@@ -535,7 +535,7 @@ export function MembersManagementWorkspace({
                         {isAdminMember ? (
                           <div className="flex items-center gap-1.5">
                             <RoleBadge role="admin" />
-                            <span className="text-[10px] text-charcoal-subtle">
+                            <span className="text-[10px] text-muted">
                               Protected
                             </span>
                           </div>
@@ -547,7 +547,7 @@ export function MembersManagementWorkspace({
                             onChange={(e) =>
                               void updateMember(member, { role: e.target.value })
                             }
-                            className="rounded-xl border border-light-grey bg-ivory px-2.5 py-1 text-xs font-medium text-charcoal focus:border-sage focus:outline-none disabled:opacity-50"
+                            className="rounded-xl border border-neutral-grey bg-white px-2.5 py-1 text-xs font-medium text-ink focus:border-cobalt focus:outline-none disabled:opacity-50"
                           >
                             <option value="reporter">Reporter</option>
                             <option value="technician">Technician</option>
@@ -565,7 +565,7 @@ export function MembersManagementWorkspace({
                               departmentId: e.target.value || null,
                             })
                           }
-                          className="rounded-xl border border-light-grey bg-ivory px-2.5 py-1 text-xs text-charcoal focus:border-sage focus:outline-none disabled:opacity-50"
+                          className="rounded-xl border border-neutral-grey bg-white px-2.5 py-1 text-xs text-ink focus:border-cobalt focus:outline-none disabled:opacity-50"
                         >
                           <option value="">Unassigned</option>
                           {activeDepartments.map((d) => (
@@ -576,16 +576,16 @@ export function MembersManagementWorkspace({
                         </select>
                       </td>
 
-                      <td className="py-3 px-2 font-mono text-[11px] text-charcoal-subtle whitespace-nowrap">
+                      <td className="py-3 px-2 font-mono text-[11px] text-muted whitespace-nowrap">
                         {formatShortDate(member.createdAt)}
                       </td>
 
                       <td className="py-3 px-2">
                         <span
-                          className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
+                          className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
                             member.isActive
-                              ? "border-sage bg-pale-mint/60 text-charcoal"
-                              : "border-[#E6C5C5] bg-[#FBF4F4] text-[#7A2727]"
+                              ? "border-cobalt-border bg-cobalt-soft text-cobalt"
+                              : "border-error-border bg-error-soft text-error-ink"
                           }`}
                         >
                           {member.isActive ? "Active" : "Inactive"}
@@ -603,7 +603,7 @@ export function MembersManagementWorkspace({
                               isActive: !member.isActive,
                             })
                           }
-                          className="rounded-full border border-light-grey bg-ivory px-3 py-1 text-[11px] font-medium text-charcoal transition-colors hover:border-sage disabled:cursor-not-allowed disabled:opacity-45"
+                          className="rounded-full border border-neutral-grey bg-surface-grey px-3 py-1 text-[11px] font-semibold text-ink transition-colors hover:border-cobalt hover:bg-cobalt-soft hover:text-cobalt disabled:cursor-not-allowed disabled:opacity-45"
                         >
                           {member.isActive ? "Deactivate" : "Reactivate"}
                         </button>
@@ -617,8 +617,8 @@ export function MembersManagementWorkspace({
         )}
 
         {pagination.totalPages > 1 && (
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-light-grey pt-4 text-xs">
-            <span className="text-charcoal-muted">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-neutral-grey pt-4 text-xs">
+            <span className="text-muted">
               Page {pagination.page} of {pagination.totalPages} ({pagination.total}{" "}
               members)
             </span>
@@ -635,7 +635,7 @@ export function MembersManagementWorkspace({
                     status: statusFilter,
                   })
                 }
-                className="rounded-full border border-light-grey bg-ivory px-3.5 py-1.5 font-medium text-charcoal hover:border-sage disabled:opacity-45"
+                className="rounded-full border border-ink bg-white px-3.5 py-1.5 font-semibold text-ink hover:bg-neon disabled:opacity-45"
               >
                 Previous
               </button>
@@ -653,7 +653,7 @@ export function MembersManagementWorkspace({
                     status: statusFilter,
                   })
                 }
-                className="rounded-full border border-light-grey bg-ivory px-3.5 py-1.5 font-medium text-charcoal hover:border-sage disabled:opacity-45"
+                className="rounded-full border border-ink bg-white px-3.5 py-1.5 font-semibold text-ink hover:bg-neon disabled:opacity-45"
               >
                 Next
               </button>
@@ -663,12 +663,12 @@ export function MembersManagementWorkspace({
       </section>
 
       {/* Invitations Section */}
-      <section className="rounded-3xl border border-light-grey bg-white p-6 shadow-[0_10px_28px_-18px_rgba(35,40,36,0.08)] space-y-5">
-        <div className="border-b border-light-grey pb-4">
-          <h2 className="text-base font-semibold text-charcoal">
+      <section className="rounded-3xl border-2 border-ink bg-white p-6 shadow-[0_10px_28px_-18px_rgba(17,17,17,0.14)] space-y-5">
+        <div className="rounded-2xl border border-neutral-grey bg-surface-grey p-4">
+          <h2 className="text-base font-bold text-ink">
             Invite Members &amp; Pending Invitations
           </h2>
-          <p className="mt-1 text-xs text-charcoal-muted">
+          <p className="mt-1 text-xs text-muted">
             Invite Reporters or Technicians using SHA-256 hashed one-time onboarding tokens. Administrator invites are intentionally disallowed.
           </p>
         </div>
@@ -682,16 +682,16 @@ export function MembersManagementWorkspace({
           <div
             role="status"
             aria-live="polite"
-            className="rounded-2xl border border-sage bg-pale-mint/55 p-4 text-xs space-y-3"
+            className="rounded-2xl border-2 border-ink bg-neon p-4 text-xs space-y-3"
           >
             <div className="flex flex-wrap items-start justify-between gap-2">
               <div>
-                <p className="font-semibold text-charcoal">
+                <p className="font-bold text-cobalt">
                   One-Time Invitation Link Ready
                 </p>
-                <p className="mt-0.5 text-charcoal-muted">
+                <p className="mt-0.5 text-ink-soft">
                   For{" "}
-                  <strong className="text-charcoal">
+                  <strong className="text-ink">
                     {createdInviteDetails.email}
                   </strong>{" "}
                   ({createdInviteDetails.role}) &middot; Expires{" "}
@@ -704,16 +704,16 @@ export function MembersManagementWorkspace({
                   setCreatedInviteDetails(null);
                   setInviteCopyStatus("idle");
                 }}
-                className="rounded-full border border-light-grey bg-white px-3 py-1 text-[11px] font-medium text-charcoal transition-colors hover:border-charcoal/40 hover:bg-ivory"
+                className="rounded-full border border-ink bg-white px-3 py-1 text-[11px] font-semibold text-ink transition-colors hover:bg-surface-grey"
               >
                 Close
               </button>
             </div>
 
-            <p className="leading-relaxed text-charcoal-muted">
+            <p className="leading-relaxed text-ink-soft">
               Only the SHA-256 hash of this token is stored in the database, so
               FixFlow cannot recover this URL later.{" "}
-              <strong className="text-charcoal">
+              <strong className="text-ink">
                 Copy and share this link before closing this panel.
               </strong>
             </p>
@@ -726,7 +726,7 @@ export function MembersManagementWorkspace({
                 value={createdInviteDetails.url}
                 onFocus={(e) => e.currentTarget.select()}
                 onClick={(e) => e.currentTarget.select()}
-                className="w-full flex-1 rounded-xl border border-light-grey bg-white px-3 py-2 font-mono text-[11px] text-charcoal focus:border-sage focus:outline-none"
+                className="w-full flex-1 rounded-xl border border-ink bg-white px-3 py-2 font-mono text-[11px] text-ink focus:border-cobalt focus:outline-none"
               />
               <button
                 type="button"
@@ -737,20 +737,20 @@ export function MembersManagementWorkspace({
                     }
                   );
                 }}
-                className="shrink-0 rounded-full bg-charcoal px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-charcoal/90"
+                className="shrink-0 rounded-full bg-cobalt px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-cobalt-hover"
               >
                 {inviteCopyStatus === "copied" ? "Copied!" : "Copy Link"}
               </button>
             </div>
 
             {inviteCopyStatus === "copied" && (
-              <p className="text-[11px] font-medium text-sage-deep">
+              <p className="text-[11px] font-bold text-cobalt">
                 Invitation link copied to clipboard. Send it to{" "}
                 {createdInviteDetails.email} before closing.
               </p>
             )}
             {inviteCopyStatus === "failed" && (
-              <p className="text-[11px] font-medium text-red-700">
+              <p className="text-[11px] font-medium text-error-ink">
                 Clipboard access was blocked by your browser. Click the URL box
                 above and press Ctrl+C (or Cmd+C) to copy the full link before
                 closing.
@@ -766,7 +766,7 @@ export function MembersManagementWorkspace({
           <div className="lg:col-span-2">
             <label
               htmlFor="invite-email-input"
-              className="block text-xs font-medium text-charcoal"
+              className="block text-xs font-semibold text-ink"
             >
               Invite Email
             </label>
@@ -778,14 +778,14 @@ export function MembersManagementWorkspace({
               onChange={(e) => setInviteEmail(e.target.value)}
               disabled={inviteBusy}
               placeholder="technician@organization.edu"
-              className="mt-1.5 w-full rounded-2xl border border-light-grey bg-ivory/60 px-3.5 py-2 text-sm text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full rounded-2xl border border-neutral-grey bg-white px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none"
             />
           </div>
 
           <div>
             <label
               htmlFor="invite-role-select"
-              className="block text-xs font-medium text-charcoal"
+              className="block text-xs font-semibold text-ink"
             >
               Assigned Role
             </label>
@@ -798,7 +798,7 @@ export function MembersManagementWorkspace({
                 )
               }
               disabled={inviteBusy}
-              className="mt-1.5 w-full rounded-2xl border border-light-grey bg-ivory/60 px-3.5 py-2 text-sm text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full rounded-2xl border border-neutral-grey bg-white px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none"
             >
               <option value="technician">Technician</option>
               <option value="reporter">Reporter</option>
@@ -808,7 +808,7 @@ export function MembersManagementWorkspace({
           <div>
             <label
               htmlFor="invite-dept-select"
-              className="block text-xs font-medium text-charcoal"
+              className="block text-xs font-semibold text-ink"
             >
               Department (optional)
             </label>
@@ -817,7 +817,7 @@ export function MembersManagementWorkspace({
               value={inviteDeptId}
               onChange={(e) => setInviteDeptId(e.target.value)}
               disabled={inviteBusy}
-              className="mt-1.5 w-full rounded-2xl border border-light-grey bg-ivory/60 px-3.5 py-2 text-sm text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+              className="mt-1.5 w-full rounded-2xl border border-neutral-grey bg-white px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none"
             >
               <option value="">None</option>
               {activeDepartments.map((d) => (
@@ -832,7 +832,7 @@ export function MembersManagementWorkspace({
             <div className="w-20">
               <label
                 htmlFor="invite-days-input"
-                className="block text-xs font-medium text-charcoal"
+                className="block text-xs font-semibold text-ink"
               >
                 Days
               </label>
@@ -844,13 +844,13 @@ export function MembersManagementWorkspace({
                 value={inviteDays}
                 onChange={(e) => setInviteDays(e.target.value)}
                 disabled={inviteBusy}
-                className="mt-1.5 w-full rounded-2xl border border-light-grey bg-ivory/60 px-2.5 py-2 font-mono text-sm text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+                className="mt-1.5 w-full rounded-2xl border border-neutral-grey bg-white px-2.5 py-2 font-mono text-sm text-ink focus:border-cobalt focus:outline-none"
               />
             </div>
             <button
               type="submit"
               disabled={inviteBusy}
-              className="flex-1 rounded-full bg-charcoal px-4 py-2.5 text-xs font-medium text-white transition-colors hover:bg-charcoal/90 disabled:opacity-50"
+              className="flex-1 rounded-full bg-cobalt px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:opacity-50"
             >
               {inviteBusy ? "Sending..." : "Create Invite"}
             </button>
@@ -858,34 +858,34 @@ export function MembersManagementWorkspace({
         </form>
 
         {invites.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-light-grey bg-ivory/70 px-4 py-6 text-center text-xs text-charcoal-muted">
+          <p className="rounded-2xl border border-dashed border-neutral-grey bg-surface-grey px-4 py-6 text-center text-xs text-muted">
             No invitations created yet.
           </p>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-light-grey text-charcoal-subtle">
-                  <th className="py-2.5 pr-3 font-medium">Invited Email</th>
-                  <th className="py-2.5 px-2 font-medium">Role</th>
-                  <th className="py-2.5 px-2 font-medium">Department</th>
-                  <th className="py-2.5 px-2 font-medium">Status</th>
-                  <th className="py-2.5 px-2 font-medium">Expires (UTC)</th>
-                  <th className="py-2.5 pl-2 text-right font-medium">Action</th>
+                <tr className="border-b border-neutral-grey bg-surface-grey text-ink">
+                  <th className="py-2.5 pr-3 font-semibold">Invited Email</th>
+                  <th className="py-2.5 px-2 font-semibold">Role</th>
+                  <th className="py-2.5 px-2 font-semibold">Department</th>
+                  <th className="py-2.5 px-2 font-semibold">Status</th>
+                  <th className="py-2.5 px-2 font-semibold">Expires (UTC)</th>
+                  <th className="py-2.5 pl-2 text-right font-semibold">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-light-grey">
+              <tbody className="divide-y divide-neutral-grey">
                 {invites.map((inv) => {
                   const status = resolveInviteStatus(inv);
                   return (
                     <tr key={inv.id}>
-                      <td className="py-3 pr-3 font-medium text-charcoal">
+                      <td className="py-3 pr-3 font-semibold text-ink">
                         {inv.email}
                       </td>
                       <td className="py-3 px-2">
                         <RoleBadge role={inv.role} />
                       </td>
-                      <td className="py-3 px-2 text-charcoal-muted">
+                      <td className="py-3 px-2 text-muted">
                         {inv.departmentId
                           ? (deptNameMap.get(inv.departmentId) ?? "Department")
                           : "—"}
@@ -897,7 +897,7 @@ export function MembersManagementWorkspace({
                           {status.label}
                         </span>
                       </td>
-                      <td className="py-3 px-2 font-mono text-[11px] text-charcoal-subtle whitespace-nowrap">
+                      <td className="py-3 px-2 font-mono text-[11px] text-muted whitespace-nowrap">
                         {formatShortDateTime(inv.expiresAt)}
                       </td>
                       <td className="py-3 pl-2 text-right whitespace-nowrap">
@@ -906,12 +906,12 @@ export function MembersManagementWorkspace({
                             type="button"
                             onClick={() => void handleRevokeInvite(inv)}
                             disabled={inviteBusy}
-                            className="rounded-full border border-[#E6C5C5] bg-white px-3 py-1 text-[11px] font-medium text-[#7A2727] hover:bg-[#FBF4F4]"
+                            className="rounded-full border border-error-border bg-white px-3 py-1 text-[11px] font-medium text-error-ink hover:bg-error-soft"
                           >
                             Revoke
                           </button>
                         ) : (
-                          <span className="text-[11px] text-charcoal-subtle">
+                          <span className="text-[11px] text-muted">
                             —
                           </span>
                         )}

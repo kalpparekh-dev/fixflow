@@ -116,7 +116,7 @@ export async function generateQrPngDataUrl(
     margin: options?.margin ?? 2,
     errorCorrectionLevel: "M",
     color: {
-      dark: "#232824",
+      dark: "#111111",
       light: "#FFFFFF",
     },
   });

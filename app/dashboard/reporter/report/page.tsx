@@ -73,9 +73,9 @@ async function ReportComplaintContent({
       {options.error ? (
         <AuthAlert variant="error" message={options.error} />
       ) : qrError ? (
-        <div className="mx-auto max-w-xl space-y-5 rounded-3xl border border-light-grey bg-white p-7 shadow-[0_10px_28px_-18px_rgba(35,40,36,0.08)]">
+        <div className="mx-auto max-w-xl space-y-5 rounded-3xl border border-neutral-grey bg-white p-7 shadow-[0_10px_28px_-18px_rgba(17,17,17,0.1)]">
           <AuthAlert variant="error" message={qrError} />
-          <p className="text-sm leading-relaxed text-charcoal-muted">
+          <p className="text-sm leading-relaxed text-muted">
             To prevent submitting with an outdated or mismatched location, this QR
             reporting link cannot be used. You can return to your portal or open a
             standard manual report instead.
@@ -83,13 +83,13 @@ async function ReportComplaintContent({
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/dashboard/reporter/report"
-              className="inline-flex items-center rounded-full bg-charcoal px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-charcoal/90"
+              className="inline-flex items-center rounded-full bg-cobalt px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-cobalt-hover"
             >
               Report Manually Instead
             </Link>
             <Link
               href="/dashboard/reporter"
-              className="inline-flex items-center rounded-full border border-light-grey bg-ivory px-5 py-2.5 text-xs font-medium text-charcoal transition-colors hover:border-sage hover:bg-cream"
+              className="inline-flex items-center rounded-full border border-ink bg-white px-5 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-neon"
             >
               Back to Portal
             </Link>

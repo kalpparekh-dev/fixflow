@@ -246,13 +246,13 @@ export function RepairEvidenceUploader({
   }
 
   return (
-    <div className="rounded-2xl border border-light-grey bg-ivory/60 p-4">
+    <div className="rounded-2xl border border-neutral-grey bg-surface-grey p-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h4 className="text-sm font-semibold text-charcoal">
+          <h4 className="text-sm font-bold text-ink">
             Upload Resolution Evidence
           </h4>
-          <p className="mt-0.5 text-xs text-charcoal-subtle">
+          <p className="mt-0.5 text-xs text-muted">
             Attach before/after repair photos (JPEG, PNG, WebP, HEIC · up to 10 MB each · {existingEvidenceCount}/{MAX_TOTAL_EVIDENCE} uploaded).
           </p>
         </div>
@@ -272,7 +272,7 @@ export function RepairEvidenceUploader({
           type="button"
           onClick={() => fileInputRef.current?.click()}
           disabled={uploading || remainingSlots <= 0}
-          className="inline-flex items-center rounded-full border border-light-grey bg-white px-4 py-2 text-xs font-medium text-charcoal transition-colors hover:border-sage hover:bg-pale-mint/50 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center rounded-full border border-cobalt-border bg-white px-4 py-2 text-xs font-semibold text-cobalt transition-colors hover:bg-cobalt-soft disabled:cursor-not-allowed disabled:opacity-50"
         >
           Choose Photos
         </button>
@@ -300,7 +300,7 @@ export function RepairEvidenceUploader({
             {images.map((item) => (
               <div
                 key={item.id}
-                className="overflow-hidden rounded-2xl border border-light-grey bg-white"
+                className="overflow-hidden rounded-2xl border border-neutral-grey bg-white"
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
@@ -310,10 +310,10 @@ export function RepairEvidenceUploader({
                 />
                 <div className="p-3 text-xs">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="truncate font-medium text-charcoal">
+                    <span className="truncate font-semibold text-ink">
                       {item.file.name}
                     </span>
-                    <span className="shrink-0 font-mono text-[11px] text-charcoal-subtle">
+                    <span className="shrink-0 font-mono text-[11px] text-muted">
                       {formatFileSize(item.file.size)}
                     </span>
                   </div>
@@ -321,10 +321,10 @@ export function RepairEvidenceUploader({
                     <span
                       className={`text-[11px] font-medium ${
                         item.status === "error"
-                          ? "text-[#7A2727]"
+                          ? "text-error-ink"
                           : item.status === "uploaded"
-                            ? "text-sage-deep"
-                            : "text-charcoal-muted"
+                            ? "text-cobalt"
+                            : "text-muted"
                       }`}
                     >
                       {item.status === "ready" && "Ready to upload"}
@@ -336,7 +336,7 @@ export function RepairEvidenceUploader({
                       <button
                         type="button"
                         onClick={() => removeItem(item.id)}
-                        className="text-[11px] font-medium text-charcoal-subtle underline hover:text-charcoal"
+                        className="text-[11px] font-medium text-muted underline hover:text-cobalt"
                       >
                         Remove
                       </button>
@@ -352,7 +352,7 @@ export function RepairEvidenceUploader({
               type="button"
               onClick={() => void handleUploadAll()}
               disabled={uploading}
-              className="inline-flex items-center rounded-full bg-charcoal px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-charcoal/90 disabled:opacity-50"
+              className="inline-flex items-center rounded-full bg-cobalt px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:opacity-50"
             >
               {uploading ? "Uploading Evidence..." : "Upload Resolution Evidence"}
             </button>

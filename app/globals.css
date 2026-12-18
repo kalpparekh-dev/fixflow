@@ -1,29 +1,41 @@
 @import "tailwindcss";
 
 :root {
-  --ivory: #faf9f4;
+  --neon: #f5ff00;
+  --neon-hover: #e2eb00;
+  --neon-soft: #fcffd1;
+  --cobalt: #0864e8;
+  --cobalt-hover: #0652c0;
+  --cobalt-soft: #ebf3fe;
+  --cobalt-border: #b7d3fa;
+  --ink: #111111;
+  --ink-soft: #222222;
   --white: #ffffff;
-  --sage: #a8bfa3;
-  --sage-deep: #4f6b4a;
-  --pale-mint: #e4f0e5;
-  --cream: #f3efe3;
-  --light-grey: #eef0ed;
-  --charcoal: #232824;
-  --charcoal-muted: #525b54;
-  --charcoal-subtle: #6d766e;
+  --neutral-grey: #e8e8e8;
+  --surface-grey: #f6f6f6;
+  --muted: #6b7280;
+  --error-soft: #fef2f2;
+  --error-border: #fecaca;
+  --error-ink: #b91c1c;
 }
 
 @theme inline {
-  --color-ivory: var(--ivory);
+  --color-neon: var(--neon);
+  --color-neon-hover: var(--neon-hover);
+  --color-neon-soft: var(--neon-soft);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-hover: var(--cobalt-hover);
+  --color-cobalt-soft: var(--cobalt-soft);
+  --color-cobalt-border: var(--cobalt-border);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
   --color-white: var(--white);
-  --color-sage: var(--sage);
-  --color-sage-deep: var(--sage-deep);
-  --color-pale-mint: var(--pale-mint);
-  --color-cream: var(--cream);
-  --color-light-grey: var(--light-grey);
-  --color-charcoal: var(--charcoal);
-  --color-charcoal-muted: var(--charcoal-muted);
-  --color-charcoal-subtle: var(--charcoal-subtle);
+  --color-neutral-grey: var(--neutral-grey);
+  --color-surface-grey: var(--surface-grey);
+  --color-muted: var(--muted);
+  --color-error-soft: var(--error-soft);
+  --color-error-border: var(--error-border);
+  --color-error-ink: var(--error-ink);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
@@ -33,8 +45,8 @@ html {
 }
 
 body {
-  background-color: var(--ivory);
-  color: var(--charcoal);
+  background-color: var(--surface-grey);
+  color: var(--ink);
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
 }
 

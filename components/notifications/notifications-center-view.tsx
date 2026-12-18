@@ -292,16 +292,16 @@ export function NotificationsCenterView({
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border border-light-grey bg-white p-5 shadow-[0_10px_28px_-18px_rgba(35,40,36,0.08)] sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-3xl border-2 border-ink bg-white p-5 shadow-[0_10px_28px_-18px_rgba(17,17,17,0.14)] sm:p-6">
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => void handleFilterSwitch("all")}
             aria-pressed={filterMode === "all"}
-            className={`rounded-full border px-4 py-1.5 text-xs font-medium transition-colors ${
+            className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${
               filterMode === "all"
-                ? "border-charcoal bg-charcoal text-white"
-                : "border-light-grey bg-ivory text-charcoal hover:border-sage"
+                ? "border-cobalt bg-cobalt text-white shadow-2xs"
+                : "border-neutral-grey bg-surface-grey text-ink hover:border-cobalt hover:bg-cobalt-soft hover:text-cobalt"
             }`}
           >
             All Notifications
@@ -310,10 +310,10 @@ export function NotificationsCenterView({
             type="button"
             onClick={() => void handleFilterSwitch("unread")}
             aria-pressed={filterMode === "unread"}
-            className={`rounded-full border px-4 py-1.5 text-xs font-medium transition-colors ${
+            className={`rounded-full border px-4 py-1.5 text-xs font-semibold transition-colors ${
               filterMode === "unread"
-                ? "border-charcoal bg-charcoal text-white"
-                : "border-light-grey bg-ivory text-charcoal hover:border-sage"
+                ? "border-cobalt bg-cobalt text-white shadow-2xs"
+                : "border-neutral-grey bg-surface-grey text-ink hover:border-cobalt hover:bg-cobalt-soft hover:text-cobalt"
             }`}
           >
             Unread ({unreadCount})
@@ -326,14 +326,14 @@ export function NotificationsCenterView({
               type="button"
               onClick={() => void handleMarkAllRead()}
               disabled={markingAll}
-              className="rounded-full border border-light-grey bg-ivory px-4 py-2 text-xs font-medium text-charcoal transition-colors hover:border-sage hover:bg-pale-mint/50 disabled:opacity-50"
+              className="rounded-full border border-ink bg-neon px-4 py-2 text-xs font-bold text-ink transition-colors hover:bg-neon-hover disabled:opacity-50"
             >
               {markingAll ? "Marking all read..." : "Mark all as read"}
             </button>
           )}
           <Link
             href="/dashboard/notifications/preferences"
-            className="rounded-full bg-charcoal px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-charcoal/90"
+            className="rounded-full bg-cobalt px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-cobalt-hover"
           >
             Email Preferences
           </Link>
@@ -342,24 +342,24 @@ export function NotificationsCenterView({
 
       {error && <AuthAlert variant="error" message={error} />}
 
-      <section className="rounded-3xl border border-light-grey bg-white p-6 shadow-[0_10px_28px_-18px_rgba(35,40,36,0.08)]">
+      <section className="rounded-3xl border-2 border-ink bg-white p-6 shadow-[0_10px_28px_-18px_rgba(17,17,17,0.12)]">
         {loading ? (
           <div className="space-y-3" aria-busy="true">
             {[1, 2, 3].map((n) => (
               <div
                 key={n}
-                className="h-20 animate-pulse rounded-2xl border border-light-grey bg-ivory/70"
+                className="h-20 animate-pulse rounded-2xl border border-neutral-grey bg-surface-grey"
               />
             ))}
           </div>
         ) : items.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-light-grey bg-ivory/70 px-6 py-12 text-center">
-            <p className="text-sm font-semibold text-charcoal">
+          <div className="rounded-2xl border border-dashed border-neutral-grey bg-surface-grey px-6 py-12 text-center">
+            <p className="text-sm font-semibold text-ink">
               {filterMode === "unread"
                 ? "You are all caught up"
                 : "No notifications yet"}
             </p>
-            <p className="mt-1.5 text-xs text-charcoal-muted">
+            <p className="mt-1.5 text-xs text-muted">
               {filterMode === "unread"
                 ? "You have no unread notifications right now."
                 : "Complaint submissions, assignments, status changes, and SLA alerts will appear here in real time."}
@@ -376,8 +376,8 @@ export function NotificationsCenterView({
                     key={item.id}
                     className={`rounded-2xl border p-4 transition-colors ${
                       item.isRead
-                        ? "border-light-grey bg-ivory/45"
-                        : "border-sage/70 bg-pale-mint/35"
+                        ? "border-neutral-grey bg-surface-grey"
+                        : "border-2 border-cobalt bg-cobalt-soft"
                     }`}
                   >
                     <div className="flex flex-wrap items-start justify-between gap-3">
@@ -385,14 +385,14 @@ export function NotificationsCenterView({
                         <div className="flex flex-wrap items-center gap-2">
                           {!item.isRead && (
                             <span
-                              className="h-2 w-2 rounded-full bg-sage-deep"
+                              className="h-2.5 w-2.5 rounded-full bg-cobalt"
                               aria-label="Unread"
                             />
                           )}
-                          <span className="rounded-full border border-light-grey bg-white px-2.5 py-0.5 text-[11px] font-medium text-charcoal-muted">
+                          <span className="rounded-full border border-neutral-grey bg-white px-2.5 py-0.5 text-[11px] font-semibold text-ink">
                             {badgeLabel}
                           </span>
-                          <span className="font-mono text-[11px] text-charcoal-subtle">
+                          <span className="font-mono text-[11px] text-muted">
                             {formatShortDateTime(item.createdAt)}
                           </span>
                         </div>
@@ -405,17 +405,17 @@ export function NotificationsCenterView({
                                 void handleMarkRead(item.id);
                               }
                             }}
-                            className="block text-sm font-semibold text-charcoal hover:underline"
+                            className="block text-sm font-bold text-ink hover:text-cobalt hover:underline"
                           >
                             {item.title}
                           </Link>
                         ) : (
-                          <p className="text-sm font-semibold text-charcoal">
+                          <p className="text-sm font-bold text-ink">
                             {item.title}
                           </p>
                         )}
 
-                        <p className="text-xs leading-relaxed text-charcoal-muted">
+                        <p className="text-xs leading-relaxed text-ink-soft">
                           {item.body}
                         </p>
                       </div>
@@ -429,7 +429,7 @@ export function NotificationsCenterView({
                                 void handleMarkRead(item.id);
                               }
                             }}
-                            className="rounded-full border border-light-grey bg-white px-3.5 py-1.5 text-xs font-medium text-charcoal transition-colors hover:border-sage hover:bg-cream"
+                            className="rounded-full border border-ink bg-white px-3.5 py-1.5 text-xs font-semibold text-ink transition-colors hover:bg-neon"
                           >
                             Open Ticket
                           </Link>
@@ -439,7 +439,7 @@ export function NotificationsCenterView({
                             type="button"
                             onClick={() => void handleMarkRead(item.id)}
                             disabled={busyId === item.id}
-                            className="rounded-full border border-sage/70 bg-white px-3.5 py-1.5 text-xs font-medium text-charcoal transition-colors hover:bg-pale-mint/50 disabled:opacity-50"
+                            className="rounded-full bg-cobalt px-3.5 py-1.5 text-xs font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:opacity-50"
                           >
                             {busyId === item.id ? "Saving..." : "Mark Read"}
                           </button>
@@ -459,7 +459,7 @@ export function NotificationsCenterView({
                     void loadNotifications(filterMode, items.length, true)
                   }
                   disabled={loadingMore}
-                  className="inline-flex items-center rounded-full border border-light-grey bg-ivory px-5 py-2 text-xs font-medium text-charcoal transition-colors hover:border-sage hover:bg-cream disabled:opacity-50"
+                  className="inline-flex items-center rounded-full border border-ink bg-white px-5 py-2 text-xs font-semibold text-ink transition-colors hover:bg-neon disabled:opacity-50"
                 >
                   {loadingMore ? "Loading more..." : "Load More Notifications"}
                 </button>

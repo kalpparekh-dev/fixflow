@@ -160,22 +160,22 @@ export function QrCodeModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="qr-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-charcoal/35 p-4 backdrop-blur-xs print:static print:block print:bg-white print:p-0"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/45 p-4 backdrop-blur-xs print:static print:block print:bg-white print:p-0"
     >
-      <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-light-grey bg-white p-6 shadow-2xl sm:p-8 print:max-h-none print:max-w-none print:overflow-visible print:border-0 print:p-0 print:shadow-none">
+      <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-3xl border-2 border-ink bg-white p-6 shadow-2xl sm:p-8 print:max-h-none print:max-w-none print:overflow-visible print:border-0 print:p-0 print:shadow-none">
         {/* Interactive Modal Header (hidden during print) */}
-        <div className="flex items-start justify-between gap-4 border-b border-light-grey pb-4 print:hidden">
+        <div className="flex items-start justify-between gap-4 border-b border-neutral-grey pb-4 print:hidden">
           <div>
-            <p className="text-xs font-semibold tracking-wider text-sage-deep uppercase">
+            <p className="text-xs font-bold tracking-wider text-cobalt uppercase">
               Location QR Code
             </p>
             <h3
               id="qr-modal-title"
-              className="mt-1 text-lg font-semibold text-charcoal"
+              className="mt-1 text-lg font-bold text-ink"
             >
               {location.name}
             </h3>
-            <p className="mt-0.5 text-xs text-charcoal-muted">
+            <p className="mt-0.5 text-xs text-muted">
               {locationMetadata.length > 0
                 ? locationMetadata.join(" · ")
                 : "Facility location"}
@@ -185,7 +185,7 @@ export function QrCodeModal({
             type="button"
             onClick={onClose}
             aria-label="Close QR preview"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-light-grey bg-ivory text-charcoal transition-colors hover:border-sage hover:bg-cream"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-neutral-grey bg-surface-grey text-ink transition-colors hover:border-ink hover:bg-neon"
           >
             <CloseIcon />
           </button>
@@ -209,36 +209,36 @@ export function QrCodeModal({
         {qrUrl && (
           <div
             id="fixflow-qr-print-sheet"
-            className="mt-5 rounded-3xl border border-sage/60 bg-ivory p-6 text-center sm:p-8 print:m-0 print:flex print:min-h-[92vh] print:flex-col print:items-center print:justify-center print:rounded-3xl print:border-2 print:border-charcoal/20 print:bg-white print:p-10"
+            className="mt-5 rounded-3xl border-2 border-ink bg-neon p-6 text-center sm:p-8 print:m-0 print:flex print:min-h-[92vh] print:flex-col print:items-center print:justify-center print:rounded-3xl print:border-2 print:border-ink print:bg-white print:p-10"
           >
             <div className="inline-flex items-center justify-center gap-2.5">
               <FixFlowMark className="h-9 w-9 shrink-0" />
               <div className="text-left">
-                <p className="text-base font-semibold tracking-tight text-charcoal">
+                <p className="text-base font-bold tracking-tight text-ink">
                   FixFlow
                 </p>
-                <p className="text-[11px] text-charcoal-subtle">
+                <p className="text-[11px] font-medium text-ink-soft">
                   {organizationName}
                 </p>
               </div>
             </div>
 
             <div className="mt-5">
-              <h4 className="text-xl font-semibold text-charcoal sm:text-2xl print:text-3xl">
+              <h4 className="text-xl font-bold text-ink sm:text-2xl print:text-3xl">
                 {location.name}
               </h4>
               {locationMetadata.length > 0 && (
-                <p className="mt-1 text-sm text-charcoal-muted print:text-base">
+                <p className="mt-1 text-sm font-medium text-ink-soft print:text-base">
                   {locationMetadata.join(" · ")}
                 </p>
               )}
             </div>
 
-            <div className="mx-auto mt-6 inline-flex rounded-2xl border border-light-grey bg-white p-4 shadow-xs print:border-2 print:border-light-grey print:p-6 print:shadow-none">
+            <div className="mx-auto mt-6 inline-flex rounded-2xl border-2 border-ink bg-white p-4 shadow-xs print:border-2 print:border-ink print:p-6 print:shadow-none">
               {isGeneratingPreview ? (
                 <div
                   aria-busy="true"
-                  className="h-56 w-56 animate-pulse rounded-xl bg-light-grey sm:h-64 sm:w-64"
+                  className="h-56 w-56 animate-pulse rounded-xl bg-surface-grey sm:h-64 sm:w-64"
                 />
               ) : activePreviewDataUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element -- Data URL generated locally by qrcode library
@@ -248,16 +248,16 @@ export function QrCodeModal({
                   className="h-56 w-56 sm:h-64 sm:w-64 print:h-72 print:w-72"
                 />
               ) : (
-                <div className="flex h-56 w-56 items-center justify-center rounded-xl bg-cream/60 px-4 text-xs text-charcoal-muted sm:h-64 sm:w-64">
+                <div className="flex h-56 w-56 items-center justify-center rounded-xl bg-surface-grey px-4 text-xs text-muted sm:h-64 sm:w-64">
                   QR preview unavailable
                 </div>
               )}
             </div>
 
-            <p className="mt-5 inline-block rounded-full border border-sage/70 bg-pale-mint/70 px-4 py-1.5 text-sm font-semibold text-charcoal print:px-6 print:py-2 print:text-base">
+            <p className="mt-5 inline-block rounded-full bg-cobalt px-5 py-1.5 text-sm font-semibold text-white print:px-6 print:py-2 print:text-base">
               Scan to report a maintenance issue
             </p>
-            <p className="mt-2 text-[11px] text-charcoal-subtle">
+            <p className="mt-2 text-[11px] font-medium text-ink-soft">
               Sign in with your organization account when prompted.
             </p>
           </div>
@@ -266,10 +266,10 @@ export function QrCodeModal({
         {/* Destination URL & Actions (hidden during print) */}
         {qrUrl && (
           <div className="mt-5 space-y-4 print:hidden">
-            <div>
+            <div className="rounded-2xl border border-neutral-grey bg-surface-grey p-3.5">
               <label
                 htmlFor="qr-encoded-url"
-                className="block text-xs font-medium text-charcoal-muted"
+                className="block text-xs font-bold text-ink"
               >
                 Encoded Scan URL
               </label>
@@ -281,24 +281,24 @@ export function QrCodeModal({
                   value={qrUrl}
                   onFocus={(e) => e.currentTarget.select()}
                   onClick={(e) => e.currentTarget.select()}
-                  className="w-full flex-1 rounded-xl border border-light-grey bg-ivory px-3 py-2 font-mono text-[11px] text-charcoal focus:border-sage focus:outline-none"
+                  className="w-full flex-1 rounded-xl border border-neutral-grey bg-white px-3 py-2 font-mono text-[11px] text-ink focus:border-cobalt focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={handleCopyUrl}
-                  className="shrink-0 rounded-full border border-light-grey bg-ivory px-4 py-2 text-xs font-medium text-charcoal transition-colors hover:border-sage hover:bg-cream"
+                  className="shrink-0 rounded-full border border-cobalt-border bg-cobalt-soft px-4 py-2 text-xs font-semibold text-cobalt transition-colors hover:bg-cobalt hover:text-white"
                 >
                   {copied ? "Copied!" : "Copy QR URL"}
                 </button>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-light-grey pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-neutral-grey pt-4">
               <button
                 type="button"
                 disabled={rotating}
                 onClick={() => void onRotateToken(location)}
-                className="rounded-full border border-light-grey bg-white px-4 py-2 text-xs font-medium text-charcoal-muted transition-colors hover:border-charcoal/40 hover:text-charcoal disabled:opacity-50"
+                className="rounded-full border border-neutral-grey bg-white px-4 py-2 text-xs font-medium text-muted transition-colors hover:border-cobalt hover:text-cobalt disabled:opacity-50"
               >
                 {rotating ? "Rotating Token..." : "Rotate Token"}
               </button>
@@ -308,7 +308,7 @@ export function QrCodeModal({
                   type="button"
                   disabled={!activePreviewDataUrl || downloading || rotating}
                   onClick={() => void handleDownloadPng()}
-                  className="rounded-full border border-light-grey bg-ivory px-4 py-2 text-xs font-medium text-charcoal transition-colors hover:border-sage hover:bg-pale-mint/50 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-full border border-ink bg-white px-4 py-2 text-xs font-semibold text-ink transition-colors hover:bg-neon disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {downloading ? "Preparing PNG..." : "Download PNG"}
                 </button>
@@ -316,7 +316,7 @@ export function QrCodeModal({
                   type="button"
                   disabled={!activePreviewDataUrl || rotating}
                   onClick={handlePrintPoster}
-                  className="rounded-full bg-charcoal px-5 py-2 text-xs font-medium text-white transition-colors hover:bg-charcoal/90 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-full bg-cobalt px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   Print Poster
                 </button>

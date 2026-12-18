@@ -88,7 +88,7 @@ export function LoginForm() {
           {needsVerification && (
             <Link
               href={`/verify-email?email=${encodeURIComponent(email.trim().toLowerCase())}`}
-              className="inline-flex text-xs font-semibold text-sage-deep underline underline-offset-4 hover:text-charcoal"
+              className="inline-flex text-xs font-semibold text-cobalt underline underline-offset-4 hover:text-cobalt-hover"
             >
               Resend verification email
             </Link>
@@ -97,7 +97,7 @@ export function LoginForm() {
       )}
 
       <div>
-        <label htmlFor="login-email" className="block text-sm font-medium text-charcoal">
+        <label htmlFor="login-email" className="block text-sm font-semibold text-ink">
           Work or campus email
         </label>
         <input
@@ -110,7 +110,7 @@ export function LoginForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@organization.edu"
-          className="mt-1.5 block w-full rounded-xl border border-light-grey bg-ivory/60 px-3.5 py-2.5 text-sm text-charcoal placeholder:text-charcoal-subtle/70 transition-colors focus:border-sage focus:bg-white focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-1.5 block w-full rounded-xl border border-neutral-grey bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-cobalt focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
         />
       </div>
 
@@ -127,7 +127,7 @@ export function LoginForm() {
         <div className="mt-2 flex justify-end">
           <Link
             href="/forgot-password"
-            className="text-xs font-medium text-charcoal-muted transition-colors hover:text-charcoal"
+            className="text-xs font-semibold text-cobalt transition-colors hover:text-cobalt-hover"
           >
             Forgot password?
           </Link>
@@ -137,12 +137,12 @@ export function LoginForm() {
       <button
         type="submit"
         disabled={loading}
-        className="w-full rounded-full bg-charcoal px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-charcoal/90 disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full rounded-full bg-cobalt px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:cursor-not-allowed disabled:opacity-60"
       >
         {loading ? "Signing in..." : "Sign in"}
       </button>
 
-      <p className="border-t border-light-grey pt-5 text-center text-sm text-charcoal-muted">
+      <p className="border-t border-neutral-grey pt-5 text-center text-sm text-muted">
         New to FixFlow?{" "}
         <Link
           href={
@@ -150,7 +150,7 @@ export function LoginForm() {
               ? `/signup?next=${encodeURIComponent(nextPath)}`
               : "/signup"
           }
-          className="font-semibold text-charcoal underline decoration-sage underline-offset-4 hover:text-sage-deep"
+          className="font-semibold text-cobalt underline decoration-cobalt-border underline-offset-4 hover:text-cobalt-hover"
         >
           Create an account
         </Link>

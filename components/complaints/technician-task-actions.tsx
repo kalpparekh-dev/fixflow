@@ -211,13 +211,13 @@ export function TechnicianTaskActions({
   }
 
   return (
-    <section className="space-y-5 rounded-3xl border border-light-grey bg-white p-6 shadow-[0_8px_24px_-18px_rgba(35,40,36,0.08)]">
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-light-grey pb-3">
+    <section className="space-y-5 rounded-3xl border-2 border-ink bg-white p-6 shadow-[0_8px_24px_-18px_rgba(17,17,17,0.14)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-neutral-grey pb-3">
         <div>
-          <h3 className="text-base font-semibold text-charcoal">
+          <h3 className="text-base font-bold text-ink">
             Technician Task Workflow
           </h3>
-          <p className="mt-0.5 text-xs text-charcoal-subtle">
+          <p className="mt-0.5 text-xs text-muted">
             Respond to your assignment, log maintenance progress, and attach resolution evidence.
           </p>
         </div>
@@ -228,8 +228,8 @@ export function TechnicianTaskActions({
       </div>
 
       {assignmentNotes && (
-        <div className="rounded-2xl border border-light-grey bg-ivory/70 px-4 py-3 text-xs text-charcoal-muted">
-          <span className="font-semibold text-charcoal">
+        <div className="rounded-2xl border border-neutral-grey bg-surface-grey px-4 py-3 text-xs text-ink-soft">
+          <span className="font-semibold text-ink">
             Admin assignment notes:
           </span>{" "}
           {assignmentNotes}
@@ -240,12 +240,12 @@ export function TechnicianTaskActions({
       {success && <AuthAlert variant="success" message={success} />}
 
       {isPendingAcceptance ? (
-        <div className="space-y-4 rounded-2xl border border-sage/60 bg-pale-mint/35 p-5">
+        <div className="space-y-4 rounded-2xl border-2 border-ink bg-neon p-5">
           <div>
-            <h4 className="text-sm font-semibold text-charcoal">
+            <h4 className="text-sm font-bold text-ink">
               Assignment Acceptance Required
             </h4>
-            <p className="mt-1 text-xs text-charcoal-muted">
+            <p className="mt-1 text-xs text-ink-soft">
               Review the complaint details and either accept this task to begin work or decline it so an admin can reassign it.
             </p>
           </div>
@@ -253,7 +253,7 @@ export function TechnicianTaskActions({
           <div>
             <label
               htmlFor={`assign-resp-${assignmentId}`}
-              className="block text-xs font-medium text-charcoal"
+              className="block text-xs font-semibold text-ink"
             >
               Response Notes (optional)
             </label>
@@ -265,7 +265,7 @@ export function TechnicianTaskActions({
               onChange={(e) => setResponseNotes(e.target.value)}
               disabled={responding}
               placeholder="Add schedule ETA or reason if declining..."
-              className="mt-1.5 w-full rounded-2xl border border-light-grey bg-white px-3.5 py-2 text-sm text-charcoal placeholder:text-charcoal-subtle focus:border-sage focus:outline-none"
+              className="mt-1.5 w-full rounded-2xl border border-ink bg-white px-3.5 py-2 text-sm text-ink placeholder:text-muted focus:border-cobalt focus:outline-none"
             />
           </div>
 
@@ -273,7 +273,7 @@ export function TechnicianTaskActions({
             <div
               role="alertdialog"
               aria-label="Confirm declining assignment"
-              className="rounded-2xl border border-[#E6C5C5] bg-[#FBF4F4] p-4 text-xs text-[#7A2727]"
+              className="rounded-2xl border border-error-border bg-error-soft p-4 text-xs text-error-ink"
             >
               <p className="font-semibold">Confirm Decline</p>
               <p className="mt-1">
@@ -284,7 +284,7 @@ export function TechnicianTaskActions({
                   type="button"
                   onClick={() => void handleAssignmentDecision("decline")}
                   disabled={responding}
-                  className="inline-flex items-center rounded-full bg-[#7A2727] px-4 py-2 text-xs font-medium text-white transition-colors hover:opacity-90 disabled:opacity-60"
+                  className="inline-flex items-center rounded-full bg-error-ink px-4 py-2 text-xs font-semibold text-white transition-colors hover:opacity-90 disabled:opacity-60"
                 >
                   {responding ? "Declining..." : "Confirm Decline"}
                 </button>
@@ -292,7 +292,7 @@ export function TechnicianTaskActions({
                   type="button"
                   onClick={() => setConfirmingDecline(false)}
                   disabled={responding}
-                  className="inline-flex items-center rounded-full border border-light-grey bg-white px-4 py-2 text-xs font-medium text-charcoal hover:bg-ivory"
+                  className="inline-flex items-center rounded-full border border-neutral-grey bg-white px-4 py-2 text-xs font-semibold text-ink hover:bg-surface-grey"
                 >
                   Keep Assignment
                 </button>
@@ -304,7 +304,7 @@ export function TechnicianTaskActions({
                 type="button"
                 onClick={() => void handleAssignmentDecision("accept")}
                 disabled={responding}
-                className="inline-flex items-center rounded-full bg-charcoal px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-charcoal/90 disabled:opacity-50"
+                className="inline-flex items-center rounded-full bg-cobalt px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:opacity-50"
               >
                 {responding ? "Accepting..." : "Accept Assignment"}
               </button>
@@ -312,7 +312,7 @@ export function TechnicianTaskActions({
                 type="button"
                 onClick={() => setConfirmingDecline(true)}
                 disabled={responding}
-                className="inline-flex items-center rounded-full border border-[#E6C5C5] bg-white px-5 py-2.5 text-xs font-medium text-[#7A2727] transition-colors hover:bg-[#FBF4F4] disabled:opacity-50"
+                className="inline-flex items-center rounded-full border border-error-border bg-white px-5 py-2.5 text-xs font-medium text-error-ink transition-colors hover:bg-error-soft disabled:opacity-50"
               >
                 Decline Assignment
               </button>
@@ -324,7 +324,7 @@ export function TechnicianTaskActions({
           {allowedTransitions.length > 0 ? (
             <form onSubmit={handleStatusSubmit} className="space-y-4">
               <div>
-                <p className="text-xs font-medium text-charcoal">
+                <p className="text-xs font-semibold text-ink">
                   Update Complaint Progress
                 </p>
                 <div className="mt-2 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
@@ -342,14 +342,14 @@ export function TechnicianTaskActions({
                         disabled={updatingStatus}
                         className={`rounded-2xl border p-3.5 text-left transition-colors ${
                           selected
-                            ? "border-sage bg-pale-mint/60 text-charcoal"
-                            : "border-light-grey bg-ivory/50 text-charcoal-muted hover:border-sage/70 hover:bg-white"
+                            ? "border-2 border-cobalt bg-cobalt-soft text-ink"
+                            : "border-neutral-grey bg-surface-grey text-ink-soft hover:border-cobalt hover:bg-white"
                         }`}
                       >
-                        <p className="text-xs font-semibold text-charcoal">
+                        <p className="text-xs font-bold text-cobalt">
                           {meta?.label ?? statusOption.replace(/_/g, " ")}
                         </p>
-                        <p className="mt-1 text-[11px] leading-snug text-charcoal-subtle">
+                        <p className="mt-1 text-[11px] leading-snug text-muted">
                           {meta?.description ?? ""}
                         </p>
                       </button>
@@ -361,7 +361,7 @@ export function TechnicianTaskActions({
               <div>
                 <label
                   htmlFor={`progress-msg-${complaintId}`}
-                  className="block text-xs font-medium text-charcoal"
+                  className="block text-xs font-semibold text-ink"
                 >
                   Progress / Resolution Note (optional)
                 </label>
@@ -373,20 +373,20 @@ export function TechnicianTaskActions({
                   onChange={(e) => setProgressMessage(e.target.value)}
                   disabled={updatingStatus}
                   placeholder="Describe work performed, parts replaced, or verification details..."
-                  className="mt-1.5 w-full rounded-2xl border border-light-grey bg-ivory/60 px-3.5 py-2.5 text-sm text-charcoal placeholder:text-charcoal-subtle focus:border-sage focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full rounded-2xl border border-neutral-grey bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:border-cobalt focus:outline-none"
                 />
               </div>
 
-              <label className="flex cursor-pointer items-start gap-2.5 text-xs text-charcoal-muted">
+              <label className="flex cursor-pointer items-start gap-2.5 text-xs text-muted">
                 <input
                   type="checkbox"
                   checked={isInternal}
                   onChange={(e) => setIsInternal(e.target.checked)}
                   disabled={updatingStatus}
-                  className="mt-0.5 h-4 w-4 rounded border-light-grey accent-charcoal"
+                  className="mt-0.5 h-4 w-4 rounded border-neutral-grey accent-cobalt"
                 />
                 <span>
-                  <strong className="text-charcoal">Internal staff note</strong>{" "}
+                  <strong className="text-ink">Internal staff note</strong>{" "}
                   — visible to admins and technicians only; hides this timeline entry and alert from the reporter.
                 </span>
               </label>
@@ -395,12 +395,12 @@ export function TechnicianTaskActions({
                 <div
                   role="alertdialog"
                   aria-label="Confirm status transition"
-                  className="rounded-2xl border border-sage bg-pale-mint/50 p-4 text-xs text-charcoal"
+                  className="rounded-2xl border-2 border-ink bg-neon p-4 text-xs text-ink"
                 >
-                  <p className="font-semibold">
+                  <p className="font-bold text-ink">
                     Confirm: {selectedTransition.label}
                   </p>
-                  <p className="mt-1 text-charcoal-muted">
+                  <p className="mt-1 text-ink-soft">
                     {selectedTransition.description} Your active assignment will be marked completed.
                   </p>
                   <div className="mt-3 flex flex-wrap gap-2.5">
@@ -408,7 +408,7 @@ export function TechnicianTaskActions({
                       type="button"
                       onClick={() => void executeStatusUpdate()}
                       disabled={updatingStatus}
-                      className="inline-flex items-center rounded-full bg-charcoal px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-charcoal/90 disabled:opacity-50"
+                      className="inline-flex items-center rounded-full bg-cobalt px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:opacity-50"
                     >
                       {updatingStatus ? "Updating..." : "Confirm Update"}
                     </button>
@@ -416,7 +416,7 @@ export function TechnicianTaskActions({
                       type="button"
                       onClick={() => setConfirmingStatus(false)}
                       disabled={updatingStatus}
-                      className="inline-flex items-center rounded-full border border-light-grey bg-white px-4 py-2 text-xs font-medium text-charcoal hover:bg-ivory"
+                      className="inline-flex items-center rounded-full border border-ink bg-white px-4 py-2 text-xs font-semibold text-ink hover:bg-surface-grey"
                     >
                       Cancel
                     </button>
@@ -427,7 +427,7 @@ export function TechnicianTaskActions({
                   <button
                     type="submit"
                     disabled={updatingStatus || !nextStatus}
-                    className="inline-flex items-center rounded-full bg-charcoal px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-charcoal/90 disabled:opacity-50"
+                    className="inline-flex items-center rounded-full bg-cobalt px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:opacity-50"
                   >
                     {updatingStatus ? "Saving Progress..." : "Update Status"}
                   </button>

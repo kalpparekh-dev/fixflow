@@ -55,9 +55,9 @@ export function VerifyEmailCard() {
 
   return (
     <div className="space-y-5">
-      <div className="rounded-2xl border border-sage/50 bg-pale-mint/55 p-4 text-sm leading-relaxed text-charcoal">
-        <p className="font-medium">Check your inbox to activate your account.</p>
-        <p className="mt-1 text-charcoal-muted">
+      <div className="rounded-2xl border border-cobalt-border bg-cobalt-soft p-4 text-sm leading-relaxed text-ink">
+        <p className="font-bold text-cobalt">Check your inbox to activate your account.</p>
+        <p className="mt-1 text-ink-soft">
           Click the verification link in your email to confirm your address and
           continue to organization onboarding.
         </p>
@@ -70,7 +70,7 @@ export function VerifyEmailCard() {
         <div>
           <label
             htmlFor="verify-email-input"
-            className="block text-sm font-medium text-charcoal"
+            className="block text-sm font-semibold text-ink"
           >
             Account email
           </label>
@@ -84,20 +84,20 @@ export function VerifyEmailCard() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@organization.edu"
-            className="mt-1.5 block w-full rounded-xl border border-light-grey bg-ivory/60 px-3.5 py-2.5 text-sm text-charcoal placeholder:text-charcoal-subtle/70 transition-colors focus:border-sage focus:bg-white focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-1.5 block w-full rounded-xl border border-neutral-grey bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/70 transition-colors focus:border-cobalt focus:outline-none disabled:cursor-not-allowed disabled:opacity-60"
           />
         </div>
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full rounded-full border border-light-grey bg-ivory px-5 py-2.5 text-sm font-medium text-charcoal transition-colors hover:border-sage hover:bg-pale-mint/50 disabled:cursor-not-allowed disabled:opacity-60"
+          className="w-full rounded-full bg-cobalt px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:cursor-not-allowed disabled:opacity-60"
         >
           {loading ? "Sending email..." : "Resend verification email"}
         </button>
       </form>
 
-      <div className="border-t border-light-grey pt-5 text-center text-sm text-charcoal-muted">
+      <div className="border-t border-neutral-grey pt-5 text-center text-sm text-muted">
         Already verified?{" "}
         <Link
           href={
@@ -105,7 +105,7 @@ export function VerifyEmailCard() {
               ? `/login?next=${encodeURIComponent(nextPath)}`
               : "/login"
           }
-          className="font-semibold text-charcoal underline decoration-sage underline-offset-4 hover:text-sage-deep"
+          className="font-semibold text-cobalt underline decoration-cobalt-border underline-offset-4 hover:text-cobalt-hover"
         >
           Return to sign in
         </Link>

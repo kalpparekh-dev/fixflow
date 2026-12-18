@@ -16,13 +16,13 @@ export function SectionHeader({
 
   return (
     <div className={alignmentClasses}>
-      <span className="inline-flex items-center rounded-full border border-sage/60 bg-pale-mint px-3.5 py-1 text-xs font-semibold tracking-wide text-charcoal uppercase">
+      <span className="inline-flex items-center rounded-full border border-ink bg-neon px-3.5 py-1 text-xs font-bold tracking-wide text-ink uppercase">
         {eyebrow}
       </span>
-      <h2 className="mt-4 text-3xl font-semibold tracking-tight text-charcoal sm:text-4xl">
+      <h2 className="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
         {title}
       </h2>
-      <p className="mt-4 text-base leading-relaxed text-charcoal-muted sm:text-lg">
+      <p className="mt-4 text-base leading-relaxed text-ink-soft/85 sm:text-lg">
         {description}
       </p>
     </div>

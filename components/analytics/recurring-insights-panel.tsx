@@ -65,17 +65,17 @@ export function RecurringInsightsPanel() {
   }, [loadInsights, windowDays]);
 
   return (
-    <section className="rounded-3xl border border-sage/60 bg-white p-6 shadow-[0_10px_28px_-18px_rgba(35,40,36,0.08)]">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-light-grey pb-4">
+    <section className="overflow-hidden rounded-3xl border-2 border-ink bg-white shadow-[0_10px_28px_-18px_rgba(17,17,17,0.14)]">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink bg-neon px-6 py-4">
         <div className="flex items-start gap-2.5">
-          <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-sage/50 bg-pale-mint/60 text-charcoal">
+          <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-ink bg-white text-cobalt">
             <FeatureIcon name="spark" className="h-4 w-4" />
           </span>
           <div>
-            <h2 className="text-base font-semibold text-charcoal">
+            <h2 className="text-base font-bold text-ink">
               Recurring Issue Intelligence
             </h2>
-            <p className="mt-0.5 text-xs text-charcoal-muted">
+            <p className="mt-0.5 text-xs text-ink-soft">
               Detects frequent categories, location hotspots, and repeated problems in your organization.
             </p>
           </div>
@@ -87,10 +87,10 @@ export function RecurringInsightsPanel() {
               key={days}
               type="button"
               onClick={() => setWindowDays(days)}
-              className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+              className={`rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                 windowDays === days
-                  ? "border-charcoal bg-charcoal text-white"
-                  : "border-light-grey bg-ivory text-charcoal-muted hover:border-sage hover:text-charcoal"
+                  ? "border-cobalt bg-cobalt text-white"
+                  : "border-ink bg-white text-ink hover:bg-cobalt-soft hover:text-cobalt"
               }`}
             >
               Last {days}d
@@ -99,27 +99,28 @@ export function RecurringInsightsPanel() {
         </div>
       </div>
 
+      <div className="p-6">
       {error ? (
-        <div className="mt-4">
+        <div>
           <AuthAlert variant="error" message={error} />
         </div>
       ) : loading || !insights ? (
-        <p className="mt-4 text-xs text-charcoal-muted">
+        <p className="text-xs text-muted">
           Analyzing organization maintenance trends...
         </p>
       ) : (
-        <div className="mt-5 space-y-5">
-          <div className="rounded-2xl border border-sage/45 bg-pale-mint/35 p-4 text-xs">
+        <div className="space-y-5">
+          <div className="rounded-2xl border border-neutral-grey bg-surface-grey p-4 text-xs">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="font-semibold text-charcoal">
+              <p className="font-bold text-ink">
                 Operational Highlights ({insights.windowDays}-day window ·{" "}
                 {insights.totalRecentComplaints} tickets)
               </p>
-              <span className="rounded-full border border-light-grey bg-white px-2.5 py-0.5 text-[11px] font-medium text-charcoal-muted">
+              <span className="rounded-full border border-ink bg-neon px-2.5 py-0.5 text-[11px] font-bold text-ink">
                 {insights.usedAi ? "Gemini Narrative + SQL Stats" : "Deterministic SQL Stats"}
               </span>
             </div>
-            <ul className="mt-2 list-disc space-y-1 pl-4 text-charcoal-muted">
+            <ul className="mt-2 list-disc space-y-1 pl-4 text-ink-soft">
               {insights.operationalInsights.map((bullet, idx) => (
                 <li key={idx}>{bullet}</li>
               ))}
@@ -127,10 +128,10 @@ export function RecurringInsightsPanel() {
           </div>
 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 text-xs">
-            <div className="rounded-2xl border border-light-grey bg-ivory/60 p-4">
-              <h3 className="font-semibold text-charcoal">Top Categories</h3>
+            <div className="rounded-2xl border border-cobalt-border bg-cobalt-soft p-4">
+              <h3 className="font-bold text-cobalt">Top Categories</h3>
               {insights.frequentCategories.length === 0 ? (
-                <p className="mt-2 text-charcoal-subtle">No recent tickets.</p>
+                <p className="mt-2 text-muted">No recent tickets.</p>
               ) : (
                 <ul className="mt-2 space-y-2">
                   {insights.frequentCategories.map((c) => (
@@ -138,10 +139,10 @@ export function RecurringInsightsPanel() {
                       key={c.category}
                       className="flex items-center justify-between gap-2"
                     >
-                      <span className="font-medium text-charcoal">
+                      <span className="font-semibold text-ink">
                         {formatCategoryLabel(c.category)}
                       </span>
-                      <span className="font-mono text-charcoal-muted">
+                      <span className="font-mono text-ink-soft">
                         {c.recentCount} ({c.delta >= 0 ? `+${c.delta}` : c.delta})
                       </span>
                     </li>
@@ -150,10 +151,10 @@ export function RecurringInsightsPanel() {
               )}
             </div>
 
-            <div className="rounded-2xl border border-light-grey bg-ivory/60 p-4">
-              <h3 className="font-semibold text-charcoal">Location Hotspots</h3>
+            <div className="rounded-2xl border-2 border-ink bg-neon-soft p-4">
+              <h3 className="font-bold text-ink">Location Hotspots</h3>
               {insights.locationHotspots.length === 0 ? (
-                <p className="mt-2 text-charcoal-subtle">
+                <p className="mt-2 text-ink-soft">
                   No location recorded 2+ tickets in this window.
                 </p>
               ) : (
@@ -163,10 +164,10 @@ export function RecurringInsightsPanel() {
                       key={loc.locationId}
                       className="flex items-center justify-between gap-2"
                     >
-                      <span className="truncate font-medium text-charcoal">
+                      <span className="truncate font-semibold text-ink">
                         {loc.locationLabel}
                       </span>
-                      <span className="shrink-0 font-mono text-charcoal-muted">
+                      <span className="shrink-0 font-mono text-ink-soft">
                         {loc.complaintCount} ({loc.unresolvedCount} open)
                       </span>
                     </li>
@@ -175,10 +176,10 @@ export function RecurringInsightsPanel() {
               )}
             </div>
 
-            <div className="rounded-2xl border border-light-grey bg-ivory/60 p-4">
-              <h3 className="font-semibold text-charcoal">Repeated Themes</h3>
+            <div className="rounded-2xl border border-neutral-grey bg-surface-grey p-4">
+              <h3 className="font-bold text-ink">Repeated Themes</h3>
               {insights.repeatedPatterns.length === 0 ? (
-                <p className="mt-2 text-charcoal-subtle">
+                <p className="mt-2 text-muted">
                   No repeated keyword clusters detected.
                 </p>
               ) : (
@@ -188,10 +189,10 @@ export function RecurringInsightsPanel() {
                       key={`${p.category}-${idx}`}
                       className="flex items-center justify-between gap-2"
                     >
-                      <span className="truncate font-medium text-charcoal">
+                      <span className="truncate font-semibold text-ink">
                         {p.theme}
                       </span>
-                      <span className="shrink-0 font-mono text-charcoal-muted">
+                      <span className="shrink-0 font-mono text-muted">
                         {p.occurrences}x
                       </span>
                     </li>
@@ -201,11 +202,12 @@ export function RecurringInsightsPanel() {
             </div>
           </div>
 
-          <p className="text-[11px] text-charcoal-subtle">
+          <p className="text-[11px] text-muted">
             {insights.advisoryNote}
           </p>
         </div>
       )}
+      </div>
     </section>
   );
 }

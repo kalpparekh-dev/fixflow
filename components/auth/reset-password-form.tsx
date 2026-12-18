@@ -32,14 +32,14 @@ export function ResetPasswordForm({
         />
         <Link
           href="/forgot-password"
-          className="inline-flex w-full items-center justify-center rounded-full bg-charcoal px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-charcoal/90"
+          className="inline-flex w-full items-center justify-center rounded-full bg-cobalt px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-cobalt-hover"
         >
           Request a new reset link
         </Link>
-        <p className="text-center text-sm text-charcoal-muted">
+        <p className="text-center text-sm text-muted">
           <Link
             href="/login"
-            className="font-semibold text-charcoal underline decoration-sage underline-offset-4 hover:text-sage-deep"
+            className="font-semibold text-cobalt underline decoration-cobalt-border underline-offset-4 hover:text-cobalt-hover"
           >
             Back to sign in
           </Link>
@@ -84,8 +84,8 @@ export function ResetPasswordForm({
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
       {email && (
-        <div className="rounded-2xl border border-light-grey bg-cream/65 px-4 py-3 text-xs text-charcoal-muted">
-          Updating password for <strong className="text-charcoal">{email}</strong>
+        <div className="rounded-2xl border border-cobalt-border bg-cobalt-soft px-4 py-3 text-xs text-ink">
+          Updating password for <strong className="font-bold text-cobalt">{email}</strong>
         </div>
       )}
 
@@ -123,7 +123,7 @@ export function ResetPasswordForm({
       <button
         type="submit"
         disabled={loading || success}
-        className="w-full rounded-full bg-charcoal px-5 py-3 text-sm font-medium text-white transition-colors hover:bg-charcoal/90 disabled:cursor-not-allowed disabled:opacity-60"
+        className="w-full rounded-full bg-cobalt px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:cursor-not-allowed disabled:opacity-60"
       >
         {loading ? "Updating password..." : "Update password"}
       </button>

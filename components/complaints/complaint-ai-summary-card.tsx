@@ -47,17 +47,17 @@ export function ComplaintAiSummaryCard({
   }
 
   return (
-    <section className="rounded-3xl border border-sage/60 bg-white p-6 shadow-[0_8px_24px_-18px_rgba(35,40,36,0.08)]">
+    <section className="rounded-3xl border-2 border-ink bg-cobalt-soft p-6 shadow-[0_8px_24px_-18px_rgba(17,17,17,0.14)]">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-start gap-2.5">
-          <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-sage/50 bg-pale-mint/60 text-charcoal">
+          <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-ink bg-neon text-ink">
             <FeatureIcon name="spark" className="h-4 w-4" />
           </span>
           <div>
-            <h3 className="text-sm font-semibold text-charcoal">
+            <h3 className="text-sm font-bold text-ink">
               AI Advisory Complaint Summary
             </h3>
-            <p className="text-xs text-charcoal-muted">
+            <p className="text-xs text-ink-soft">
               Generates a structured overview from authorized complaint fields without replacing the original ticket.
             </p>
           </div>
@@ -67,7 +67,7 @@ export function ComplaintAiSummaryCard({
           type="button"
           onClick={() => void handleGenerateSummary()}
           disabled={loading}
-          className="rounded-full border border-sage bg-pale-mint/60 px-4 py-2 text-xs font-semibold text-charcoal transition-colors hover:bg-pale-mint disabled:opacity-55"
+          className="rounded-full bg-cobalt px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:opacity-55"
         >
           {loading
             ? "Summarizing..."
@@ -84,24 +84,24 @@ export function ComplaintAiSummaryCard({
       )}
 
       {summary && (
-        <div className="mt-4 space-y-3 rounded-2xl border border-light-grey bg-ivory/70 p-4 text-xs">
+        <div className="mt-4 space-y-3 rounded-2xl border border-ink bg-white p-4 text-xs">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-semibold text-charcoal">
+            <span className="font-bold text-ink">
               Main Problem: {summary.mainProblem}
             </span>
-            <span className="rounded-full border border-light-grey bg-white px-2.5 py-0.5 text-[11px] font-medium text-charcoal-muted">
+            <span className="rounded-full border border-ink bg-neon px-2.5 py-0.5 text-[11px] font-bold text-ink">
               {summary.usedAi ? "Gemini Summary" : "Structured Fallback"}
             </span>
           </div>
 
-          <p className="text-charcoal-muted">{summary.shortSummary}</p>
+          <p className="text-ink-soft">{summary.shortSummary}</p>
 
           <div className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2">
             <div>
-              <p className="font-semibold tracking-wider text-charcoal-subtle uppercase">
+              <p className="font-bold tracking-wider text-cobalt uppercase">
                 Reported Details
               </p>
-              <ul className="mt-1.5 list-disc space-y-1 pl-4 text-charcoal-muted">
+              <ul className="mt-1.5 list-disc space-y-1 pl-4 text-ink-soft">
                 {summary.reportedDetails.map((d, idx) => (
                   <li key={idx}>{d}</li>
                 ))}
@@ -109,10 +109,10 @@ export function ComplaintAiSummaryCard({
             </div>
 
             <div>
-              <p className="font-semibold tracking-wider text-charcoal-subtle uppercase">
+              <p className="font-bold tracking-wider text-cobalt uppercase">
                 Suggested Next Steps
               </p>
-              <ul className="mt-1.5 list-disc space-y-1 pl-4 text-charcoal-muted">
+              <ul className="mt-1.5 list-disc space-y-1 pl-4 text-ink-soft">
                 {summary.suggestedNextSteps.map((s, idx) => (
                   <li key={idx}>{s}</li>
                 ))}
@@ -120,7 +120,7 @@ export function ComplaintAiSummaryCard({
             </div>
           </div>
 
-          <p className="border-t border-light-grey pt-2 text-[11px] text-charcoal-subtle">
+          <p className="border-t border-neutral-grey pt-2 text-[11px] text-muted">
             {summary.advisoryNote}
           </p>
         </div>

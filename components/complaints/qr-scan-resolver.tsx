@@ -149,18 +149,18 @@ export function QrScanResolver({
     return (
       <div
         aria-busy="true"
-        className="mx-auto max-w-xl rounded-3xl border border-light-grey bg-white p-7 shadow-[0_10px_28px_-18px_rgba(35,40,36,0.08)] space-y-4"
+        className="mx-auto max-w-xl rounded-3xl border-2 border-ink bg-white p-7 shadow-[0_10px_28px_-18px_rgba(17,17,17,0.12)] space-y-4"
       >
-        <div className="h-5 w-44 animate-pulse rounded-lg bg-light-grey" />
-        <div className="h-4 w-72 animate-pulse rounded-lg bg-light-grey" />
-        <div className="h-24 animate-pulse rounded-2xl bg-ivory" />
+        <div className="h-5 w-44 animate-pulse rounded-lg bg-surface-grey" />
+        <div className="h-4 w-72 animate-pulse rounded-lg bg-surface-grey" />
+        <div className="h-24 animate-pulse rounded-2xl bg-neon/50" />
       </div>
     );
   }
 
   if (state.kind === "error") {
     return (
-      <div className="mx-auto max-w-xl rounded-3xl border border-light-grey bg-white p-7 shadow-[0_10px_28px_-18px_rgba(35,40,36,0.08)] space-y-5">
+      <div className="mx-auto max-w-xl rounded-3xl border-2 border-ink bg-white p-7 shadow-[0_10px_28px_-18px_rgba(17,17,17,0.12)] space-y-5">
         <AuthAlert variant="error" message={state.message} />
 
         <div className="flex flex-wrap items-center gap-3">
@@ -168,14 +168,14 @@ export function QrScanResolver({
             <button
               type="button"
               onClick={handleRetry}
-              className="rounded-full bg-charcoal px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-charcoal/90"
+              className="rounded-full bg-cobalt px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-cobalt-hover"
             >
               Try Again
             </button>
           )}
           <Link
             href={`/dashboard/${role}`}
-            className="rounded-full border border-light-grey bg-ivory px-5 py-2.5 text-xs font-medium text-charcoal transition-colors hover:border-sage hover:bg-cream"
+            className="rounded-full border border-ink bg-white px-5 py-2.5 text-xs font-semibold text-ink transition-colors hover:bg-neon"
           >
             Go to Dashboard
           </Link>
@@ -192,20 +192,20 @@ export function QrScanResolver({
   ].filter(Boolean);
 
   return (
-    <div className="mx-auto max-w-xl rounded-3xl border border-light-grey bg-white p-7 shadow-[0_10px_28px_-18px_rgba(35,40,36,0.08)] space-y-6">
-      <div className="rounded-2xl border border-sage/60 bg-pale-mint/55 p-5">
+    <div className="mx-auto max-w-xl rounded-3xl border-2 border-ink bg-white p-7 shadow-[0_10px_28px_-18px_rgba(17,17,17,0.14)] space-y-6">
+      <div className="rounded-2xl border-2 border-ink bg-neon p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="text-xs font-semibold tracking-wider text-sage-deep uppercase">
+          <p className="text-xs font-bold tracking-wider text-cobalt uppercase">
             Verified QR Location
           </p>
-          <span className="rounded-full border border-sage bg-white px-3 py-0.5 text-[11px] font-medium text-charcoal">
+          <span className="rounded-full border border-ink bg-white px-3 py-0.5 text-[11px] font-bold text-ink">
             {organizationName}
           </span>
         </div>
-        <h2 className="mt-2 text-xl font-semibold text-charcoal">
+        <h2 className="mt-2 text-xl font-bold text-ink">
           {location.name}
         </h2>
-        <p className="mt-1 text-sm text-charcoal-muted">
+        <p className="mt-1 text-sm text-ink-soft">
           {details.length > 0
             ? details.join(" · ")
             : "Active facility location"}
@@ -214,23 +214,23 @@ export function QrScanResolver({
 
       {role === "reporter" ? (
         <div className="space-y-4">
-          <p className="text-sm leading-relaxed text-charcoal-muted">
+          <p className="text-sm leading-relaxed text-muted">
             This QR code matches an active location in{" "}
-            <strong className="text-charcoal">{organizationName}</strong>.
+            <strong className="text-ink">{organizationName}</strong>.
             Continue below to open the complaint form with{" "}
-            <strong className="text-charcoal">{location.name}</strong>{" "}
+            <strong className="text-ink">{location.name}</strong>{" "}
             automatically preselected.
           </p>
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href={`/dashboard/reporter/report?qr=${encodeURIComponent(cleanToken)}`}
-              className="inline-flex items-center rounded-full bg-charcoal px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-charcoal/90"
+              className="inline-flex items-center rounded-full bg-cobalt px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-cobalt-hover"
             >
               Report an Issue
             </Link>
             <Link
               href="/dashboard/reporter"
-              className="inline-flex items-center rounded-full border border-light-grey bg-ivory px-5 py-2.5 text-sm font-medium text-charcoal transition-colors hover:border-sage hover:bg-cream"
+              className="inline-flex items-center rounded-full border border-ink bg-white px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-neon"
             >
               Back to Portal
             </Link>
@@ -245,13 +245,13 @@ export function QrScanResolver({
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/dashboard/complaints"
-              className="inline-flex items-center rounded-full bg-charcoal px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-charcoal/90"
+              className="inline-flex items-center rounded-full bg-cobalt px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-cobalt-hover"
             >
               View Organization Complaints
             </Link>
             <Link
               href={`/dashboard/${role}`}
-              className="inline-flex items-center rounded-full border border-light-grey bg-ivory px-5 py-2.5 text-sm font-medium text-charcoal transition-colors hover:border-sage hover:bg-cream"
+              className="inline-flex items-center rounded-full border border-ink bg-white px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-neon"
             >
               Go to Dashboard
             </Link>

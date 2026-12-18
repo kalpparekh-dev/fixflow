@@ -496,17 +496,17 @@ export function OrganizationSettingsWorkspace({
       <div
         role="tablist"
         aria-label="Organization settings sections"
-        className="flex flex-wrap gap-2 rounded-3xl border border-light-grey bg-white p-3 shadow-[0_8px_24px_-18px_rgba(35,40,36,0.08)]"
+        className="flex flex-wrap gap-2 rounded-3xl border-2 border-ink bg-white p-3 shadow-[0_8px_24px_-18px_rgba(17,17,17,0.12)]"
       >
         <button
           type="button"
           role="tab"
           aria-selected={activeTab === "general"}
           onClick={() => setActiveTab("general")}
-          className={`rounded-full px-4 py-2 text-xs font-medium transition-colors ${
+          className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
             activeTab === "general"
-              ? "bg-charcoal text-white"
-              : "bg-ivory text-charcoal hover:bg-cream"
+              ? "border-cobalt bg-cobalt text-white shadow-2xs"
+              : "border-neutral-grey bg-surface-grey text-ink hover:border-cobalt hover:bg-cobalt-soft hover:text-cobalt"
           }`}
         >
           Organization Profile
@@ -516,10 +516,10 @@ export function OrganizationSettingsWorkspace({
           role="tab"
           aria-selected={activeTab === "departments"}
           onClick={() => setActiveTab("departments")}
-          className={`rounded-full px-4 py-2 text-xs font-medium transition-colors ${
+          className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
             activeTab === "departments"
-              ? "bg-charcoal text-white"
-              : "bg-ivory text-charcoal hover:bg-cream"
+              ? "border-cobalt bg-cobalt text-white shadow-2xs"
+              : "border-neutral-grey bg-surface-grey text-ink hover:border-cobalt hover:bg-cobalt-soft hover:text-cobalt"
           }`}
         >
           Departments ({departments.length})
@@ -529,10 +529,10 @@ export function OrganizationSettingsWorkspace({
           role="tab"
           aria-selected={activeTab === "locations"}
           onClick={() => setActiveTab("locations")}
-          className={`rounded-full px-4 py-2 text-xs font-medium transition-colors ${
+          className={`rounded-full border px-4 py-2 text-xs font-semibold transition-colors ${
             activeTab === "locations"
-              ? "bg-charcoal text-white"
-              : "bg-ivory text-charcoal hover:bg-cream"
+              ? "border-cobalt bg-cobalt text-white shadow-2xs"
+              : "border-neutral-grey bg-surface-grey text-ink hover:border-cobalt hover:bg-cobalt-soft hover:text-cobalt"
           }`}
         >
           Locations &amp; QR ({locations.length})
@@ -541,21 +541,21 @@ export function OrganizationSettingsWorkspace({
 
       {/* Tab 1: Organization Profile */}
       {activeTab === "general" && (
-        <section className="rounded-3xl border border-light-grey bg-white p-6 shadow-[0_10px_28px_-18px_rgba(35,40,36,0.08)] sm:p-8 space-y-6">
-          <div className="flex flex-wrap items-start justify-between gap-3 border-b border-light-grey pb-4">
+        <section className="rounded-3xl border-2 border-ink bg-white p-6 shadow-[0_10px_28px_-18px_rgba(17,17,17,0.14)] sm:p-8 space-y-6">
+          <div className="flex flex-wrap items-start justify-between gap-3 rounded-2xl border-2 border-ink bg-neon p-4">
             <div>
-              <h2 className="text-base font-semibold text-charcoal">
+              <h2 className="text-base font-bold text-ink">
                 Organization Profile &amp; Metadata
               </h2>
-              <p className="mt-1 text-xs text-charcoal-muted">
+              <p className="mt-1 text-xs text-ink-soft">
                 Update core organization details derived from your authenticated admin workspace.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="rounded-full border border-sage bg-pale-mint/60 px-3 py-1 font-medium text-charcoal">
+              <span className="rounded-full border border-ink bg-white px-3 py-1 font-bold text-ink">
                 {initialOrg.isActive ? "Active Workspace" : "Inactive"}
               </span>
-              <span className="font-mono text-[11px] text-charcoal-subtle">
+              <span className="font-mono text-[11px] font-medium text-ink-soft">
                 Created {formatShortDateTime(initialOrg.createdAt)}
               </span>
             </div>
@@ -569,7 +569,7 @@ export function OrganizationSettingsWorkspace({
               <div>
                 <label
                   htmlFor="org-name-input"
-                  className="block text-xs font-medium text-charcoal"
+                  className="block text-xs font-semibold text-ink"
                 >
                   Organization Name
                 </label>
@@ -582,14 +582,14 @@ export function OrganizationSettingsWorkspace({
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   disabled={orgSaving}
-                  className="mt-1.5 w-full rounded-2xl border border-light-grey bg-ivory/60 px-3.5 py-2.5 text-sm text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full rounded-2xl border border-neutral-grey bg-white px-3.5 py-2.5 text-sm text-ink focus:border-cobalt focus:outline-none"
                 />
               </div>
 
               <div>
                 <label
                   htmlFor="org-slug-input"
-                  className="block text-xs font-medium text-charcoal"
+                  className="block text-xs font-semibold text-ink"
                 >
                   Organization Slug (Unique Identifier)
                 </label>
@@ -602,9 +602,9 @@ export function OrganizationSettingsWorkspace({
                   value={slug}
                   onChange={(e) => setSlug(e.target.value.toLowerCase())}
                   disabled={orgSaving}
-                  className="mt-1.5 w-full rounded-2xl border border-light-grey bg-ivory/60 px-3.5 py-2.5 font-mono text-sm text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full rounded-2xl border border-neutral-grey bg-white px-3.5 py-2.5 font-mono text-sm text-ink focus:border-cobalt focus:outline-none"
                 />
-                <p className="mt-1 text-[11px] text-charcoal-subtle">
+                <p className="mt-1 text-[11px] text-muted">
                   Lowercase letters, numbers, and hyphens only. Foreign keys use UUID so changing slug preserves all complaints.
                 </p>
               </div>
@@ -614,7 +614,7 @@ export function OrganizationSettingsWorkspace({
               <div>
                 <label
                   htmlFor="org-type-select"
-                  className="block text-xs font-medium text-charcoal"
+                  className="block text-xs font-semibold text-ink"
                 >
                   Facility / Organization Type
                 </label>
@@ -623,7 +623,7 @@ export function OrganizationSettingsWorkspace({
                   value={orgType}
                   onChange={(e) => setOrgType(e.target.value)}
                   disabled={orgSaving}
-                  className="mt-1.5 w-full rounded-2xl border border-light-grey bg-ivory/60 px-3.5 py-2.5 text-sm text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full rounded-2xl border border-neutral-grey bg-white px-3.5 py-2.5 text-sm text-ink focus:border-cobalt focus:outline-none"
                 >
                   {ORG_TYPE_OPTIONS.map((opt) => (
                     <option key={opt.value} value={opt.value}>
@@ -636,7 +636,7 @@ export function OrganizationSettingsWorkspace({
               <div>
                 <label
                   htmlFor="org-support-email"
-                  className="block text-xs font-medium text-charcoal"
+                  className="block text-xs font-semibold text-ink"
                 >
                   Facility Helpdesk Email (optional)
                 </label>
@@ -647,7 +647,7 @@ export function OrganizationSettingsWorkspace({
                   onChange={(e) => setSupportEmail(e.target.value)}
                   disabled={orgSaving}
                   placeholder="facilities@organization.edu"
-                  className="mt-1.5 w-full rounded-2xl border border-light-grey bg-ivory/60 px-3.5 py-2.5 text-sm text-charcoal placeholder:text-charcoal-subtle focus:border-sage focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full rounded-2xl border border-neutral-grey bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:border-cobalt focus:outline-none"
                 />
               </div>
             </div>
@@ -655,7 +655,7 @@ export function OrganizationSettingsWorkspace({
             <div>
               <label
                 htmlFor="org-address-input"
-                className="block text-xs font-medium text-charcoal"
+                className="block text-xs font-semibold text-ink"
               >
                 Campus / Facility Address (optional)
               </label>
@@ -667,14 +667,14 @@ export function OrganizationSettingsWorkspace({
                 onChange={(e) => setFacilityAddress(e.target.value)}
                 disabled={orgSaving}
                 placeholder="Building address or campus details"
-                className="mt-1.5 w-full rounded-2xl border border-light-grey bg-ivory/60 px-3.5 py-2.5 text-sm text-charcoal placeholder:text-charcoal-subtle focus:border-sage focus:bg-white focus:outline-none"
+                className="mt-1.5 w-full rounded-2xl border border-neutral-grey bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted focus:border-cobalt focus:outline-none"
               />
             </div>
 
             <div>
               <label
                 htmlFor="org-notes-input"
-                className="block text-xs font-medium text-charcoal"
+                className="block text-xs font-semibold text-ink"
               >
                 Maintenance Desk Notes (optional)
               </label>
@@ -686,12 +686,12 @@ export function OrganizationSettingsWorkspace({
                 onChange={(e) => setMaintenanceNotes(e.target.value)}
                 disabled={orgSaving}
                 placeholder="Operating hours, emergency escalation info, or SLA notes..."
-                className="mt-1.5 w-full rounded-2xl border border-light-grey bg-ivory/60 px-3.5 py-2 text-sm text-charcoal placeholder:text-charcoal-subtle focus:border-sage focus:bg-white focus:outline-none"
+                className="mt-1.5 w-full rounded-2xl border border-neutral-grey bg-white px-3.5 py-2 text-sm text-ink placeholder:text-muted focus:border-cobalt focus:outline-none"
               />
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-light-grey pt-4">
-              <span className="font-mono text-[11px] text-charcoal-subtle">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-neutral-grey pt-4">
+              <span className="font-mono text-[11px] text-muted">
                 Last updated: {formatShortDateTime(initialOrg.updatedAt)}
               </span>
               <div className="flex items-center gap-3">
@@ -699,14 +699,14 @@ export function OrganizationSettingsWorkspace({
                   type="button"
                   onClick={resetOrgForm}
                   disabled={orgSaving}
-                  className="rounded-full border border-light-grey bg-ivory px-4 py-2 text-xs font-medium text-charcoal transition-colors hover:bg-cream disabled:opacity-50"
+                  className="rounded-full border border-ink bg-white px-4 py-2 text-xs font-semibold text-ink transition-colors hover:bg-neon disabled:opacity-50"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={orgSaving}
-                  className="rounded-full bg-charcoal px-5 py-2.5 text-xs font-medium text-white transition-colors hover:bg-charcoal/90 disabled:opacity-50"
+                  className="rounded-full bg-cobalt px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:opacity-50"
                 >
                   {orgSaving ? "Saving..." : "Save Settings"}
                 </button>
@@ -719,12 +719,12 @@ export function OrganizationSettingsWorkspace({
       {/* Tab 2: Departments */}
       {activeTab === "departments" && (
         <div className="space-y-6">
-          <section className="rounded-3xl border border-light-grey bg-white p-6 shadow-[0_10px_28px_-18px_rgba(35,40,36,0.08)] space-y-4">
-            <div className="border-b border-light-grey pb-3">
-              <h2 className="text-base font-semibold text-charcoal">
+          <section className="rounded-3xl border-2 border-ink bg-white p-6 shadow-[0_10px_28px_-18px_rgba(17,17,17,0.12)] space-y-4">
+            <div className="border-b border-neutral-grey pb-3">
+              <h2 className="text-base font-bold text-ink">
                 Add Department
               </h2>
-              <p className="mt-0.5 text-xs text-charcoal-muted">
+              <p className="mt-0.5 text-xs text-muted">
                 Configure maintenance teams and SLA response targets (1–720 hours).
               </p>
             </div>
@@ -741,7 +741,7 @@ export function OrganizationSettingsWorkspace({
               <div>
                 <label
                   htmlFor="dept-name-input"
-                  className="block text-xs font-medium text-charcoal"
+                  className="block text-xs font-semibold text-ink"
                 >
                   Department Name
                 </label>
@@ -755,13 +755,13 @@ export function OrganizationSettingsWorkspace({
                   onChange={(e) => setNewDeptName(e.target.value)}
                   disabled={deptBusy}
                   placeholder="e.g. Electrical"
-                  className="mt-1.5 w-full rounded-2xl border border-light-grey bg-ivory/60 px-3.5 py-2 text-sm text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full rounded-2xl border border-neutral-grey bg-white px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none"
                 />
               </div>
               <div>
                 <label
                   htmlFor="dept-code-input"
-                  className="block text-xs font-medium text-charcoal"
+                  className="block text-xs font-semibold text-ink"
                 >
                   Code (optional)
                 </label>
@@ -773,13 +773,13 @@ export function OrganizationSettingsWorkspace({
                   onChange={(e) => setNewDeptCode(e.target.value.toUpperCase())}
                   disabled={deptBusy}
                   placeholder="ELEC"
-                  className="mt-1.5 w-full rounded-2xl border border-light-grey bg-ivory/60 px-3.5 py-2 font-mono text-sm text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full rounded-2xl border border-neutral-grey bg-white px-3.5 py-2 font-mono text-sm text-ink focus:border-cobalt focus:outline-none"
                 />
               </div>
               <div>
                 <label
                   htmlFor="dept-sla-input"
-                  className="block text-xs font-medium text-charcoal"
+                  className="block text-xs font-semibold text-ink"
                 >
                   SLA Hours
                 </label>
@@ -792,14 +792,14 @@ export function OrganizationSettingsWorkspace({
                   value={newDeptSla}
                   onChange={(e) => setNewDeptSla(e.target.value)}
                   disabled={deptBusy}
-                  className="mt-1.5 w-full rounded-2xl border border-light-grey bg-ivory/60 px-3.5 py-2 font-mono text-sm text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full rounded-2xl border border-neutral-grey bg-white px-3.5 py-2 font-mono text-sm text-ink focus:border-cobalt focus:outline-none"
                 />
               </div>
               <div className="flex items-end">
                 <button
                   type="submit"
                   disabled={deptBusy}
-                  className="w-full rounded-full bg-charcoal px-4 py-2.5 text-xs font-medium text-white transition-colors hover:bg-charcoal/90 disabled:opacity-50"
+                  className="w-full rounded-full bg-cobalt px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:opacity-50"
                 >
                   {deptBusy ? "Saving..." : "Create Department"}
                 </button>
@@ -813,58 +813,58 @@ export function OrganizationSettingsWorkspace({
                   disabled={deptBusy}
                   placeholder="Optional description of scope and responsibilities"
                   aria-label="Department description"
-                  className="w-full rounded-2xl border border-light-grey bg-ivory/60 px-3.5 py-2 text-xs text-charcoal placeholder:text-charcoal-subtle focus:border-sage focus:bg-white focus:outline-none"
+                  className="w-full rounded-2xl border border-neutral-grey bg-white px-3.5 py-2 text-xs text-ink placeholder:text-muted focus:border-cobalt focus:outline-none"
                 />
               </div>
             </form>
           </section>
 
-          <section className="rounded-3xl border border-light-grey bg-white p-6 shadow-[0_10px_28px_-18px_rgba(35,40,36,0.08)]">
-            <h3 className="border-b border-light-grey pb-3 text-base font-semibold text-charcoal">
+          <section className="rounded-3xl border-2 border-ink bg-white p-6 shadow-[0_10px_28px_-18px_rgba(17,17,17,0.12)]">
+            <h3 className="border-b border-neutral-grey pb-3 text-base font-bold text-ink">
               Configured Departments
             </h3>
 
             {departments.length === 0 ? (
-              <p className="mt-4 rounded-2xl border border-dashed border-light-grey bg-ivory/70 px-4 py-8 text-center text-xs text-charcoal-muted">
+              <p className="mt-4 rounded-2xl border border-dashed border-neutral-grey bg-surface-grey px-4 py-8 text-center text-xs text-muted">
                 No departments configured yet.
               </p>
             ) : (
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-light-grey text-charcoal-subtle">
-                      <th className="py-2.5 pr-3 font-medium">Department</th>
-                      <th className="py-2.5 px-2 font-medium">Code</th>
-                      <th className="py-2.5 px-2 font-medium">SLA</th>
-                      <th className="py-2.5 px-2 font-medium">Status</th>
-                      <th className="py-2.5 pl-2 text-right font-medium">Actions</th>
+                    <tr className="border-b border-neutral-grey bg-surface-grey text-ink">
+                      <th className="py-2.5 pr-3 font-semibold">Department</th>
+                      <th className="py-2.5 px-2 font-semibold">Code</th>
+                      <th className="py-2.5 px-2 font-semibold">SLA</th>
+                      <th className="py-2.5 px-2 font-semibold">Status</th>
+                      <th className="py-2.5 pl-2 text-right font-semibold">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-light-grey">
+                  <tbody className="divide-y divide-neutral-grey">
                     {departments.map((dept) => (
                       <tr key={dept.id}>
                         <td className="py-3 pr-3">
-                          <p className="font-semibold text-charcoal">
+                          <p className="font-semibold text-ink">
                             {dept.name}
                           </p>
                           {dept.description && (
-                            <p className="text-[11px] text-charcoal-subtle">
+                            <p className="text-[11px] text-muted">
                               {dept.description}
                             </p>
                           )}
                         </td>
-                        <td className="py-3 px-2 font-mono text-charcoal-muted">
+                        <td className="py-3 px-2 font-mono text-muted">
                           {dept.code ?? "—"}
                         </td>
-                        <td className="py-3 px-2 font-mono text-charcoal">
+                        <td className="py-3 px-2 font-mono text-ink">
                           {dept.slaHours}h
                         </td>
                         <td className="py-3 px-2">
                           <span
-                            className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
+                            className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
                               dept.isActive
-                                ? "border-sage bg-pale-mint/60 text-charcoal"
-                                : "border-light-grey bg-light-grey text-charcoal-muted"
+                                ? "border-cobalt-border bg-cobalt-soft text-cobalt"
+                                : "border-neutral-grey bg-surface-grey text-muted"
                             }`}
                           >
                             {dept.isActive ? "Active" : "Inactive"}
@@ -875,7 +875,7 @@ export function OrganizationSettingsWorkspace({
                             type="button"
                             onClick={() => void handleToggleDepartmentActive(dept)}
                             disabled={deptBusy}
-                            className="rounded-full border border-light-grey bg-ivory px-3 py-1 text-[11px] font-medium text-charcoal hover:border-sage"
+                            className="rounded-full border border-neutral-grey bg-surface-grey px-3 py-1 text-[11px] font-semibold text-ink hover:border-cobalt hover:bg-cobalt-soft hover:text-cobalt"
                           >
                             {dept.isActive ? "Deactivate" : "Activate"}
                           </button>
@@ -883,7 +883,7 @@ export function OrganizationSettingsWorkspace({
                             type="button"
                             onClick={() => void handleDeleteDepartment(dept)}
                             disabled={deptBusy}
-                            className="rounded-full border border-[#E6C5C5] bg-white px-3 py-1 text-[11px] font-medium text-[#7A2727] hover:bg-[#FBF4F4]"
+                            className="rounded-full border border-error-border bg-white px-3 py-1 text-[11px] font-medium text-error-ink hover:bg-error-soft"
                           >
                             Delete
                           </button>
@@ -901,12 +901,12 @@ export function OrganizationSettingsWorkspace({
       {/* Tab 3: Locations & QR */}
       {activeTab === "locations" && (
         <div className="space-y-6">
-          <section className="rounded-3xl border border-light-grey bg-white p-6 shadow-[0_10px_28px_-18px_rgba(35,40,36,0.08)] space-y-4">
-            <div className="border-b border-light-grey pb-3">
-              <h2 className="text-base font-semibold text-charcoal">
+          <section className="rounded-3xl border-2 border-ink bg-white p-6 shadow-[0_10px_28px_-18px_rgba(17,17,17,0.12)] space-y-4">
+            <div className="border-b border-neutral-grey pb-3">
+              <h2 className="text-base font-bold text-ink">
                 Add Facility Location
               </h2>
-              <p className="mt-0.5 text-xs text-charcoal-muted">
+              <p className="mt-0.5 text-xs text-muted">
                 Create buildings, floors, or rooms with cryptographic QR reporting tokens.
               </p>
             </div>
@@ -921,7 +921,7 @@ export function OrganizationSettingsWorkspace({
               <div>
                 <label
                   htmlFor="loc-name-input"
-                  className="block text-xs font-medium text-charcoal"
+                  className="block text-xs font-semibold text-ink"
                 >
                   Location Name
                 </label>
@@ -935,13 +935,13 @@ export function OrganizationSettingsWorkspace({
                   onChange={(e) => setNewLocName(e.target.value)}
                   disabled={locBusy}
                   placeholder="e.g. Chemistry Lab 2"
-                  className="mt-1.5 w-full rounded-2xl border border-light-grey bg-ivory/60 px-3.5 py-2 text-sm text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full rounded-2xl border border-neutral-grey bg-white px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none"
                 />
               </div>
               <div>
                 <label
                   htmlFor="loc-building-input"
-                  className="block text-xs font-medium text-charcoal"
+                  className="block text-xs font-semibold text-ink"
                 >
                   Building (optional)
                 </label>
@@ -953,13 +953,13 @@ export function OrganizationSettingsWorkspace({
                   onChange={(e) => setNewLocBuilding(e.target.value)}
                   disabled={locBusy}
                   placeholder="Science Block"
-                  className="mt-1.5 w-full rounded-2xl border border-light-grey bg-ivory/60 px-3.5 py-2 text-sm text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full rounded-2xl border border-neutral-grey bg-white px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none"
                 />
               </div>
               <div>
                 <label
                   htmlFor="loc-floor-input"
-                  className="block text-xs font-medium text-charcoal"
+                  className="block text-xs font-semibold text-ink"
                 >
                   Floor (optional)
                 </label>
@@ -971,13 +971,13 @@ export function OrganizationSettingsWorkspace({
                   onChange={(e) => setNewLocFloor(e.target.value)}
                   disabled={locBusy}
                   placeholder="2"
-                  className="mt-1.5 w-full rounded-2xl border border-light-grey bg-ivory/60 px-3.5 py-2 text-sm text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full rounded-2xl border border-neutral-grey bg-white px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none"
                 />
               </div>
               <div>
                 <label
                   htmlFor="loc-room-input"
-                  className="block text-xs font-medium text-charcoal"
+                  className="block text-xs font-semibold text-ink"
                 >
                   Room Code (optional)
                 </label>
@@ -989,13 +989,13 @@ export function OrganizationSettingsWorkspace({
                   onChange={(e) => setNewLocRoom(e.target.value)}
                   disabled={locBusy}
                   placeholder="SB-204"
-                  className="mt-1.5 w-full rounded-2xl border border-light-grey bg-ivory/60 px-3.5 py-2 font-mono text-sm text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full rounded-2xl border border-neutral-grey bg-white px-3.5 py-2 font-mono text-sm text-ink focus:border-cobalt focus:outline-none"
                 />
               </div>
               <div>
                 <label
                   htmlFor="loc-parent-select"
-                  className="block text-xs font-medium text-charcoal"
+                  className="block text-xs font-semibold text-ink"
                 >
                   Parent Location (optional)
                 </label>
@@ -1004,7 +1004,7 @@ export function OrganizationSettingsWorkspace({
                   value={newLocParentId}
                   onChange={(e) => setNewLocParentId(e.target.value)}
                   disabled={locBusy}
-                  className="mt-1.5 w-full rounded-2xl border border-light-grey bg-ivory/60 px-3.5 py-2 text-sm text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full rounded-2xl border border-neutral-grey bg-white px-3.5 py-2 text-sm text-ink focus:border-cobalt focus:outline-none"
                 >
                   <option value="">None (Top-level)</option>
                   {locations.map((loc) => (
@@ -1018,7 +1018,7 @@ export function OrganizationSettingsWorkspace({
                 <button
                   type="submit"
                   disabled={locBusy}
-                  className="w-full rounded-full bg-charcoal px-4 py-2.5 text-xs font-medium text-white transition-colors hover:bg-charcoal/90 disabled:opacity-50"
+                  className="w-full rounded-full bg-cobalt px-4 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:opacity-50"
                 >
                   {locBusy ? "Saving..." : "Create Location"}
                 </button>
@@ -1026,49 +1026,49 @@ export function OrganizationSettingsWorkspace({
             </form>
           </section>
 
-          <section className="rounded-3xl border border-light-grey bg-white p-6 shadow-[0_10px_28px_-18px_rgba(35,40,36,0.08)]">
-            <h3 className="border-b border-light-grey pb-3 text-base font-semibold text-charcoal">
+          <section className="rounded-3xl border-2 border-ink bg-white p-6 shadow-[0_10px_28px_-18px_rgba(17,17,17,0.14)]">
+            <h3 className="rounded-2xl border-2 border-ink bg-neon px-4 py-3 text-base font-bold text-ink">
               Configured Locations &amp; QR Tokens
             </h3>
 
             {locations.length === 0 ? (
-              <p className="mt-4 rounded-2xl border border-dashed border-light-grey bg-ivory/70 px-4 py-8 text-center text-xs text-charcoal-muted">
+              <p className="mt-4 rounded-2xl border border-dashed border-neutral-grey bg-surface-grey px-4 py-8 text-center text-xs text-muted">
                 No facility locations configured yet.
               </p>
             ) : (
               <div className="mt-4 overflow-x-auto">
                 <table className="w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-light-grey text-charcoal-subtle">
-                      <th className="py-2.5 pr-3 font-medium">Location</th>
-                      <th className="py-2.5 px-2 font-medium">Room Code</th>
-                      <th className="py-2.5 px-2 font-medium">Status</th>
-                      <th className="py-2.5 px-2 font-medium">QR Lookup</th>
-                      <th className="py-2.5 pl-2 text-right font-medium">Actions</th>
+                    <tr className="border-b border-neutral-grey bg-surface-grey text-ink">
+                      <th className="py-2.5 pr-3 font-semibold">Location</th>
+                      <th className="py-2.5 px-2 font-semibold">Room Code</th>
+                      <th className="py-2.5 px-2 font-semibold">Status</th>
+                      <th className="py-2.5 px-2 font-semibold">QR Lookup</th>
+                      <th className="py-2.5 pl-2 text-right font-semibold">Actions</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-light-grey">
+                  <tbody className="divide-y divide-neutral-grey">
                     {locations.map((loc) => (
                       <tr key={loc.id}>
                         <td className="py-3 pr-3">
-                          <p className="font-semibold text-charcoal">
+                          <p className="font-semibold text-ink">
                             {loc.name}
                           </p>
-                          <p className="text-[11px] text-charcoal-subtle">
+                          <p className="text-[11px] text-muted">
                             {[loc.building, loc.floor ? `Floor ${loc.floor}` : null]
                               .filter(Boolean)
                               .join(" · ") || "No building/floor tagged"}
                           </p>
                         </td>
-                        <td className="py-3 px-2 font-mono text-charcoal-muted">
+                        <td className="py-3 px-2 font-mono text-muted">
                           {loc.roomCode ?? "—"}
                         </td>
                         <td className="py-3 px-2">
                           <span
-                            className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
+                            className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
                               loc.isActive
-                                ? "border-sage bg-pale-mint/60 text-charcoal"
-                                : "border-light-grey bg-light-grey text-charcoal-muted"
+                                ? "border-cobalt-border bg-cobalt-soft text-cobalt"
+                                : "border-neutral-grey bg-surface-grey text-muted"
                             }`}
                           >
                             {loc.isActive ? "Active" : "Inactive"}
@@ -1080,14 +1080,14 @@ export function OrganizationSettingsWorkspace({
                               <button
                                 type="button"
                                 onClick={() => setSelectedQrLocId(loc.id)}
-                                className="rounded-full border border-sage bg-mint px-3 py-1 text-[11px] font-medium text-charcoal hover:bg-sage/40"
+                                className="rounded-full border border-cobalt-border bg-cobalt-soft px-3 py-1 text-[11px] font-semibold text-cobalt transition-colors hover:bg-cobalt hover:text-white"
                               >
                                 View QR Code
                               </button>
                               <button
                                 type="button"
                                 onClick={() => handleCopyQrPath(loc)}
-                                className="rounded-full border border-light-grey bg-ivory px-3 py-1 text-[11px] font-medium text-charcoal hover:border-sage"
+                                className="rounded-full border border-ink bg-white px-3 py-1 text-[11px] font-semibold text-ink hover:bg-neon"
                               >
                                 {copiedQrId === loc.id ? "Copied" : "Copy QR URL"}
                               </button>
@@ -1095,13 +1095,13 @@ export function OrganizationSettingsWorkspace({
                                 type="button"
                                 onClick={() => void handleRotateQr(loc)}
                                 disabled={locBusy}
-                                className="rounded-full border border-light-grey bg-white px-3 py-1 text-[11px] font-medium text-charcoal-muted hover:text-charcoal"
+                                className="rounded-full border border-neutral-grey bg-white px-3 py-1 text-[11px] font-medium text-muted hover:border-cobalt hover:text-cobalt"
                               >
                                 Rotate Token
                               </button>
                             </>
                           ) : (
-                            <span className="text-[11px] text-charcoal-muted">
+                            <span className="text-[11px] text-muted">
                               Inactive (QR disabled)
                             </span>
                           )}
@@ -1111,7 +1111,7 @@ export function OrganizationSettingsWorkspace({
                             type="button"
                             onClick={() => void handleToggleLocationActive(loc)}
                             disabled={locBusy}
-                            className="rounded-full border border-light-grey bg-ivory px-3 py-1 text-[11px] font-medium text-charcoal hover:border-sage"
+                            className="rounded-full border border-neutral-grey bg-surface-grey px-3 py-1 text-[11px] font-semibold text-ink hover:border-cobalt hover:bg-cobalt-soft hover:text-cobalt"
                           >
                             {loc.isActive ? "Deactivate" : "Activate"}
                           </button>
@@ -1119,7 +1119,7 @@ export function OrganizationSettingsWorkspace({
                             type="button"
                             onClick={() => void handleDeleteLocation(loc)}
                             disabled={locBusy}
-                            className="rounded-full border border-[#E6C5C5] bg-white px-3 py-1 text-[11px] font-medium text-[#7A2727] hover:bg-[#FBF4F4]"
+                            className="rounded-full border border-error-border bg-white px-3 py-1 text-[11px] font-medium text-error-ink hover:bg-error-soft"
                           >
                             Delete
                           </button>

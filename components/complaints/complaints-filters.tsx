@@ -60,13 +60,13 @@ export function ComplaintsFilters({
   return (
     <form
       onSubmit={applyFilters}
-      className="rounded-3xl border border-light-grey bg-white p-5 shadow-[0_8px_24px_-18px_rgba(35,40,36,0.08)]"
+      className="rounded-3xl border-2 border-ink bg-white p-5 shadow-[0_8px_24px_-18px_rgba(17,17,17,0.12)]"
     >
       <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <label
             htmlFor="filter-q"
-            className="block text-xs font-medium text-charcoal-muted"
+            className="block text-xs font-semibold text-ink"
           >
             Search ticket ID or title
           </label>
@@ -76,14 +76,14 @@ export function ComplaintsFilters({
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="e.g. FF-0001 or leak"
-            className="mt-1 block w-full rounded-xl border border-light-grey bg-ivory/60 px-3 py-2 text-sm text-charcoal placeholder:text-charcoal-subtle/70 focus:border-sage focus:bg-white focus:outline-none"
+            className="mt-1 block w-full rounded-xl border border-neutral-grey bg-white px-3 py-2 text-sm text-ink placeholder:text-muted/80 focus:border-cobalt focus:outline-none"
           />
         </div>
 
         <div>
           <label
             htmlFor="filter-status"
-            className="block text-xs font-medium text-charcoal-muted"
+            className="block text-xs font-semibold text-ink"
           >
             Status
           </label>
@@ -91,7 +91,7 @@ export function ComplaintsFilters({
             id="filter-status"
             value={status}
             onChange={(e) => setStatus(e.target.value)}
-            className="mt-1 block w-full rounded-xl border border-light-grey bg-ivory/60 px-3 py-2 text-sm text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+            className="mt-1 block w-full rounded-xl border border-neutral-grey bg-white px-3 py-2 text-sm text-ink focus:border-cobalt focus:outline-none"
           >
             <option value="">All statuses</option>
             <option value="open">Open</option>
@@ -107,7 +107,7 @@ export function ComplaintsFilters({
         <div>
           <label
             htmlFor="filter-priority"
-            className="block text-xs font-medium text-charcoal-muted"
+            className="block text-xs font-semibold text-ink"
           >
             Priority
           </label>
@@ -115,7 +115,7 @@ export function ComplaintsFilters({
             id="filter-priority"
             value={priority}
             onChange={(e) => setPriority(e.target.value)}
-            className="mt-1 block w-full rounded-xl border border-light-grey bg-ivory/60 px-3 py-2 text-sm text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+            className="mt-1 block w-full rounded-xl border border-neutral-grey bg-white px-3 py-2 text-sm text-ink focus:border-cobalt focus:outline-none"
           >
             <option value="">All priorities</option>
             <option value="urgent">Urgent</option>
@@ -128,7 +128,7 @@ export function ComplaintsFilters({
         <div>
           <label
             htmlFor="filter-category"
-            className="block text-xs font-medium text-charcoal-muted"
+            className="block text-xs font-semibold text-ink"
           >
             Category
           </label>
@@ -136,7 +136,7 @@ export function ComplaintsFilters({
             id="filter-category"
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="mt-1 block w-full rounded-xl border border-light-grey bg-ivory/60 px-3 py-2 text-sm text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+            className="mt-1 block w-full rounded-xl border border-neutral-grey bg-white px-3 py-2 text-sm text-ink focus:border-cobalt focus:outline-none"
           >
             <option value="">All categories</option>
             <option value="plumbing">Plumbing</option>
@@ -153,7 +153,7 @@ export function ComplaintsFilters({
         <div>
           <label
             htmlFor="filter-department"
-            className="block text-xs font-medium text-charcoal-muted"
+            className="block text-xs font-semibold text-ink"
           >
             Department
           </label>
@@ -161,7 +161,7 @@ export function ComplaintsFilters({
             id="filter-department"
             value={departmentId}
             onChange={(e) => setDepartmentId(e.target.value)}
-            className="mt-1 block w-full rounded-xl border border-light-grey bg-ivory/60 px-3 py-2 text-sm text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+            className="mt-1 block w-full rounded-xl border border-neutral-grey bg-white px-3 py-2 text-sm text-ink focus:border-cobalt focus:outline-none"
           >
             <option value="">All departments</option>
             {departments.map((d) => (
@@ -175,7 +175,7 @@ export function ComplaintsFilters({
         <div>
           <label
             htmlFor="filter-location"
-            className="block text-xs font-medium text-charcoal-muted"
+            className="block text-xs font-semibold text-ink"
           >
             Location
           </label>
@@ -183,7 +183,7 @@ export function ComplaintsFilters({
             id="filter-location"
             value={locationId}
             onChange={(e) => setLocationId(e.target.value)}
-            className="mt-1 block w-full rounded-xl border border-light-grey bg-ivory/60 px-3 py-2 text-sm text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+            className="mt-1 block w-full rounded-xl border border-neutral-grey bg-white px-3 py-2 text-sm text-ink focus:border-cobalt focus:outline-none"
           >
             <option value="">All locations</option>
             {locations.map((l) => (
@@ -197,7 +197,7 @@ export function ComplaintsFilters({
         <div>
           <label
             htmlFor="filter-from"
-            className="block text-xs font-medium text-charcoal-muted"
+            className="block text-xs font-semibold text-ink"
           >
             Submitted from
           </label>
@@ -206,14 +206,14 @@ export function ComplaintsFilters({
             type="date"
             value={dateFrom}
             onChange={(e) => setDateFrom(e.target.value)}
-            className="mt-1 block w-full rounded-xl border border-light-grey bg-ivory/60 px-3 py-2 text-sm text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+            className="mt-1 block w-full rounded-xl border border-neutral-grey bg-white px-3 py-2 text-sm text-ink focus:border-cobalt focus:outline-none"
           />
         </div>
 
         <div>
           <label
             htmlFor="filter-to"
-            className="block text-xs font-medium text-charcoal-muted"
+            className="block text-xs font-semibold text-ink"
           >
             Submitted to
           </label>
@@ -222,22 +222,22 @@ export function ComplaintsFilters({
             type="date"
             value={dateTo}
             onChange={(e) => setDateTo(e.target.value)}
-            className="mt-1 block w-full rounded-xl border border-light-grey bg-ivory/60 px-3 py-2 text-sm text-charcoal focus:border-sage focus:bg-white focus:outline-none"
+            className="mt-1 block w-full rounded-xl border border-neutral-grey bg-white px-3 py-2 text-sm text-ink focus:border-cobalt focus:outline-none"
           />
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-end gap-2.5 border-t border-light-grey pt-4">
+      <div className="mt-4 flex flex-wrap items-center justify-end gap-2.5 border-t border-neutral-grey pt-4">
         <button
           type="button"
           onClick={resetFilters}
-          className="rounded-full border border-light-grey bg-ivory px-4 py-2 text-xs font-medium text-charcoal transition-colors hover:border-sage hover:bg-cream"
+          className="rounded-full border border-ink bg-white px-4 py-2 text-xs font-semibold text-ink transition-colors hover:bg-neon"
         >
           Reset
         </button>
         <button
           type="submit"
-          className="rounded-full bg-charcoal px-5 py-2 text-xs font-medium text-white transition-colors hover:bg-charcoal/90"
+          className="rounded-full bg-cobalt px-5 py-2 text-xs font-semibold text-white transition-colors hover:bg-cobalt-hover"
         >
           Apply Filters
         </button>

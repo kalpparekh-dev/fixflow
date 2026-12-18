@@ -1,59 +1,91 @@
 import { FeatureIcon } from "@/components/icons";
-import { SectionHeader } from "@/components/ui/section-header";
 import { ROLE_ITEMS } from "@/data/landing-content";
 
 export function RolesSection() {
+  const roleThemes = [
+    {
+      headerBg: "bg-cobalt",
+      eyebrowText: "text-neon",
+      roleText: "text-white",
+      listBg: "border-cobalt-border bg-cobalt-soft",
+      checkClass: "bg-cobalt text-white",
+    },
+    {
+      headerBg: "bg-white",
+      eyebrowText: "text-cobalt",
+      roleText: "text-ink",
+      listBg: "border-neutral-grey bg-surface-grey",
+      checkClass: "bg-ink text-neon",
+    },
+    {
+      headerBg: "bg-ink-soft",
+      eyebrowText: "text-neon",
+      roleText: "text-white",
+      listBg: "border-cobalt-border bg-cobalt-soft",
+      checkClass: "bg-cobalt text-white",
+    },
+  ] as const;
+
   return (
-    <section id="roles" className="bg-ivory py-20 sm:py-24">
+    <section id="roles" className="bg-neon py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <SectionHeader
-          eyebrow="Three User Roles"
-          title="Designed around everyone who keeps a facility running"
-          description="FixFlow connects reporters, field technicians, and facility managers on one shared source of truth across web and mobile."
-          align="center"
-        />
+        <div className="mx-auto max-w-2xl text-center">
+          <span className="inline-flex items-center rounded-full border border-ink bg-white px-3.5 py-1 text-xs font-bold tracking-wide text-ink uppercase">
+            Three User Roles
+          </span>
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+            Designed around everyone who keeps a facility running
+          </h2>
+          <p className="mt-4 text-base font-medium leading-relaxed text-ink-soft sm:text-lg">
+            FixFlow connects reporters, field technicians, and facility managers
+            on one shared source of truth across web and mobile.
+          </p>
+        </div>
 
         <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-3">
-          {ROLE_ITEMS.map((item) => (
-            <article
-              key={item.id}
-              className="flex flex-col justify-between rounded-3xl border border-light-grey bg-white p-7 shadow-[0_10px_28px_-18px_rgba(35,40,36,0.1)]"
-            >
-              <div>
-                <div className="flex items-center gap-3.5">
-                  <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-pale-mint text-charcoal">
+          {ROLE_ITEMS.map((item, idx) => {
+            const theme = roleThemes[idx % roleThemes.length];
+            return (
+              <article
+                key={item.id}
+                className="flex flex-col justify-between overflow-hidden rounded-3xl border-2 border-ink bg-white shadow-[0_14px_34px_-20px_rgba(17,17,17,0.22)]"
+              >
+                <div className={`flex items-center gap-3.5 border-b-2 border-ink px-7 py-5 ${theme.headerBg}`}>
+                  <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-ink bg-white text-cobalt shadow-2xs">
                     <FeatureIcon name={item.icon} className="h-6 w-6" />
                   </div>
                   <div>
-                    <p className="text-xs font-semibold tracking-wide text-sage-deep uppercase">
+                    <p className={`text-xs font-bold tracking-wide uppercase ${theme.eyebrowText}`}>
                       {item.audience}
                     </p>
-                    <h3 className="text-lg font-semibold text-charcoal">
+                    <h3 className={`text-lg font-bold ${theme.roleText}`}>
                       {item.role}
                     </h3>
                   </div>
                 </div>
 
-                <p className="mt-5 text-sm leading-relaxed text-charcoal-muted sm:text-base">
-                  {item.summary}
-                </p>
-              </div>
+                <div className="flex flex-1 flex-col justify-between p-7">
+                  <p className="text-sm leading-relaxed text-muted sm:text-base">
+                    {item.summary}
+                  </p>
 
-              <ul className="mt-6 space-y-3 rounded-2xl bg-cream/65 p-4">
-                {item.capabilities.map((capability) => (
-                  <li
-                    key={capability}
-                    className="flex items-start gap-2.5 text-sm text-charcoal"
-                  >
-                    <span className="mt-0.5 inline-flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full bg-white text-charcoal">
-                      <FeatureIcon name="check" className="h-3 w-3" />
-                    </span>
-                    <span className="leading-snug">{capability}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          ))}
+                  <ul className={`mt-6 space-y-3 rounded-2xl border p-4 ${theme.listBg}`}>
+                    {item.capabilities.map((capability) => (
+                      <li
+                        key={capability}
+                        className="flex items-start gap-2.5 text-sm font-medium text-ink"
+                      >
+                        <span className={`mt-0.5 inline-flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded-full ${theme.checkClass}`}>
+                          <FeatureIcon name="check" className="h-3 w-3" />
+                        </span>
+                        <span className="leading-snug">{capability}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

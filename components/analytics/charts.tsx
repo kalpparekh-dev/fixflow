@@ -68,11 +68,11 @@ export function ComplaintTrendLineChart({
 
   if (points.length === 0 || totalInSeries === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-light-grey bg-ivory/70 px-6 py-12 text-center">
-        <p className="text-sm font-semibold text-charcoal">
+      <div className="rounded-2xl border border-dashed border-neutral-grey bg-surface-grey px-6 py-12 text-center">
+        <p className="text-sm font-bold text-ink">
           No trend data in this date range
         </p>
-        <p className="mt-1 text-xs text-charcoal-muted">{emptyMessage}</p>
+        <p className="mt-1 text-xs text-muted">{emptyMessage}</p>
       </div>
     );
   }
@@ -119,10 +119,10 @@ export function ComplaintTrendLineChart({
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-charcoal-muted">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
         <span>
           Total created in view:{" "}
-          <strong className="font-mono text-charcoal">{totalInSeries}</strong>{" "}
+          <strong className="font-mono text-ink">{totalInSeries}</strong>{" "}
           across {points.length}{" "}
           {granularity === "day"
             ? "day(s)"
@@ -130,7 +130,7 @@ export function ComplaintTrendLineChart({
               ? "week(s)"
               : "month(s)"}
         </span>
-        <span className="rounded-full border border-light-grey bg-ivory px-3 py-1 font-mono text-[11px] text-charcoal">
+        <span className="rounded-full border border-ink bg-neon px-3 py-1 font-mono text-[11px] font-bold text-ink">
           {selectedCoord
             ? `${formatBucketLabel(selectedCoord.pt.bucketStart, granularity)} (UTC): ${selectedCoord.pt.createdCount} created`
             : "Hover or focus a data point for exact counts"}
@@ -156,7 +156,7 @@ export function ComplaintTrendLineChart({
                   y1={y}
                   x2={padLeft + plotW}
                   y2={y}
-                  stroke="#EEF0ED"
+                  stroke="#E8E8E8"
                   strokeWidth="1"
                 />
                 <text
@@ -164,7 +164,7 @@ export function ComplaintTrendLineChart({
                   y={y + 4}
                   textAnchor="end"
                   fontSize="11"
-                  fill="#525B54"
+                  fill="#6B7280"
                   fontFamily="ui-monospace, SFMono-Regular, monospace"
                 >
                   {tick}
@@ -179,7 +179,7 @@ export function ComplaintTrendLineChart({
             y={padTop + plotH / 2}
             textAnchor="middle"
             fontSize="11"
-            fill="#525B54"
+            fill="#6B7280"
             transform={`rotate(-90 16 ${padTop + plotH / 2})`}
           >
             Complaints Created
@@ -191,16 +191,16 @@ export function ComplaintTrendLineChart({
             y1={padTop + plotH}
             x2={padLeft + plotW}
             y2={padTop + plotH}
-            stroke="#D6DBD5"
+            stroke="#D1D5DB"
             strokeWidth="1"
           />
 
           {/* Area tint & main trend line */}
-          {areaPath && <path d={areaPath} fill="#E4F0E5" opacity="0.55" />}
+          {areaPath && <path d={areaPath} fill="#EBF3FE" opacity="0.85" />}
           {coords.length > 1 && (
             <polyline
               fill="none"
-              stroke="#4B6648"
+              stroke="#0864E8"
               strokeWidth="2.5"
               strokeLinejoin="round"
               strokeLinecap="round"
@@ -219,7 +219,7 @@ export function ComplaintTrendLineChart({
                 y={padTop + plotH + 20}
                 textAnchor="middle"
                 fontSize="11"
-                fill="#525B54"
+                fill="#6B7280"
                 fontFamily="ui-monospace, SFMono-Regular, monospace"
               >
                 {formatBucketLabel(c.pt.bucketStart, granularity)}
@@ -233,7 +233,7 @@ export function ComplaintTrendLineChart({
             y={height - 6}
             textAnchor="middle"
             fontSize="11"
-            fill="#525B54"
+            fill="#6B7280"
           >
             Time Period (UTC · {granularity === "day" ? "Daily" : granularity === "week" ? "Weekly" : "Monthly"})
           </text>
@@ -245,7 +245,7 @@ export function ComplaintTrendLineChart({
               y1={padTop}
               x2={selectedCoord.x}
               y2={padTop + plotH}
-              stroke="#A8BFA3"
+              stroke="#0864E8"
               strokeDasharray="4 4"
               strokeWidth="1"
             />
@@ -260,7 +260,7 @@ export function ComplaintTrendLineChart({
                   cx={c.x}
                   cy={c.y}
                   r={isSelected ? 5.5 : points.length <= 35 ? 3.5 : 2.5}
-                  fill={isSelected ? "#232824" : "#4B6648"}
+                  fill={isSelected ? "#111111" : "#0864E8"}
                   stroke="#FFFFFF"
                   strokeWidth="1.5"
                 />
@@ -342,18 +342,19 @@ export function DistributionDonutChart({
   }, []);
 
   return (
-    <section className="rounded-3xl border border-light-grey bg-white p-6 shadow-[0_10px_28px_-18px_rgba(35,40,36,0.08)]">
-      <div className="border-b border-light-grey pb-4">
-        <h2 className="text-base font-semibold text-charcoal">{title}</h2>
-        <p className="mt-1 text-xs text-charcoal-muted">{subtitle}</p>
+    <section className="overflow-hidden rounded-3xl border-2 border-ink bg-white shadow-[0_10px_28px_-18px_rgba(17,17,17,0.14)]">
+      <div className="border-b-2 border-ink bg-surface-grey px-6 py-4">
+        <h2 className="text-base font-bold text-ink">{title}</h2>
+        <p className="mt-1 text-xs text-muted">{subtitle}</p>
       </div>
+      <div className="p-6">
 
       {total === 0 ? (
-        <div className="mt-5 rounded-2xl border border-dashed border-light-grey bg-ivory/70 px-4 py-10 text-center text-sm text-charcoal-muted">
+        <div className="rounded-2xl border border-dashed border-neutral-grey bg-surface-grey px-4 py-10 text-center text-sm text-muted">
           {emptyMessage}
         </div>
       ) : (
-        <div className="mt-5 grid grid-cols-1 items-center gap-6 sm:grid-cols-[200px_1fr]">
+        <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-[200px_1fr]">
           <div className="flex flex-col items-center">
             <svg
               width={size}
@@ -369,7 +370,7 @@ export function DistributionDonutChart({
                 cy={center}
                 r={radius}
                 fill="none"
-                stroke="#EEF0ED"
+                stroke="#E8E8E8"
                 strokeWidth={strokeWidth}
               />
               <g transform={`rotate(-90 ${center} ${center})`}>
@@ -403,8 +404,8 @@ export function DistributionDonutChart({
                 y={center - 4}
                 textAnchor="middle"
                 fontSize="24"
-                fontWeight="600"
-                fill="#232824"
+                fontWeight="700"
+                fill="#111111"
               >
                 {activeSlice ? activeSlice.count : total}
               </text>
@@ -413,14 +414,14 @@ export function DistributionDonutChart({
                 y={center + 16}
                 textAnchor="middle"
                 fontSize="11"
-                fill="#525B54"
+                fill="#6B7280"
               >
                 {activeSlice
                   ? `${Math.round((activeSlice.count / total) * 100)}% of total`
                   : "Total Tickets"}
               </text>
             </svg>
-            <p className="mt-2 text-center text-[11px] text-charcoal-subtle">
+            <p className="mt-2 text-center text-[11px] text-muted">
               {denominatorNote}
             </p>
           </div>
@@ -436,21 +437,21 @@ export function DistributionDonutChart({
                   onMouseLeave={() => setActiveKey(null)}
                   className={`flex items-center justify-between gap-3 rounded-xl border px-3 py-2 text-xs transition-colors ${
                     isActive
-                      ? "border-sage bg-pale-mint/45"
-                      : "border-light-grey bg-ivory/45"
+                      ? "border-cobalt bg-cobalt-soft"
+                      : "border-neutral-grey bg-surface-grey"
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <span
-                      className="h-3 w-3 shrink-0 rounded-full border border-black/10"
+                      className="h-3 w-3 shrink-0 rounded-full border border-ink/20"
                       style={{ backgroundColor: slice.color }}
                       aria-hidden="true"
                     />
-                    <span className="truncate font-medium text-charcoal">
+                    <span className="truncate font-semibold text-ink">
                       {slice.label}
                     </span>
                   </div>
-                  <span className="shrink-0 font-mono text-charcoal-muted">
+                  <span className="shrink-0 font-mono text-muted">
                     {slice.count} ({share}%)
                   </span>
                 </li>
@@ -459,6 +460,7 @@ export function DistributionDonutChart({
           </ul>
         </div>
       )}
+      </div>
     </section>
   );
 }
@@ -493,18 +495,18 @@ export function ComparisonBarChart({
   );
 
   return (
-    <section className="rounded-3xl border border-light-grey bg-white p-6 shadow-[0_10px_28px_-18px_rgba(35,40,36,0.08)]">
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-light-grey pb-4">
+    <section className="overflow-hidden rounded-3xl border-2 border-ink bg-white shadow-[0_10px_28px_-18px_rgba(17,17,17,0.14)]">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b-2 border-ink bg-cobalt-soft px-6 py-4">
         <div>
-          <h2 className="text-base font-semibold text-charcoal">{title}</h2>
-          <p className="mt-1 text-xs text-charcoal-muted">{subtitle}</p>
+          <h2 className="text-base font-bold text-ink">{title}</h2>
+          <p className="mt-1 text-xs text-ink-soft">{subtitle}</p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3 text-[11px] text-charcoal-muted">
+        <div className="flex flex-wrap items-center gap-3 text-[11px] text-ink-soft">
           {legend.map((item) => (
             <span key={item.key} className="inline-flex items-center gap-1.5">
               <span
-                className="h-2.5 w-2.5 rounded-sm border border-black/10"
+                className="h-2.5 w-2.5 rounded-sm border border-ink/20"
                 style={{ backgroundColor: item.color }}
                 aria-hidden="true"
               />
@@ -514,12 +516,13 @@ export function ComparisonBarChart({
         </div>
       </div>
 
+      <div className="p-6">
       {bars.length === 0 || !hasAnyCount ? (
-        <div className="mt-5 rounded-2xl border border-dashed border-light-grey bg-ivory/70 px-4 py-8 text-center text-sm text-charcoal-muted">
+        <div className="rounded-2xl border border-dashed border-neutral-grey bg-surface-grey px-4 py-8 text-center text-sm text-muted">
           {emptyMessage}
         </div>
       ) : (
-        <div className="mt-5 space-y-4">
+        <div className="space-y-4">
           {bars.map((bar) => {
             const sumSegments = bar.segments.reduce((s, seg) => s + seg.value, 0);
             const denominator = Math.max(maxBarTotal, 1);
@@ -527,22 +530,22 @@ export function ComparisonBarChart({
               <div key={bar.id} className="space-y-1.5">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 text-xs">
                   <div className="min-w-0">
-                    <span className="font-semibold text-charcoal">
+                    <span className="font-bold text-ink">
                       {bar.label}
                     </span>
                     {bar.sublabel && (
-                      <span className="ml-2 text-charcoal-subtle">
+                      <span className="ml-2 text-muted">
                         {bar.sublabel}
                       </span>
                     )}
                   </div>
-                  <div className="flex items-center gap-2 font-mono text-charcoal-muted">
+                  <div className="flex items-center gap-2 font-mono text-muted">
                     {bar.badgeText && (
-                      <span className="rounded-full bg-ivory px-2 py-0.5 text-[11px] border border-light-grey">
+                      <span className="rounded-full border border-error-border bg-error-soft px-2 py-0.5 text-[11px] font-semibold text-error-ink">
                         {bar.badgeText}
                       </span>
                     )}
-                    <span className="font-semibold text-charcoal">
+                    <span className="font-bold text-cobalt">
                       {bar.total}
                     </span>
                   </div>
@@ -553,7 +556,7 @@ export function ComparisonBarChart({
                   aria-label={`${bar.label}: ${bar.segments
                     .map((s) => `${s.label} ${s.value}`)
                     .join(", ")}`}
-                  className="flex h-3.5 w-full overflow-hidden rounded-full bg-light-grey"
+                  className="flex h-3.5 w-full overflow-hidden rounded-full bg-neutral-grey"
                 >
                   {sumSegments > 0 &&
                     bar.segments.map((seg) => {
@@ -577,6 +580,7 @@ export function ComparisonBarChart({
           })}
         </div>
       )}
+      </div>
     </section>
   );
 }

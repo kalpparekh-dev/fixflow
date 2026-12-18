@@ -8,7 +8,7 @@ import { RolesSection } from "@/components/sections/roles-section";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen flex-col bg-ivory text-charcoal">
+    <div className="flex min-h-screen flex-col bg-white text-ink">
       <Navbar />
       <main className="flex-1">
         <HeroSection />

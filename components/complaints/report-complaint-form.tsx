@@ -443,19 +443,19 @@ export function ReportComplaintForm({
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       {createdTicket && (
-        <div className="rounded-3xl border border-sage bg-pale-mint/70 p-6">
+        <div className="rounded-3xl border-2 border-ink bg-neon p-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <p className="text-xs font-semibold tracking-wider text-sage-deep uppercase">
+              <p className="text-xs font-bold tracking-wider text-cobalt uppercase">
                 Complaint Recorded
               </p>
-              <h2 className="mt-1 text-lg font-semibold text-charcoal">
+              <h2 className="mt-1 text-lg font-bold text-ink">
                 Ticket {createdTicket.ticketCode} created successfully
               </h2>
             </div>
             <Link
               href={`/dashboard/complaints/${createdTicket.id}?created=${encodeURIComponent(createdTicket.ticketCode)}`}
-              className="inline-flex items-center rounded-full bg-charcoal px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-charcoal/90"
+              className="inline-flex items-center rounded-full bg-cobalt px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-cobalt-hover"
             >
               Open Complaint Details
             </Link>
@@ -466,54 +466,54 @@ export function ReportComplaintForm({
       <form
         onSubmit={handleSubmit}
         noValidate
-        className="space-y-6 rounded-3xl border border-light-grey bg-white p-6 shadow-[0_12px_32px_-20px_rgba(35,40,36,0.1)] sm:p-8"
+        className="space-y-6 rounded-3xl border-2 border-ink bg-white p-6 shadow-[0_12px_32px_-20px_rgba(17,17,17,0.14)] sm:p-8"
       >
-        <div className="border-b border-light-grey pb-5">
-          <h2 className="text-xl font-semibold tracking-tight text-charcoal">
+        <div className="rounded-2xl border-2 border-ink bg-neon p-4 sm:p-5">
+          <h2 className="text-xl font-bold tracking-tight text-ink">
             Submit a Maintenance Complaint
           </h2>
-          <p className="mt-1.5 text-sm text-charcoal-muted">
+          <p className="mt-1.5 text-sm text-ink-soft">
             Provide clear details so your organization&apos;s maintenance team can
             route and resolve the issue quickly.
           </p>
         </div>
 
         {qrContext && (
-          <div className="rounded-2xl border border-sage bg-pale-mint/55 p-4 sm:p-5">
+          <div className="rounded-2xl border-2 border-ink bg-neon p-4 sm:p-5">
             <input type="hidden" name="source" value="qr" />
             <input type="hidden" name="locationId" value={qrContext.location.id} />
             <input type="hidden" name="qrToken" value={qrContext.token} />
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <p className="text-xs font-semibold tracking-wider text-sage-deep uppercase">
+              <p className="text-xs font-bold tracking-wider text-cobalt uppercase">
                 QR-Verified Location
               </p>
-              <span className="rounded-full border border-sage bg-white px-3 py-0.5 text-[11px] font-medium text-charcoal">
+              <span className="rounded-full border border-ink bg-white px-3 py-0.5 text-[11px] font-bold text-ink">
                 Locked from QR scan
               </span>
             </div>
-            <p className="mt-2 text-base font-semibold text-charcoal">
+            <p className="mt-2 text-base font-bold text-ink">
               {qrContext.location.name}
             </p>
-            <dl className="mt-2 grid grid-cols-1 gap-x-6 gap-y-1 text-xs text-charcoal-muted sm:grid-cols-2">
+            <dl className="mt-2 grid grid-cols-1 gap-x-6 gap-y-1 text-xs text-ink-soft sm:grid-cols-2">
               <div>
-                <dt className="inline font-medium text-charcoal">Organization: </dt>
+                <dt className="inline font-semibold text-ink">Organization: </dt>
                 <dd className="inline">{qrContext.organizationName}</dd>
               </div>
               {qrContext.location.building && (
                 <div>
-                  <dt className="inline font-medium text-charcoal">Building: </dt>
+                  <dt className="inline font-semibold text-ink">Building: </dt>
                   <dd className="inline">{qrContext.location.building}</dd>
                 </div>
               )}
               {qrContext.location.floor && (
                 <div>
-                  <dt className="inline font-medium text-charcoal">Floor: </dt>
+                  <dt className="inline font-semibold text-ink">Floor: </dt>
                   <dd className="inline">{qrContext.location.floor}</dd>
                 </div>
               )}
               {qrContext.location.roomCode && (
                 <div>
-                  <dt className="inline font-medium text-charcoal">Room: </dt>
+                  <dt className="inline font-semibold text-ink">Room: </dt>
                   <dd className="inline">{qrContext.location.roomCode}</dd>
                 </div>
               )}
@@ -529,9 +529,9 @@ export function ReportComplaintForm({
         <div>
           <label
             htmlFor="complaint-title"
-            className="block text-sm font-medium text-charcoal"
+            className="block text-sm font-semibold text-ink"
           >
-            Complaint title <span className="text-[#7A2727]">*</span>
+            Complaint title <span className="text-error-ink">*</span>
           </label>
           <input
             id="complaint-title"
@@ -543,9 +543,9 @@ export function ReportComplaintForm({
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             placeholder="e.g. Overhead pipe leak near washbasin"
-            className="mt-1.5 block w-full rounded-xl border border-light-grey bg-ivory/60 px-3.5 py-2.5 text-sm text-charcoal placeholder:text-charcoal-subtle/70 transition-colors focus:border-sage focus:bg-white focus:outline-none disabled:opacity-60"
+            className="mt-1.5 block w-full rounded-xl border border-neutral-grey bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/80 transition-colors focus:border-cobalt focus:outline-none disabled:opacity-60"
           />
-          <p className="mt-1 text-xs text-charcoal-subtle">
+          <p className="mt-1 text-xs text-muted">
             {title.trim().length}/160 characters
           </p>
         </div>
@@ -553,9 +553,9 @@ export function ReportComplaintForm({
         <div>
           <label
             htmlFor="complaint-description"
-            className="block text-sm font-medium text-charcoal"
+            className="block text-sm font-semibold text-ink"
           >
-            Detailed description <span className="text-[#7A2727]">*</span>
+            Detailed description <span className="text-error-ink">*</span>
           </label>
           <textarea
             id="complaint-description"
@@ -567,25 +567,25 @@ export function ReportComplaintForm({
             value={description}
             onChange={(e) => setDescription(e.target.value)}
             placeholder="Describe what happened, how urgent it is, and any helpful landmarks or room details..."
-            className="mt-1.5 block w-full rounded-xl border border-light-grey bg-ivory/60 px-3.5 py-2.5 text-sm text-charcoal placeholder:text-charcoal-subtle/70 transition-colors focus:border-sage focus:bg-white focus:outline-none disabled:opacity-60"
+            className="mt-1.5 block w-full rounded-xl border border-neutral-grey bg-white px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/80 transition-colors focus:border-cobalt focus:outline-none disabled:opacity-60"
           />
-          <p className="mt-1 text-xs text-charcoal-subtle">
+          <p className="mt-1 text-xs text-muted">
             {description.trim().length}/4000 characters
           </p>
         </div>
 
         {/* AI-assisted classification block */}
-        <div className="rounded-2xl border border-sage/60 bg-pale-mint/45 p-4 sm:p-5">
+        <div className="rounded-2xl border border-cobalt-border bg-cobalt-soft p-4 sm:p-5">
           <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
             <div className="flex items-start gap-2.5">
-              <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white text-charcoal border border-sage/50">
+              <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl border border-ink bg-neon text-ink">
                 <FeatureIcon name="spark" className="h-4 w-4" />
               </span>
               <div>
-                <p className="text-sm font-semibold text-charcoal">
+                <p className="text-sm font-bold text-ink">
                   AI Category &amp; Priority Assistant
                 </p>
-                <p className="text-xs text-charcoal-muted">
+                <p className="text-xs text-ink-soft">
                   Request AI-generated suggestions from your description, then
                   review or edit before submitting.
                 </p>
@@ -596,47 +596,47 @@ export function ReportComplaintForm({
               type="button"
               onClick={handleAiClassify}
               disabled={aiLoading || submitting || Boolean(createdTicket)}
-              className="shrink-0 rounded-full border border-sage bg-white px-4 py-2 text-xs font-semibold text-charcoal transition-colors hover:bg-cream disabled:cursor-not-allowed disabled:opacity-60"
+              className="shrink-0 rounded-full bg-cobalt px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:cursor-not-allowed disabled:opacity-60"
             >
               {aiLoading ? "Analyzing..." : "Suggest with AI"}
             </button>
           </div>
 
           {aiNotice && (
-            <p className="mt-3 rounded-xl border border-light-grey bg-white px-3.5 py-2.5 text-xs text-charcoal-muted">
+            <p className="mt-3 rounded-xl border border-neutral-grey bg-white px-3.5 py-2.5 text-xs text-muted">
               {aiNotice}
             </p>
           )}
 
           {aiSuggestion && (
-            <div className="mt-3 space-y-2 rounded-xl border border-sage/50 bg-white px-4 py-3 text-xs text-charcoal">
-              <p className="font-semibold">
+            <div className="mt-3 space-y-2 rounded-xl border border-cobalt-border bg-white px-4 py-3 text-xs text-ink">
+              <p className="font-bold text-cobalt">
                 {aiSuggestion.usedAi
                   ? "AI-generated triage applied below (editable)"
                   : "Rule-based triage fallback applied below (editable)"}
               </p>
-              <p className="text-charcoal-muted">
+              <p className="text-muted">
                 Category:{" "}
-                <strong className="text-charcoal">{aiSuggestion.category}</strong>{" "}
+                <strong className="text-ink">{aiSuggestion.category}</strong>{" "}
                 · Priority:{" "}
-                <strong className="text-charcoal">{aiSuggestion.priority}</strong>{" "}
+                <strong className="text-ink">{aiSuggestion.priority}</strong>{" "}
                 · Confidence:{" "}
                 <span className="font-mono">
                   {Math.round(aiSuggestion.confidence * 100)}%
                 </span>
               </p>
               {aiSuggestion.explanation && (
-                <p className="text-charcoal-muted">{aiSuggestion.explanation}</p>
+                <p className="text-muted">{aiSuggestion.explanation}</p>
               )}
               {aiSuggestion.priorityRationale && (
-                <p className="text-charcoal-muted">
+                <p className="text-muted">
                   Priority signal: {aiSuggestion.priorityRationale}
                 </p>
               )}
               {aiSuggestion.recommendedDepartment && (
-                <p className="text-charcoal-muted">
+                <p className="text-muted">
                   Department recommendation:{" "}
-                  <strong className="text-charcoal">
+                  <strong className="text-ink">
                     {aiSuggestion.recommendedDepartment.name ??
                       "Manual assignment recommended"}
                   </strong>{" "}
@@ -644,7 +644,7 @@ export function ReportComplaintForm({
                 </p>
               )}
               {aiSuggestion.safetyAdvisory && (
-                <p className="text-[11px] text-charcoal-subtle">
+                <p className="text-[11px] text-muted">
                   {aiSuggestion.safetyAdvisory}
                 </p>
               )}
@@ -652,35 +652,35 @@ export function ReportComplaintForm({
           )}
 
           {duplicateMatches.length > 0 && (
-            <div className="mt-3 space-y-2 rounded-xl border border-[#E3C9B6] bg-[#FAF1EA] px-4 py-3 text-xs text-charcoal">
-              <p className="font-semibold">
+            <div className="mt-3 space-y-2 rounded-xl border-2 border-ink bg-neon px-4 py-3 text-xs text-ink">
+              <p className="font-bold text-ink">
                 Possible Similar Complaints ({duplicateMatches.length})
               </p>
               <ul className="space-y-1.5">
                 {duplicateMatches.map((match) => (
                   <li
                     key={match.complaintId}
-                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-light-grey bg-white px-3 py-2"
+                    className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-ink bg-white px-3 py-2"
                   >
                     <div className="min-w-0 flex-1">
                       <Link
                         href={`/dashboard/complaints/${match.complaintId}`}
-                        className="font-semibold text-charcoal underline-offset-2 hover:underline"
+                        className="font-bold text-cobalt underline-offset-2 hover:underline"
                       >
                         {match.ticketCode}: {match.title}
                       </Link>
-                      <p className="text-[11px] text-charcoal-muted">
+                      <p className="text-[11px] text-muted">
                         Status: {match.status.replace(/_/g, " ")} · {match.reason}
                       </p>
                     </div>
-                    <span className="font-mono text-[11px] text-charcoal-subtle">
+                    <span className="font-mono text-[11px] text-muted">
                       {Math.round(match.score * 100)}% match
                     </span>
                   </li>
                 ))}
               </ul>
               {duplicateNote && (
-                <p className="text-[11px] text-charcoal-subtle">
+                <p className="text-[11px] text-ink-soft">
                   {duplicateNote}
                 </p>
               )}
@@ -692,7 +692,7 @@ export function ReportComplaintForm({
           <div>
             <label
               htmlFor="complaint-category"
-              className="block text-sm font-medium text-charcoal"
+              className="block text-sm font-semibold text-ink"
             >
               Category
             </label>
@@ -702,7 +702,7 @@ export function ReportComplaintForm({
               disabled={submitting || Boolean(createdTicket)}
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="mt-1.5 block w-full rounded-xl border border-light-grey bg-ivory/60 px-3.5 py-2.5 text-sm text-charcoal transition-colors focus:border-sage focus:bg-white focus:outline-none disabled:opacity-60"
+              className="mt-1.5 block w-full rounded-xl border border-neutral-grey bg-white px-3.5 py-2.5 text-sm text-ink transition-colors focus:border-cobalt focus:outline-none disabled:opacity-60"
             >
               {CATEGORY_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -715,7 +715,7 @@ export function ReportComplaintForm({
           <div>
             <label
               htmlFor="complaint-priority"
-              className="block text-sm font-medium text-charcoal"
+              className="block text-sm font-semibold text-ink"
             >
               Priority
             </label>
@@ -725,7 +725,7 @@ export function ReportComplaintForm({
               disabled={submitting || Boolean(createdTicket)}
               value={priority}
               onChange={(e) => setPriority(e.target.value)}
-              className="mt-1.5 block w-full rounded-xl border border-light-grey bg-ivory/60 px-3.5 py-2.5 text-sm text-charcoal transition-colors focus:border-sage focus:bg-white focus:outline-none disabled:opacity-60"
+              className="mt-1.5 block w-full rounded-xl border border-neutral-grey bg-white px-3.5 py-2.5 text-sm text-ink transition-colors focus:border-cobalt focus:outline-none disabled:opacity-60"
             >
               {PRIORITY_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -738,7 +738,7 @@ export function ReportComplaintForm({
           <div>
             <label
               htmlFor="complaint-department"
-              className="block text-sm font-medium text-charcoal"
+              className="block text-sm font-semibold text-ink"
             >
               Department (optional)
             </label>
@@ -748,7 +748,7 @@ export function ReportComplaintForm({
               disabled={submitting || Boolean(createdTicket)}
               value={departmentId}
               onChange={(e) => setDepartmentId(e.target.value)}
-              className="mt-1.5 block w-full rounded-xl border border-light-grey bg-ivory/60 px-3.5 py-2.5 text-sm text-charcoal transition-colors focus:border-sage focus:bg-white focus:outline-none disabled:opacity-60"
+              className="mt-1.5 block w-full rounded-xl border border-neutral-grey bg-white px-3.5 py-2.5 text-sm text-ink transition-colors focus:border-cobalt focus:outline-none disabled:opacity-60"
             >
               <option value="">Auto-assign based on category</option>
               {departments.map((dept) => (
@@ -762,7 +762,7 @@ export function ReportComplaintForm({
           <div>
             <label
               htmlFor="complaint-location"
-              className="block text-sm font-medium text-charcoal"
+              className="block text-sm font-semibold text-ink"
             >
               {isQrFlow ? "Location (locked by QR code)" : "Location (optional)"}
             </label>
@@ -770,12 +770,12 @@ export function ReportComplaintForm({
               <div
                 id="complaint-location"
                 aria-readonly="true"
-                className="mt-1.5 flex w-full items-center justify-between gap-2 rounded-xl border border-sage/70 bg-pale-mint/35 px-3.5 py-2.5 text-sm text-charcoal"
+                className="mt-1.5 flex w-full items-center justify-between gap-2 rounded-xl border-2 border-ink bg-neon px-3.5 py-2.5 text-sm text-ink"
               >
-                <span className="truncate font-medium">
+                <span className="truncate font-semibold">
                   {qrContext.location.label}
                 </span>
-                <span className="shrink-0 rounded-full border border-sage/70 bg-white px-2.5 py-0.5 text-[11px] font-medium text-charcoal-muted">
+                <span className="shrink-0 rounded-full border border-ink bg-white px-2.5 py-0.5 text-[11px] font-bold text-ink">
                   Read-only
                 </span>
               </div>
@@ -786,7 +786,7 @@ export function ReportComplaintForm({
                 disabled={submitting || Boolean(createdTicket)}
                 value={locationId}
                 onChange={(e) => setLocationId(e.target.value)}
-                className="mt-1.5 block w-full rounded-xl border border-light-grey bg-ivory/60 px-3.5 py-2.5 text-sm text-charcoal transition-colors focus:border-sage focus:bg-white focus:outline-none disabled:opacity-60"
+                className="mt-1.5 block w-full rounded-xl border border-neutral-grey bg-white px-3.5 py-2.5 text-sm text-ink transition-colors focus:border-cobalt focus:outline-none disabled:opacity-60"
               >
                 <option value="">
                   {locations.length > 0
@@ -804,13 +804,13 @@ export function ReportComplaintForm({
         </div>
 
         {/* Image attachments */}
-        <div className="space-y-3 rounded-2xl border border-light-grey bg-cream/45 p-4 sm:p-5">
+        <div className="space-y-3 rounded-2xl border border-neutral-grey bg-surface-grey p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="text-sm font-medium text-charcoal">
+              <p className="text-sm font-semibold text-ink">
                 Image attachments (optional)
               </p>
-              <p className="text-xs text-charcoal-subtle">
+              <p className="text-xs text-muted">
                 Up to {MAX_FILES} images (JPEG, PNG, WebP, HEIC · max 10 MB each).
                 Stored privately for authorized facility staff.
               </p>
@@ -823,7 +823,7 @@ export function ReportComplaintForm({
                 Boolean(createdTicket) ||
                 images.length >= MAX_FILES
               }
-              className="rounded-full border border-light-grey bg-white px-4 py-2 text-xs font-semibold text-charcoal transition-colors hover:border-sage hover:bg-pale-mint/50 disabled:cursor-not-allowed disabled:opacity-50"
+              className="rounded-full border border-cobalt-border bg-white px-4 py-2 text-xs font-semibold text-cobalt transition-colors hover:bg-cobalt-soft disabled:cursor-not-allowed disabled:opacity-50"
             >
               Add images
             </button>
@@ -842,25 +842,25 @@ export function ReportComplaintForm({
               {images.map((item) => (
                 <li
                   key={item.id}
-                  className="flex items-center gap-3 rounded-2xl border border-light-grey bg-white p-2.5"
+                  className="flex items-center gap-3 rounded-2xl border border-neutral-grey bg-white p-2.5"
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={item.previewUrl}
                     alt={item.file.name}
-                    className="h-14 w-14 shrink-0 rounded-xl border border-light-grey object-cover"
+                    className="h-14 w-14 shrink-0 rounded-xl border border-neutral-grey object-cover"
                   />
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-xs font-medium text-charcoal">
+                    <p className="truncate text-xs font-semibold text-ink">
                       {item.file.name}
                     </p>
-                    <p className="text-[11px] text-charcoal-subtle">
+                    <p className="text-[11px] text-muted">
                       {formatFileSize(item.file.size)} ·{" "}
                       {item.status === "ready" && "Ready"}
                       {item.status === "uploading" && "Uploading..."}
                       {item.status === "uploaded" && "Uploaded"}
                       {item.status === "error" && (
-                        <span className="text-[#7A2727]">
+                        <span className="text-error-ink">
                           {item.error ?? "Failed"}
                         </span>
                       )}
@@ -870,7 +870,7 @@ export function ReportComplaintForm({
                     <button
                       type="button"
                       onClick={() => removeImage(item.id)}
-                      className="rounded-lg px-2 py-1 text-xs text-charcoal-muted hover:bg-cream hover:text-charcoal"
+                      className="rounded-lg px-2 py-1 text-xs text-muted hover:bg-cobalt-soft hover:text-cobalt"
                     >
                       Remove
                     </button>
@@ -881,10 +881,10 @@ export function ReportComplaintForm({
           )}
         </div>
 
-        <div className="flex flex-col-reverse items-stretch justify-between gap-3 border-t border-light-grey pt-5 sm:flex-row sm:items-center">
+        <div className="flex flex-col-reverse items-stretch justify-between gap-3 border-t border-neutral-grey pt-5 sm:flex-row sm:items-center">
           <Link
             href="/dashboard/reporter"
-            className="inline-flex items-center justify-center rounded-full border border-light-grey bg-ivory px-5 py-2.5 text-sm font-medium text-charcoal transition-colors hover:border-sage hover:bg-cream"
+            className="inline-flex items-center justify-center rounded-full border border-ink bg-white px-5 py-2.5 text-sm font-semibold text-ink transition-colors hover:bg-neon"
           >
             Cancel
           </Link>
@@ -892,7 +892,7 @@ export function ReportComplaintForm({
           <button
             type="submit"
             disabled={submitting || Boolean(createdTicket)}
-            className="inline-flex items-center justify-center rounded-full bg-charcoal px-6 py-3 text-sm font-medium text-white transition-colors hover:bg-charcoal/90 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center justify-center rounded-full bg-cobalt px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-cobalt-hover disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? submitStage ?? "Submitting..." : "Submit Complaint"}
           </button>

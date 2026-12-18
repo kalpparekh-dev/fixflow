@@ -12,23 +12,23 @@ export function FixFlowMark({ className = "h-8 w-8", ...props }: IconProps) {
       className={className}
       {...props}
     >
-      <rect width="36" height="36" rx="10" fill="#E4F0E5" />
+      <rect width="36" height="36" rx="10" fill="#F5FF00" />
       <rect
         x="0.75"
         y="0.75"
         width="34.5"
         height="34.5"
         rx="9.25"
-        stroke="#A8BFA3"
+        stroke="#111111"
         strokeWidth="1.5"
       />
       <path
         d="M11 12.5H25M11 18H20.5M11 23.5H16.5"
-        stroke="#232824"
+        stroke="#111111"
         strokeWidth="2.2"
         strokeLinecap="round"
       />
-      <circle cx="24" cy="22.5" r="3.5" fill="#A8BFA3" stroke="#232824" strokeWidth="1.6" />
+      <circle cx="24" cy="22.5" r="3.5" fill="#0864E8" stroke="#111111" strokeWidth="1.6" />
     </svg>
   );
 }

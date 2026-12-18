@@ -27,7 +27,7 @@ export function RolesSection() {
   ] as const;
 
   return (
-    <section id="roles" className="bg-neon py-20 sm:py-24">
+    <section id="roles" className="scroll-mt-20 bg-neon py-16 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <span className="inline-flex items-center rounded-full border border-ink bg-white px-3.5 py-1 text-xs font-bold tracking-wide text-ink uppercase">
@@ -42,19 +42,22 @@ export function RolesSection() {
           </p>
         </div>
 
-        <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {ROLE_ITEMS.map((item, idx) => {
             const theme = roleThemes[idx % roleThemes.length];
+            const isThirdCard = idx === 2;
             return (
               <article
                 key={item.id}
-                className="flex flex-col justify-between overflow-hidden rounded-3xl border-2 border-ink bg-white shadow-[0_14px_34px_-20px_rgba(17,17,17,0.22)]"
+                className={`flex flex-col justify-between overflow-hidden rounded-3xl border-2 border-ink bg-white shadow-[0_14px_34px_-20px_rgba(17,17,17,0.22)] ${
+                  isThirdCard ? "md:col-span-2 lg:col-span-1" : ""
+                }`}
               >
-                <div className={`flex items-center gap-3.5 border-b-2 border-ink px-7 py-5 ${theme.headerBg}`}>
+                <div className={`flex items-center gap-3.5 border-b-2 border-ink px-5 py-4 sm:px-7 sm:py-5 ${theme.headerBg}`}>
                   <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-ink bg-white text-cobalt shadow-2xs">
                     <FeatureIcon name={item.icon} className="h-6 w-6" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <p className={`text-xs font-bold tracking-wide uppercase ${theme.eyebrowText}`}>
                       {item.audience}
                     </p>
@@ -64,7 +67,7 @@ export function RolesSection() {
                   </div>
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between p-7">
+                <div className="flex flex-1 flex-col justify-between p-5 sm:p-7">
                   <p className="text-sm leading-relaxed text-muted sm:text-base">
                     {item.summary}
                   </p>

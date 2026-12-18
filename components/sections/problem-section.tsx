@@ -6,7 +6,7 @@ export function ProblemSection() {
   return (
     <section
       id="problem"
-      className="border-b border-neutral-grey bg-white py-20 sm:py-24"
+      className="scroll-mt-20 border-b border-neutral-grey bg-white py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
@@ -31,7 +31,7 @@ export function ProblemSection() {
           {PROBLEM_ITEMS.map((item, idx) => (
             <article
               key={item.id}
-              className="flex flex-col justify-between rounded-2xl border border-neutral-grey bg-surface-grey p-6 shadow-[0_10px_28px_-20px_rgba(17,17,17,0.14)] sm:p-7"
+              className="flex flex-col justify-between rounded-2xl border-2 border-ink bg-surface-grey p-6 shadow-[0_10px_28px_-20px_rgba(17,17,17,0.16)] sm:p-7"
             >
               <div>
                 <div

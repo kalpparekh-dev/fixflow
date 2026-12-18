@@ -26,11 +26,11 @@ export const SAMPLE_TICKET: SampleTicketPreview = {
   location: "Block B · Room 314",
   facilityType: "Maple Residency Hostel",
   title: "Overhead pipe leak near bathroom sink",
-  category: "Plumbing · Auto-classified",
+  category: "Plumbing · AI-assisted",
   priority: "High",
-  assignedTo: "R. Menon (Plumbing Team)",
-  status: "Technician En Route",
-  eta: "Est. resolution in 45 mins",
+  assignedTo: "Assigned by Admin · R. Menon",
+  status: "In Progress",
+  eta: "SLA due date tracked",
   timeline: [
     {
       label: "Reported via Room QR Code",
@@ -38,18 +38,18 @@ export const SAMPLE_TICKET: SampleTicketPreview = {
       completed: true,
     },
     {
-      label: "AI tagged Plumbing & High Priority",
+      label: "AI suggested Plumbing & High Priority",
       timestamp: "09:12 AM",
       completed: true,
     },
     {
-      label: "Assigned to R. Menon",
+      label: "Admin assigned · Accepted by R. Menon",
       timestamp: "09:18 AM",
       completed: true,
       current: true,
     },
     {
-      label: "Resolution & Resident Sign-off",
+      label: "Resolution & Reporter Verification",
       timestamp: "Pending",
       completed: false,
     },
@@ -102,10 +102,10 @@ export const WORKFLOW_STEPS: WorkflowStep[] = [
   },
   {
     stepNumber: "02",
-    title: "AI Classifies & Routes",
+    title: "AI Assists. Admin Assigns.",
     description:
-      "FixFlow categorizes the trade (plumbing, electrical, IT, HVAC), sets urgency, and routes the ticket directly to the right team.",
-    detail: "Zero manual sorting",
+      "AI suggests a complaint category, priority, and recommended department. The reporter can review the suggestions, and an Admin assigns the appropriate technician.",
+    detail: "Human-reviewed triage",
     icon: "spark",
   },
   {
@@ -132,11 +132,11 @@ export const FEATURE_ITEMS: FeatureItem[] = [
     badge: "Gemini-Powered Triage",
     title: "AI Complaint Classification",
     description:
-      "Turn unstructured resident descriptions into clean, actionable tickets. Automatically detect trade category, urgency level, and likely root asset.",
+      "AI-assisted triage suggests complaint categories, priority levels, and departments, while helping teams identify potentially related complaints. People remain in control of the final decisions.",
     highlights: [
-      "Trade & department tagging",
-      "Urgency detection for safety issues",
-      "Duplicate complaint clustering",
+      "Suggested category, priority & rationale",
+      "Department recommendation & advisory summary",
+      "Potentially related duplicate matching",
     ],
     icon: "spark",
   },

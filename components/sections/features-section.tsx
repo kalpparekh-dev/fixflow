@@ -6,7 +6,7 @@ export function FeaturesSection() {
   return (
     <section
       id="features"
-      className="border-b-2 border-ink bg-white py-20 sm:py-24"
+      className="scroll-mt-20 border-b-2 border-ink bg-white py-16 sm:py-24"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
@@ -24,7 +24,7 @@ export function FeaturesSection() {
                 className="flex flex-col justify-between overflow-hidden rounded-3xl border-2 border-ink bg-white shadow-[0_12px_30px_-20px_rgba(17,17,17,0.16)]"
               >
                 <div
-                  className={`flex items-center justify-between gap-4 border-b-2 border-ink px-7 py-5 ${
+                  className={`flex flex-wrap items-center justify-between gap-3 border-b-2 border-ink px-5 py-4 sm:px-7 sm:py-5 ${
                     isNeonHeader ? "bg-neon" : "bg-cobalt"
                   }`}
                 >
@@ -42,7 +42,7 @@ export function FeaturesSection() {
                   </span>
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between p-7">
+                <div className="flex flex-1 flex-col justify-between p-5 sm:p-7">
                   <div>
                     <h3 className="text-xl font-bold tracking-tight text-ink">
                       {feature.title}

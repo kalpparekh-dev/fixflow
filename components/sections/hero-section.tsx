@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ArrowRightIcon, FeatureIcon } from "@/components/icons";
 import { FACILITY_TYPES, SAMPLE_TICKET } from "@/data/landing-content";
 
@@ -5,7 +6,7 @@ export function HeroSection() {
   return (
     <section
       id="top"
-      className="relative overflow-hidden border-b-2 border-ink bg-neon pt-14 pb-20 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28"
+      className="relative scroll-mt-20 overflow-hidden border-b-2 border-ink bg-neon pt-12 pb-16 sm:pt-20 sm:pb-24 lg:pt-24 lg:pb-28"
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-10">
@@ -15,7 +16,7 @@ export function HeroSection() {
               Smart Complaint &amp; Maintenance Platform
             </div>
 
-            <h1 className="mt-6 text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-[3.55rem] lg:leading-[1.08]">
+            <h1 className="mt-6 text-[2.1rem] leading-[1.12] font-bold tracking-tight text-ink sm:text-5xl lg:text-[3.55rem] lg:leading-[1.08]">
               Report it. Track it.{" "}
               <span className="inline-block rounded-2xl bg-cobalt px-4 py-0.5 text-white shadow-sm">
                 Fix it.
@@ -24,25 +25,36 @@ export function HeroSection() {
 
             <p className="mt-6 max-w-xl text-base font-medium leading-relaxed text-ink-soft sm:text-lg">
               FixFlow gives colleges, hostels, apartment societies, and offices
-              one centralized workspace to capture maintenance issues, route
-              them automatically, and track every repair to completion.
+              one centralized workspace to report maintenance issues, get
+              AI-assisted classification, coordinate technician assignments, and
+              track every repair to completion.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+              <Link
+                href="/signup"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-cobalt px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-cobalt-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              >
+                Get Started
+                <ArrowRightIcon className="h-4 w-4" />
+              </Link>
               <a
                 href="#how-it-works"
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-cobalt px-6 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-cobalt-hover"
+                className="inline-flex items-center justify-center rounded-full border-2 border-ink bg-white px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-ink hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt"
               >
                 Explore How It Works
-                <ArrowRightIcon className="h-4 w-4" />
-              </a>
-              <a
-                href="#roles"
-                className="inline-flex items-center justify-center rounded-full border-2 border-ink bg-white px-6 py-3 text-sm font-bold text-ink transition-colors hover:bg-ink hover:text-white"
-              >
-                See User Roles
               </a>
             </div>
+
+            <p className="mt-4 text-xs font-semibold text-ink-soft">
+              Already have an organization account?{" "}
+              <Link
+                href="/login"
+                className="rounded-sm font-bold text-ink underline decoration-cobalt decoration-2 underline-offset-4 transition-colors hover:text-cobalt focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+              >
+                Sign In
+              </Link>
+            </p>
 
             <div className="mt-10 border-t-2 border-ink/15 pt-6">
               <p className="text-xs font-bold tracking-wider text-ink uppercase">
@@ -64,14 +76,14 @@ export function HeroSection() {
 
           <div className="lg:col-span-5">
             <div className="overflow-hidden rounded-3xl border-2 border-ink bg-white shadow-[0_20px_44px_-22px_rgba(17,17,17,0.3)]">
-              <div className="flex items-start justify-between gap-4 border-b-2 border-ink bg-cobalt px-6 py-5 sm:px-7">
-                <div>
+              <div className="flex flex-wrap items-start justify-between gap-3 border-b-2 border-ink bg-cobalt px-4 py-4 sm:px-7 sm:py-5">
+                <div className="min-w-0">
                   <span className="text-xs font-bold tracking-wide text-neon uppercase">
                     Sample Ticket · {SAMPLE_TICKET.id}
                   </span>
-                  <h2 className="mt-1 text-base font-bold text-white">
+                  <p className="mt-1 text-base font-bold text-white">
                     {SAMPLE_TICKET.location}
-                  </h2>
+                  </p>
                   <p className="text-xs text-white/85">
                     {SAMPLE_TICKET.facilityType}
                   </p>
@@ -81,7 +93,7 @@ export function HeroSection() {
                 </span>
               </div>
 
-              <div className="p-6 sm:p-7">
+              <div className="p-4 sm:p-6 md:p-7">
                 <div className="rounded-2xl border border-neutral-grey bg-surface-grey p-4">
                   <p className="text-sm font-bold text-ink">
                     &ldquo;{SAMPLE_TICKET.title}&rdquo;
@@ -98,7 +110,7 @@ export function HeroSection() {
                 </div>
 
                 <div className="mt-5">
-                  <div className="flex items-center justify-between text-xs text-muted">
+                  <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-muted">
                     <span>{SAMPLE_TICKET.assignedTo}</span>
                     <span className="font-bold text-cobalt">{SAMPLE_TICKET.eta}</span>
                   </div>
@@ -121,7 +133,7 @@ export function HeroSection() {
                             <span className="h-1.5 w-1.5 rounded-full bg-muted" />
                           )}
                         </span>
-                        <div className="flex flex-1 items-baseline justify-between gap-2">
+                        <div className="flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
                           <span
                             className={`text-xs ${
                               step.current

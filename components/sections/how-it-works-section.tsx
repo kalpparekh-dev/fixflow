@@ -4,7 +4,10 @@ import { WORKFLOW_STEPS } from "@/data/landing-content";
 
 export function HowItWorksSection() {
   return (
-    <section id="how-it-works" className="border-b border-neutral-grey bg-surface-grey py-20 sm:py-24">
+    <section
+      id="how-it-works"
+      className="scroll-mt-20 border-b border-neutral-grey bg-surface-grey py-16 sm:py-24"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeader
           eyebrow="How It Works"
